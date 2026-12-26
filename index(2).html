@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الاختبارات التفاعلية | الأستاذ محمود مطر</title>
+  <style>
+    :root {
+      --primary: #1B365D;
+      --primary-dark: #10233E;
+      --primary-mid: #284D82;
+      --teal: #0F766E;
+      --teal-light: #E6F4F1;
+      --gold: #C89632;
+      --gold-light: #FDF6E7;
+      --bg: #F6F8FB;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #DCE4EE;
+      --radius: 20px;
+      --shadow: 0 8px 28px rgba(27, 54, 93, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Segoe UI", "Cairo", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== Clean Light Header ===== */
+    .header {
+      background: #FFFFFF;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 2px 14px rgba(27, 54, 93, 0.06);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .series-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: #8A5A0A;
+      border: 1.5px solid rgba(200, 150, 50, 0.45);
+      padding: 5px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .header p {
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* ===== Main Container ===== */
+    .container {
+      max-width: 1080px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 18px;
+      flex: 1;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      font-weight: 900;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--gold);
+      display: inline-block;
+    }
+    .count-pill {
+      background: var(--teal-light);
+      color: var(--teal);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    /* ===== Exam Cards Grid ===== */
+    .exams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .exam-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-top: 6px solid var(--primary);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .exam-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(27, 54, 93, 0.12);
+      border-color: var(--primary-mid);
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .badge-grade { background: #E0F2FE; color: #0369A1; }
+    .badge-subject { background: var(--gold-light); color: #8A5A0A; }
+    .badge-count { background: var(--teal-light); color: var(--teal); }
+
+    .exam-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.4;
+    }
+    .exam-desc {
+      font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .topics-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topic-tag {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .exam-btn {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal) 0%, #0D9488 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+      font-weight: 900;
+      transition: filter 0.16s ease, transform 0.16s ease;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.24);
+    }
+    .exam-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .exam-btn:active { transform: scale(0.98); }
+
+    /* ===== Info Strip ===== */
+    .tips-box {
+      margin-top: 28px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-right: 5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 22px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+    .tips-box strong { color: var(--primary-dark); }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: #FFFFFF;
+      border-top: 1.5px solid var(--border);
+      text-align: center;
+      padding: 18px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 32px;
+    }
+    .footer strong { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="series-badge">سلسلة التفوق في اللغة العربية</div>
+      <h1>منصة الاختبارات التفاعلية</h1>
+      <p>إعداد الأستاذ محمود مطر • الفصل الدراسي الأول 2026 / 2027</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-head">
+      <h2 class="section-title">الاختبارات المتاحة الآن</h2>
+      <span class="count-pill" id="examsCount">1 اختبار تفاعلي</span>
+    </div>
+
+    <div class="exams-grid" id="examsGrid"></div>
+
+    <div class="tips-box">
+      <strong>ملاحظة للطلاب:</strong> جميع الاختبارات تعمل مباشرة من المتصفح على الموبايل والكمبيوتر والشاشة التفاعلية، مع تصحيح فوري وتعليل كامل لكل سؤال. يتم تحديث هذه الصفحة وإضافة اختبارات جديدة باستمرار.
+    </div>
+  </main>
+
+  <footer class="footer">
+    <strong>الأستاذ محمود مطر</strong> &nbsp;|&nbsp; سلسلة التفوق في اللغة العربية — جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    // لإضافة اختبار جديد لاحقاً: أضف عنصراً جديداً داخل هذه القائمة باسم الملف المرفوع
+    const EXAMS = [
+      {
+        title: "المراجعة النهائية في النحو — الصف الثاني الإعدادي",
+        grade: "الصف الثاني الإعدادي",
+        subject: "اللغة العربية — النحو",
+        count: "50 سؤالاً",
+        desc: "بنك أسئلة شامل يغطي جميع دروس النحو المقررة مع وضع الشرح التفاعلي ووضع المسابقة والتعليل النحوي لكل سؤال.",
+        topics: ["المعرب والمبني", "الضمائر", "أسلوب الشرط", "ثوابت الإعراب والمضارع"],
+        file: "Nahw_Prep2_50Q_Smartboard_70inch.html"
+      }
+    ];
+
+    const grid = document.getElementById("examsGrid");
+    const countEl = document.getElementById("examsCount");
+
+    countEl.textContent = EXAMS.length === 1
+      ? "اختبار واحد متاح"
+      : `${EXAMS.length} اختبارات متاحة`;
+
+    EXAMS.forEach(exam => {
+      const topicsHtml = exam.topics.map(t => `<span class="topic-tag">${t}</span>`).join("");
+      const card = document.createElement("article");
+      card.className = "exam-card";
+      card.innerHTML = `
+        <div class="card-badges">
+          <span class="badge badge-grade">${exam.grade}</span>
+          <span class="badge badge-subject">${exam.subject}</span>
+          <span class="badge badge-count">${exam.count}</span>
+        </div>
+        <h3 class="exam-title">${exam.title}</h3>
+        <p class="exam-desc">${exam.desc}</p>
+        <div class="topics-list">${topicsHtml}</div>
+        <a class="exam-btn" href="${exam.file}">ابدأ الاختبار الآن ←</a>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
