@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>منصة الأستاذ محمود مطر التعليمية الشاملة | الاختبارات التفاعلية</title>
   <style>
     :root {
@@ -505,6 +504,12 @@
     }
     .e-badge-grade { background: #E0F2FE; color: #0369A1; }
     .e-badge-count { background: #E6F4F1; color: #0F766E; }
+    .e-badge-pdf { background: #FEE2E2; color: #B91C1C; }
+    .e-badge-doc { background: #DBEAFE; color: #1D4ED8; }
+    .e-badge-ppt { background: #FFEDD5; color: #C2410C; }
+    .e-badge-image { background: #F3E8FF; color: #6D28D9; }
+    .e-badge-video { background: #FFE4E6; color: #BE123C; }
+    .e-badge-link { background: #FEF3C7; color: #92400E; }
 
     .exam-title {
       font-size: 1.2rem;
@@ -975,15 +980,15 @@
     <div class="hero-inner">
       <div>
         <div class="series-badge">سلسلة التفوق التعليمية • بوابة الاختبارات التفاعلية</div>
-        <h1><span class="gold-text">منصة الأستاذ محمود مطر</span><br />التعليمية الشاملة</h1>
+        <h1><span class="gold-text">منصة الأستاذ محمود مطر</span><br>التعليمية الشاملة</h1>
         <p class="hero-sub">اختبارات تفاعلية ذكية • تصحيح فوري • مراجعات شاملة للمرحلتين الإعدادية والثانوية</p>
         <div class="contact-bar">
           <a class="hero-pill whatsapp" href="https://wa.me/201224418718" target="_blank" rel="noopener">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.52-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.86 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.52-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.86 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"></path></svg>
             واتساب: <span class="phone-num">01224418718</span>
           </a>
           <a class="hero-pill phone" href="tel:01224418718">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
             اتصال: <span class="phone-num">01224418718</span>
           </a>
         </div>
@@ -991,7 +996,7 @@
 
       <div class="hero-avatar-col">
         <div class="avatar-ring">
-          <img id="teacherAvatar" src="" alt="الأستاذ محمود مطر" />
+          <img id="teacherAvatar" src="" alt="الأستاذ محمود مطر">
         </div>
         <div class="teacher-tag">الأستاذ محمود مطر • معلم خبير</div>
       </div>
@@ -1010,14 +1015,14 @@
     <div class="grades-row-bottom" id="gradesRowBottom"></div>
 
     <!-- ===== Selected Grade Exams List ===== -->
-    <section class="exams-panel" id="examsPanel">
+    <section class="exams-panel hidden" id="examsPanel">
       <div class="exams-panel-head">
         <div class="panel-title-wrap">
-          <h3 class="panel-title" id="panelTitle">جميع الاختبارات المتاحة على المنصة</h3>
-          <button class="show-all-btn hidden" id="showAllGradesBtn">عرض كل الصفوف</button>
+          <h3 class="panel-title" id="panelTitle">اختبارات الصف الدراسي</h3>
+          <button class="show-all-btn" id="showAllGradesBtn">✕ إغلاق القائمة</button>
         </div>
         <div class="search-box">
-          <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم الاختبار أو الدرس..." />
+          <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم الاختبار أو الدرس..." value="">
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -1040,7 +1045,7 @@
   <div class="modal-bg hidden" id="adminModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>بوابة المعلم — رفع وحذف الاختبارات مباشرة على المنصة</h3>
+        <h3>بوابة المعلم — رفع الاختبارات والمذكرات والروابط مباشرة على المنصة</h3>
         <button class="close-btn" id="closeAdminBtn">إغلاق ✕</button>
       </div>
       <div class="modal-body">
@@ -1048,12 +1053,12 @@
         <!-- 1. Direct GitHub Connection -->
         <div class="gh-card" id="ghCard">
           <div class="gh-row">
-            <div class="gh-status" id="ghStatusText">🔒 النشر المباشر على GitHub غير مربوط بعد على هذا الجهاز</div>
+            <div class="gh-status" id="ghStatusText">🔒 اربط مفتاح GitHub مرة واحدة على جهازك للتحديث والحذف المباشر بضغطة واحدة</div>
             <button type="button" class="btn btn-outline btn-sm hidden" id="ghDisconnectBtn">إلغاء الربط من هذا الجهاز</button>
           </div>
           <div id="ghSetupArea">
             <div class="gh-inputs">
-              <input type="password" id="ghTokenInput" dir="ltr" placeholder="ألصق مفتاح GitHub (Personal Access Token) هنا مرة واحدة فقط..." />
+              <input type="password" id="ghTokenInput" dir="ltr" placeholder="ألصق مفتاح GitHub (Personal Access Token) هنا مرة واحدة فقط..." value="">
               <button type="button" class="btn btn-navy btn-sm" id="ghConnectBtn">ربط وحفظ</button>
             </div>
             <div class="gh-note" style="margin-top:6px;">
@@ -1062,70 +1067,83 @@
           </div>
         </div>
 
-        <!-- 2. Drag & Drop / File Picker -->
+        <!-- 2. Drag & Drop / File Picker (Supports HTML, PDF, Word, PowerPoint, Images, Audio, ZIP) -->
         <div class="drop-zone" id="dropZone">
-          <input type="file" id="filePicker" accept=".html,.htm" class="hidden" />
+          <input type="file" id="filePicker" accept=".html,.htm,.pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.jpg,.jpeg,.png,.webp,.gif,.mp3,.zip" class="hidden">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="17 8 12 3 7 8"/>
-            <line x1="12" y1="3" x2="12" y2="15"/>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
-          <div class="drop-title" id="dropTitle">اسحب ملف الاختبار (HTML) وأفلته هنا — أو اضغط لاختياره من الهاتف أو الكمبيوتر</div>
-          <div class="drop-sub" id="dropSub">يتعرّف تلقائياً على اسم الملف والعنوان والصف وعدد الأسئلة</div>
+          <div class="drop-title" id="dropTitle">اسحب أي ملف (HTML / PDF / Word / PowerPoint / صورة) وأفلته هنا — أو اضغط لاختياره</div>
+          <div class="drop-sub" id="dropSub">يدعم الاختبارات التفاعلية والمذكرات حتى 24 ميجا — أو الصق رابط YouTube / Google Drive بالأسفل</div>
           <div class="file-chip hidden" id="selectedFileChip"></div>
         </div>
 
-        <!-- 3. Exam Details Form -->
+        <!-- 3. Content Details Form -->
         <div class="form-grid">
           <div class="form-field">
-            <label for="fTitle">عنوان الاختبار (كما يظهر للطالب)</label>
-            <input type="text" id="fTitle" placeholder="مثال: مراجعة النحو الشاملة" />
+            <label for="fTitle">عنوان الاختبار أو الملف (كما يظهر للطالب)</label>
+            <input type="text" id="fTitle" placeholder="مثال: مراجعة النحو الشاملة أو ملزمة التفوق PDF">
           </div>
           <div class="form-field">
             <label for="fGrade">الصف الدراسي</label>
             <select id="fGrade">
               <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
-              <option value="الصف الثاني الإعدادي" selected>الصف الثاني الإعدادي</option>
+              <option value="الصف الثاني الإعدادي" selected="">الصف الثاني الإعدادي</option>
               <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
               <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
               <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
             </select>
           </div>
           <div class="form-field">
-            <label for="fCount">عدد الأسئلة</label>
-            <input type="text" id="fCount" placeholder="مثال: 50 سؤالاً" value="50 سؤالاً" />
+            <label for="fType">نوع المحتوى</label>
+            <select id="fType">
+              <option value="auto" selected="">تلقائي حسب الملف أو الرابط</option>
+              <option value="exam">اختبار تفاعلي (HTML)</option>
+              <option value="pdf">ملزمة / كتاب (PDF)</option>
+              <option value="doc">ملف وورد (Word)</option>
+              <option value="ppt">عرض شرح (PowerPoint)</option>
+              <option value="image">صورة / لوحة شرف</option>
+              <option value="video">فيديو شرح (YouTube / رابط)</option>
+              <option value="link">رابط خارجي / Google Drive</option>
+            </select>
           </div>
           <div class="form-field">
-            <label for="fFile">اسم ملف الاختبار (يُملأ تلقائياً عند الاختيار)</label>
-            <input type="text" id="fFile" dir="ltr" placeholder="Exam_Name.html" />
+            <label for="fCount">عدد الأسئلة أو وصف الشارة</label>
+            <input type="text" id="fCount" placeholder="مثال: 50 سؤالاً أو ملزمة PDF" value="50 سؤالاً">
+          </div>
+          <div class="form-field">
+            <label for="fFile">اسم الملف أو الرابط الخارجي (YouTube / Drive)</label>
+            <input type="text" id="fFile" dir="ltr" placeholder="Exam.html أو Book.pdf أو https://...">
           </div>
           <div class="form-field">
             <label for="fTopics">الموضوعات (افصل بينها بفاصلة)</label>
-            <input type="text" id="fTopics" placeholder="مثال: النحو، القراءة، النصوص" />
+            <input type="text" id="fTopics" placeholder="مثال: النحو، القراءة، النصوص">
           </div>
-          <div class="form-field">
-            <label for="fDesc">وصف مختصر للاختبار</label>
-            <input type="text" id="fDesc" placeholder="مثال: اختبار تفاعلي بتصحيح فوري وتعليل." />
+          <div class="form-field" style="grid-column: 1 / -1;">
+            <label for="fDesc">وصف مختصر (اختياري)</label>
+            <input type="text" id="fDesc" placeholder="مثال: اختبار تفاعلي بتصحيح فوري أو ملزمة المراجعة النهائية للطباعة.">
           </div>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-          <label class="check-opt">
-            <input type="checkbox" id="autoInjectBackBtn" checked />
-            إضافة زر «العودة للمنصة الرئيسية» تلقائياً داخل ملف الاختبار إن لم يكن موجوداً
+          <label class="check-opt" id="autoInjectWrap">
+            <input type="checkbox" id="autoInjectBackBtn" checked="">
+            إضافة زر «العودة للمنصة الرئيسية» تلقائياً داخل ملفات الاختبار (HTML) فقط
           </label>
-          <button type="button" class="btn btn-teal" id="addExamBtn">🚀 إضافة ونشر الاختبار مباشرة</button>
+          <button type="button" class="btn btn-teal" id="addExamBtn">🚀 رفع ونشر المحتوى مباشرة على المنصة</button>
         </div>
 
         <div class="status-banner hidden" id="adminStatus"></div>
 
-        <!-- 4. Current Exams List with Direct Delete -->
+        <!-- 4. Current Content List with Direct Delete -->
         <div>
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <strong style="color:var(--navy);">الاختبارات المسجلة حالياً على المنصة:</strong>
+            <strong style="color:var(--navy);">الاختبارات والملفات المسجلة حالياً على المنصة:</strong>
             <label class="check-opt" style="font-size:0.82rem;">
-              <input type="checkbox" id="deleteFileFromGh" checked />
-              حذف ملف الاختبار من GitHub أيضاً عند الحذف
+              <input type="checkbox" id="deleteFileFromGh" checked="">
+              حذف الملف من GitHub أيضاً عند الحذف (للملفات المرفوعة فقط)
             </label>
           </div>
           <div class="admin-list" id="adminList"></div>
@@ -1463,13 +1481,54 @@ let EXAMS = [
     ];
 
     const state = {
-      selectedGrade: "all",
+      selectedGrade: null,
       query: "",
       pendingFileName: "",
-      pendingFileText: ""
+      pendingFileText: "",
+      pendingFileBase64: "",
+      pendingIsHtml: false
     };
 
     const $ = (id) => document.getElementById(id);
+
+    function isExternalUrl(path) {
+      return /^https?:\/\//i.test(String(path || "").trim());
+    }
+
+    function detectContentType(itemOrFile, explicitType = "") {
+      if (explicitType && explicitType !== "auto") return explicitType;
+      const raw = typeof itemOrFile === "string" ? itemOrFile : (itemOrFile.file || "");
+      const savedType = typeof itemOrFile === "object" && itemOrFile.type ? itemOrFile.type : "";
+      if (savedType && savedType !== "auto") return savedType;
+      const s = raw.trim().toLowerCase();
+      if (isExternalUrl(s)) {
+        if (s.includes("youtube.com") || s.includes("youtu.be") || s.includes("vimeo.com") || s.includes("facebook.com/watch") || s.includes("fb.watch")) {
+          return "video";
+        }
+        if (s.endsWith(".pdf")) return "pdf";
+        return "link";
+      }
+      if (s.endsWith(".html") || s.endsWith(".htm")) return "exam";
+      if (s.endsWith(".pdf")) return "pdf";
+      if (s.endsWith(".docx") || s.endsWith(".doc")) return "doc";
+      if (s.endsWith(".pptx") || s.endsWith(".ppt")) return "ppt";
+      if (s.endsWith(".jpg") || s.endsWith(".jpeg") || s.endsWith(".png") || s.endsWith(".webp") || s.endsWith(".gif")) return "image";
+      if (s.endsWith(".mp3") || s.endsWith(".wav") || s.endsWith(".m4a")) return "audio";
+      if (s.endsWith(".xlsx") || s.endsWith(".xls") || s.endsWith(".zip")) return "file";
+      return "exam";
+    }
+
+    const TYPE_META = {
+      exam:  { badge: "",           badgeClass: "",              btn: "ابدأ الاختبار الآن ←",         newTab: false, download: false, defaultCount: "اختبار تفاعلي" },
+      pdf:   { badge: "📄 ملزمة PDF", badgeClass: "e-badge-pdf",   btn: "📄 عرض / تحميل PDF ←",        newTab: true,  download: false, defaultCount: "ملف PDF" },
+      doc:   { badge: "📝 ملف Word",  badgeClass: "e-badge-doc",   btn: "📝 تحميل ملف Word ←",         newTab: false, download: true,  defaultCount: "ملف Word" },
+      ppt:   { badge: "📊 عرض شرح",   badgeClass: "e-badge-ppt",   btn: "📊 تحميل عرض PowerPoint ←",   newTab: false, download: true,  defaultCount: "عرض تقديمي" },
+      image: { badge: "🖼️ صورة",      badgeClass: "e-badge-image", btn: "🖼️ عرض الصورة ←",             newTab: true,  download: false, defaultCount: "صورة تعليمية" },
+      video: { badge: "▶️ فيديو شرح", badgeClass: "e-badge-video", btn: "▶️ مشاهدة الفيديو الآن ←",    newTab: true,  download: false, defaultCount: "فيديو شرح" },
+      link:  { badge: "🔗 رابط خارجي", badgeClass: "e-badge-link",  btn: "🔗 فتح الرابط الآن ←",         newTab: true,  download: false, defaultCount: "رابط تعليمي" },
+      audio: { badge: "🎧 ملف صوتي",  badgeClass: "e-badge-image", btn: "🎧 تشغيل / تحميل الصوت ←",    newTab: true,  download: false, defaultCount: "ملف صوتي" },
+      file:  { badge: "📎 ملف للتحميل", badgeClass: "e-badge-doc",  btn: "📥 تحميل الملف الآن ←",       newTab: false, download: true,  defaultCount: "ملف تعليمي" }
+    };
 
     function renderGrades() {
       const topEl = $("gradesRowTop");
@@ -1478,8 +1537,15 @@ let EXAMS = [
       botEl.innerHTML = "";
 
       GRADES.forEach(g => {
-        const cnt = EXAMS.filter(e => e.grade === g.id).length;
-        const countLabel = cnt === 0 ? "قريباً إضافة الاختبارات" : (cnt === 1 ? "اختبار واحد متاح الآن" : `${cnt} اختبارات متاحة`);
+        const items = EXAMS.filter(e => e.grade === g.id);
+        const cnt = items.length;
+        const hasNonExam = items.some(e => detectContentType(e) !== "exam");
+        let countLabel = "قريباً إضافة الاختبارات";
+        if (cnt === 1) {
+          countLabel = hasNonExam ? "ملف واحد متاح الآن" : "اختبار واحد متاح الآن";
+        } else if (cnt > 1) {
+          countLabel = hasNonExam ? `${cnt} اختبارات ومذكرات متاحة` : `${cnt} اختبارات متاحة`;
+        }
         const tagsHtml = g.tags.map(t => `<span class="grade-tag">${t}</span>`).join("");
 
         const card = document.createElement("article");
@@ -1498,6 +1564,10 @@ let EXAMS = [
           </div>
         `;
         card.addEventListener("click", () => {
+          if (state.selectedGrade !== g.id) {
+            state.query = "";
+            $("searchInput").value = "";
+          }
           state.selectedGrade = g.id;
           renderGrades();
           renderExams();
@@ -1510,9 +1580,18 @@ let EXAMS = [
     }
 
     function renderExams() {
+      const panel = $("examsPanel");
+      const grid = $("examsGrid");
+      if (!state.selectedGrade) {
+        panel.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+      panel.classList.remove("hidden");
+
+      const gradeItems = EXAMS.filter(e => e.grade === state.selectedGrade);
       const q = state.query.trim().toLowerCase();
-      const filtered = EXAMS.filter(e => {
-        if (state.selectedGrade !== "all" && e.grade !== state.selectedGrade) return false;
+      const filtered = gradeItems.filter(e => {
         if (q) {
           const blob = `${e.title} ${e.grade} ${e.desc || ""} ${(e.topics || []).join(" ")}`.toLowerCase();
           if (!blob.includes(q)) return false;
@@ -1520,19 +1599,20 @@ let EXAMS = [
         return true;
       });
 
-      $("panelTitle").textContent = state.selectedGrade === "all"
-        ? "جميع الاختبارات المتاحة على المنصة"
+      const hasNonExamInGrade = gradeItems.some(e => detectContentType(e) !== "exam");
+      $("panelTitle").textContent = hasNonExamInGrade
+        ? `اختبارات ومذكرات ${state.selectedGrade}`
         : `اختبارات ${state.selectedGrade}`;
-      $("showAllGradesBtn").classList.toggle("hidden", state.selectedGrade === "all");
 
-      const grid = $("examsGrid");
       grid.innerHTML = "";
 
       if (filtered.length === 0) {
-        const label = state.selectedGrade === "all" ? "هذا البحث" : state.selectedGrade;
+        const emptyHeading = q
+          ? `لا توجد نتائج مطابقة للبحث في ${state.selectedGrade}`
+          : `لا توجد اختبارات مرفوعة لـ ${state.selectedGrade} حتى الآن`;
         grid.innerHTML = `
           <div class="empty-box">
-            <h3>لا توجد اختبارات مرفوعة لـ ${label} حتى الآن</h3>
+            <h3>${emptyHeading}</h3>
             <p>جارٍ تجهيز وإضافة الاختبارات التفاعلية لهذا الصف قريباً — يمكنك اختيار صف آخر أو التواصل عبر واتساب 01224418718.</p>
           </div>
         `;
@@ -1540,27 +1620,42 @@ let EXAMS = [
       }
 
       filtered.forEach(exam => {
+        const cType = detectContentType(exam);
+        const meta = TYPE_META[cType] || TYPE_META.exam;
         const topicsHtml = (exam.topics || []).map(t => `<span class="exam-topic">${t}</span>`).join("");
+        const typeBadgeHtml = meta.badge ? `<span class="e-badge ${meta.badgeClass}">${meta.badge}</span>` : "";
+        const linkAttrs = [];
+        if (meta.newTab || isExternalUrl(exam.file)) {
+          linkAttrs.push('target="_blank" rel="noopener"');
+        }
+        if (meta.download && !isExternalUrl(exam.file)) {
+          linkAttrs.push('download');
+        }
         const card = document.createElement("article");
         card.className = "exam-card";
         card.innerHTML = `
           <div class="exam-badges">
             <span class="e-badge e-badge-grade">${exam.grade}</span>
-            <span class="e-badge e-badge-count">${exam.count || "اختبار تفاعلي"}</span>
+            ${typeBadgeHtml}
+            <span class="e-badge e-badge-count">${exam.count || meta.defaultCount}</span>
           </div>
           <h4 class="exam-title">${exam.title}</h4>
           ${exam.desc ? `<p class="exam-desc">${exam.desc}</p>` : ""}
           ${topicsHtml ? `<div class="exam-topics">${topicsHtml}</div>` : ""}
-          <a class="exam-start-link" href="${exam.file}">ابدأ الاختبار الآن ←</a>
+          <a class="exam-start-link" href="${exam.file}" ${linkAttrs.join(" ")}>${meta.btn}</a>
         `;
         grid.appendChild(card);
       });
     }
 
     $("showAllGradesBtn").addEventListener("click", () => {
-      state.selectedGrade = "all";
+      state.selectedGrade = null;
+      state.query = "";
+      $("searchInput").value = "";
       renderGrades();
       renderExams();
+      const heading = document.querySelector(".section-heading");
+      if (heading) heading.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     $("searchInput").addEventListener("input", (e) => {
@@ -1568,15 +1663,18 @@ let EXAMS = [
       renderExams();
     });
 
-    // ===== UTF-8 Safe Base64 Helpers for GitHub API =====
-    function toBase64Utf8(str) {
-      const bytes = new TextEncoder().encode(str);
+    // ===== UTF-8 & Binary Safe Base64 Helpers for GitHub API =====
+    function toBase64Bytes(bytes) {
       let binary = "";
       const chunkSize = 0x8000;
       for (let i = 0; i < bytes.length; i += chunkSize) {
         binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
       }
       return btoa(binary);
+    }
+
+    function toBase64Utf8(str) {
+      return toBase64Bytes(new TextEncoder().encode(str));
     }
 
     function fromBase64Utf8(b64) {
@@ -1615,13 +1713,13 @@ let EXAMS = [
         $("ghStatusText").textContent = "✓ متصل بحسابك على GitHub — الإضافة والحذف يُنشران مباشرة على المنصة";
         $("ghSetupArea").classList.add("hidden");
         $("ghDisconnectBtn").classList.remove("hidden");
-        $("addExamBtn").textContent = "🚀 رفع ونشر الاختبار مباشرة على المنصة";
+        $("addExamBtn").textContent = "🚀 رفع ونشر المحتوى مباشرة على المنصة";
       } else {
         card.classList.remove("connected");
         $("ghStatusText").textContent = "🔒 اربط مفتاح GitHub مرة واحدة على جهازك للتحديث والحذف المباشر بضغطة واحدة";
         $("ghSetupArea").classList.remove("hidden");
         $("ghDisconnectBtn").classList.add("hidden");
-        $("addExamBtn").textContent = "+ إضافة الاختبار إلى القائمة";
+        $("addExamBtn").textContent = "+ إضافة المحتوى إلى القائمة";
       }
     }
 
@@ -1646,11 +1744,11 @@ let EXAMS = [
       return res.json();
     }
 
-    async function ghPutFile(path, textContent, commitMessage) {
+    async function ghPutBase64(path, base64Content, commitMessage) {
       const existing = await ghGetFile(path);
       const body = {
         message: commitMessage,
-        content: toBase64Utf8(textContent)
+        content: base64Content
       };
       if (existing && existing.sha) body.sha = existing.sha;
 
@@ -1664,6 +1762,10 @@ let EXAMS = [
         throw new Error(err.message || `فشل رفع الملف (${res.status})`);
       }
       return res.json();
+    }
+
+    async function ghPutFile(path, textContent, commitMessage) {
+      return ghPutBase64(path, toBase64Utf8(textContent), commitMessage);
     }
 
     async function ghDeleteFile(path, commitMessage) {
@@ -1700,10 +1802,14 @@ let EXAMS = [
         const el = clone.querySelector("#" + id);
         if (el) el.innerHTML = "";
       });
-      ["adminModal", "adminStatus", "selectedFileChip"].forEach(id => {
+      ["examsPanel", "adminModal", "adminStatus", "selectedFileChip", "ghDisconnectBtn"].forEach(id => {
         const el = clone.querySelector("#" + id);
         if (el) el.classList.add("hidden");
       });
+      const ghCard = clone.querySelector("#ghCard");
+      if (ghCard) ghCard.classList.remove("connected");
+      const ghSetup = clone.querySelector("#ghSetupArea");
+      if (ghSetup) ghSetup.classList.remove("hidden");
       const sInput = clone.querySelector("#searchInput");
       if (sInput) sInput.setAttribute("value", "");
       const tInput = clone.querySelector("#ghTokenInput");
@@ -1774,7 +1880,7 @@ let EXAMS = [
         }
         $("ghTokenInput").value = "";
         refreshGhUI();
-        setStatus("✓ تم الربط بنجاح! يمكنك الآن سحب أي اختبار ونشره أو حذفه مباشرة على المنصة.", "ok");
+        setStatus("✓ تم الربط بنجاح! يمكنك الآن سحب أي اختبار أو ملزمة ونشرها أو حذفها مباشرة على المنصة.", "ok");
       } catch (err) {
         setToken("");
         refreshGhUI();
@@ -1790,83 +1896,144 @@ let EXAMS = [
       setStatus("تم فصل المفتاح من هذا الجهاز.");
     });
 
-    // ===== Drag & Drop + File Picker Logic =====
+    // ===== Drag & Drop + Multi-Format File Picker Logic =====
+    const ALLOWED_EXTS = [".html", ".htm", ".pdf", ".docx", ".doc", ".pptx", ".ppt", ".xlsx", ".xls", ".jpg", ".jpeg", ".png", ".webp", ".gif", ".mp3", ".zip"];
+    const MAX_GH_MB = 24;
+
+    function formatFileSize(bytes) {
+      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      return Math.max(1, Math.round(bytes / 1024)) + " KB";
+    }
+
+    function autoDetectGradeFromText(sampleText) {
+      const sample = String(sampleText || "").toLowerCase();
+      if (sample.includes("الأول الإعدادي") || sample.includes("أولى إعدادي") || sample.includes("1 إعدادي") || sample.includes("1ع") || sample.includes("prep1")) {
+        $("fGrade").value = "الصف الأول الإعدادي";
+      } else if (sample.includes("الثاني الإعدادي") || sample.includes("ثانية إعدادي") || sample.includes("2 إعدادي") || sample.includes("2ع") || sample.includes("prep2")) {
+        $("fGrade").value = "الصف الثاني الإعدادي";
+      } else if (sample.includes("الثالث الإعدادي") || sample.includes("3 إعدادي") || sample.includes("3ع") || sample.includes("prep3")) {
+        $("fGrade").value = "الصف الثالث الإعدادي";
+      } else if (sample.includes("الأول الثانوي") || sample.includes("أولى ثانوي") || sample.includes("1 ثانوي") || sample.includes("1ث") || sample.includes("sec1")) {
+        $("fGrade").value = "الصف الأول الثانوي";
+      } else if (sample.includes("الثاني الثانوي") || sample.includes("ثانية ثانوي") || sample.includes("2 ثانوي") || sample.includes("2ث") || sample.includes("sec2")) {
+        $("fGrade").value = "الصف الثاني الثانوي";
+      }
+    }
+
     function clearPendingFile() {
       state.pendingFileName = "";
       state.pendingFileText = "";
+      state.pendingFileBase64 = "";
+      state.pendingIsHtml = false;
       $("filePicker").value = "";
       $("dropZone").classList.remove("has-file");
       $("selectedFileChip").classList.add("hidden");
       $("selectedFileChip").textContent = "";
-      $("dropTitle").textContent = "اسحب ملف الاختبار (HTML) وأفلته هنا — أو اضغط لاختياره من الهاتف أو الكمبيوتر";
+      $("dropTitle").textContent = "اسحب أي ملف (HTML / PDF / Word / PowerPoint / صورة) وأفلته هنا — أو اضغط لاختياره";
     }
 
     function handlePickedFile(file) {
       if (!file) return;
       const lowerName = file.name.toLowerCase();
-      if (!lowerName.endsWith(".html") && !lowerName.endsWith(".htm")) {
-        setStatus("يرجى اختيار ملف اختبار بامتداد .html فقط.", "err");
+      const matchedExt = ALLOWED_EXTS.find(ext => lowerName.endsWith(ext));
+      if (!matchedExt) {
+        setStatus("نوع الملف غير مدعوم. الأنواع المدعومة: HTML و PDF و Word و PowerPoint و Excel والصور و MP3 و ZIP.", "err");
         return;
       }
-      const safeName = file.name.trim().replace(/\s+/g, "_");
-      const reader = new FileReader();
-      reader.onload = () => {
-        const text = String(reader.result || "");
-        state.pendingFileName = safeName;
-        state.pendingFileText = text;
+      if (file.size > MAX_GH_MB * 1024 * 1024) {
+        setStatus(`حجم الملف (${formatFileSize(file.size)}) أكبر من الحد الموصى به (${MAX_GH_MB} MB) على GitHub. يُفضّل رفعه على Google Drive ولصق الرابط في خانة «اسم الملف أو الرابط الخارجي».`, "err");
+        return;
+      }
 
+      const safeName = file.name.trim().replace(/\s+/g, "_");
+      const isHtml = lowerName.endsWith(".html") || lowerName.endsWith(".htm");
+      const detectedType = detectContentType(safeName);
+      const sizeStr = formatFileSize(file.size);
+
+      const finishUi = (autoTitle) => {
         $("fFile").value = safeName;
+        $("fType").value = detectedType;
         $("dropZone").classList.add("has-file");
-        $("dropTitle").textContent = "✓ تم تجهيز ملف الاختبار بنجاح (اضغط لتغييره)";
-        const kb = Math.max(1, Math.round(file.size / 1024));
-        $("selectedFileChip").textContent = `${safeName} (${kb} KB)`;
+        $("dropTitle").textContent = "✓ تم تجهيز الملف بنجاح (اضغط لتغييره)";
+        $("selectedFileChip").textContent = `${safeName} (${sizeStr})`;
         $("selectedFileChip").classList.remove("hidden");
 
-        // Auto-detect title from <h1> or <title> using DOMParser
-        let rawTitle = "";
-        try {
-          const parsedDoc = new DOMParser().parseFromString(text, "text/html");
-          const h1El = parsedDoc.querySelector("h1");
-          rawTitle = (h1El ? h1El.textContent : (parsedDoc.title || "")).trim();
-        } catch (e) {}
-        if (rawTitle && !$("fTitle").value.trim()) {
-          $("fTitle").value = rawTitle;
+        if (autoTitle && !$("fTitle").value.trim()) {
+          $("fTitle").value = autoTitle;
         }
-
-        // Auto-detect question count
-        const qMarker = "ALL_QUESTIONS";
-        const qPos = text.indexOf(qMarker);
-        if (qPos !== -1) {
-          const openBr = text.indexOf("[", qPos);
-          const closeEnd = text.indexOf("];", openBr);
-          if (openBr !== -1 && closeEnd !== -1) {
-            try {
-              const parsed = JSON.parse(text.slice(openBr, closeEnd + 1));
-              if (Array.isArray(parsed) && parsed.length > 0) {
-                $("fCount").value = `${parsed.length} سؤالاً`;
-              }
-            } catch (e) {}
-          }
-        }
-
-        // Auto-detect grade
-        const sample = (rawTitle + " " + safeName).toLowerCase();
-        if (sample.includes("الأول الإعدادي") || sample.includes("أولى إعدادي") || sample.includes("prep1")) {
-          $("fGrade").value = "الصف الأول الإعدادي";
-        } else if (sample.includes("الثاني الإعدادي") || sample.includes("ثانية إعدادي") || sample.includes("prep2")) {
-          $("fGrade").value = "الصف الثاني الإعدادي";
-        } else if (sample.includes("الثالث الإعدادي") || sample.includes("3 إعدادي") || sample.includes("prep3")) {
-          $("fGrade").value = "الصف الثالث الإعدادي";
-        } else if (sample.includes("الأول الثانوي") || sample.includes("أولى ثانوي") || sample.includes("sec1")) {
-          $("fGrade").value = "الصف الأول الثانوي";
-        } else if (sample.includes("الثاني الثانوي") || sample.includes("ثانية ثانوي") || sample.includes("sec2")) {
-          $("fGrade").value = "الصف الثاني الثانوي";
-        }
-
-        setStatus(`تمت قراءة الملف ${safeName} — راجع البيانات واضغط زر النشر.`, "ok");
+        autoDetectGradeFromText((autoTitle || "") + " " + safeName);
+        setStatus(`تمت قراءة الملف ${safeName} (${sizeStr}) — راجع البيانات واضغط زر النشر.`, "ok");
       };
-      reader.readAsText(file, "UTF-8");
+
+      if (isHtml) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const text = String(reader.result || "");
+          state.pendingFileName = safeName;
+          state.pendingFileText = text;
+          state.pendingFileBase64 = "";
+          state.pendingIsHtml = true;
+
+          let rawTitle = "";
+          try {
+            const parsedDoc = new DOMParser().parseFromString(text, "text/html");
+            const h1El = parsedDoc.querySelector("h1");
+            rawTitle = (h1El ? h1El.textContent : (parsedDoc.title || "")).trim();
+          } catch (e) {}
+
+          const qMarker = "ALL_QUESTIONS";
+          const qPos = text.indexOf(qMarker);
+          if (qPos !== -1) {
+            const openBr = text.indexOf("[", qPos);
+            const closeEnd = text.indexOf("];", openBr);
+            if (openBr !== -1 && closeEnd !== -1) {
+              try {
+                const parsed = JSON.parse(text.slice(openBr, closeEnd + 1));
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                  $("fCount").value = `${parsed.length} سؤالاً`;
+                }
+              } catch (e) {}
+            }
+          }
+          finishUi(rawTitle);
+        };
+        reader.readAsText(file, "UTF-8");
+      } else {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const bytes = new Uint8Array(reader.result);
+          state.pendingFileName = safeName;
+          state.pendingFileText = "";
+          state.pendingFileBase64 = toBase64Bytes(bytes);
+          state.pendingIsHtml = false;
+
+          const baseTitle = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+          const meta = TYPE_META[detectedType] || TYPE_META.file;
+          $("fCount").value = `${meta.defaultCount} • ${sizeStr}`;
+          finishUi(baseTitle);
+        };
+        reader.readAsArrayBuffer(file);
+      }
     }
+
+    // Auto-detect when pasting an external link (YouTube / Google Drive)
+    $("fFile").addEventListener("input", () => {
+      const val = $("fFile").value.trim();
+      if (isExternalUrl(val)) {
+        state.pendingFileName = "";
+        state.pendingFileText = "";
+        state.pendingFileBase64 = "";
+        state.pendingIsHtml = false;
+        const detected = detectContentType(val);
+        if ($("fType").value === "auto" || $("fType").value === "exam") {
+          $("fType").value = detected;
+        }
+        const meta = TYPE_META[detected] || TYPE_META.link;
+        if (!$("fCount").value.trim() || $("fCount").value.trim() === "50 سؤالاً") {
+          $("fCount").value = meta.defaultCount;
+        }
+      }
+    });
 
     $("dropZone").addEventListener("click", () => $("filePicker").click());
     $("filePicker").addEventListener("change", (e) => {
@@ -1890,22 +2057,25 @@ let EXAMS = [
       const list = $("adminList");
       list.innerHTML = "";
       if (EXAMS.length === 0) {
-        list.innerHTML = '<div style="color:var(--muted); font-size:0.9rem;">لا توجد اختبارات مسجلة بعد.</div>';
+        list.innerHTML = '<div style="color:var(--muted); font-size:0.9rem;">لا توجد اختبارات أو ملفات مسجلة بعد.</div>';
         return;
       }
       EXAMS.forEach((ex, idx) => {
+        const cType = detectContentType(ex);
+        const meta = TYPE_META[cType] || TYPE_META.exam;
+        const typeTag = meta.badge ? ` • ${meta.badge}` : "";
         const row = document.createElement("div");
         row.className = "admin-item";
         row.innerHTML = `
           <div>
-            <div class="admin-item-info">${idx + 1}. ${ex.title} (${ex.grade})</div>
+            <div class="admin-item-info">${idx + 1}. ${ex.title} (${ex.grade}${typeTag})</div>
             <div class="admin-item-file">${ex.file}</div>
           </div>
           <button type="button" class="btn-del">حذف</button>
         `;
         const delBtn = row.querySelector(".btn-del");
         delBtn.addEventListener("click", async () => {
-          if (!confirm(`هل تريد حذف اختبار «${ex.title}» من المنصة؟`)) return;
+          if (!confirm(`هل تريد حذف «${ex.title}» من المنصة؟`)) return;
           const removed = EXAMS.splice(idx, 1)[0];
           renderAdminList();
           renderGrades();
@@ -1914,12 +2084,12 @@ let EXAMS = [
           if (getToken()) {
             delBtn.disabled = true;
             try {
-              setStatus("جاري حذف الاختبار وتحديث المنصة على GitHub...");
-              if ($("deleteFileFromGh").checked && removed.file && removed.file !== "index.html") {
-                await ghDeleteFile(removed.file, `حذف ملف الاختبار: ${removed.file}`).catch(() => {});
+              setStatus("جاري الحذف وتحديث المنصة على GitHub...");
+              if ($("deleteFileFromGh").checked && removed.file && removed.file !== "index.html" && !isExternalUrl(removed.file)) {
+                await ghDeleteFile(removed.file, `حذف ملف: ${removed.file}`).catch(() => {});
               }
-              await syncIndexHtmlToGitHub(`حذف اختبار: ${removed.title}`);
-              setStatus("✓ تم حذف الاختبار وتحديث المنصة مباشرة! سيختفي لدى الطلاب خلال دقيقة.", "ok");
+              await syncIndexHtmlToGitHub(`حذف محتوى: ${removed.title}`);
+              setStatus("✓ تم الحذف وتحديث المنصة مباشرة! سيختفي لدى الطلاب خلال دقيقة.", "ok");
             } catch (err) {
               EXAMS.splice(idx, 0, removed);
               renderAdminList();
@@ -1935,22 +2105,29 @@ let EXAMS = [
       });
     }
 
-    // ===== Add & Direct Publish =====
+    // ===== Add & Direct Publish (HTML, Binary Files, or External Links) =====
     $("addExamBtn").addEventListener("click", async () => {
       const title = $("fTitle").value.trim();
       const grade = $("fGrade").value;
-      const count = $("fCount").value.trim() || "اختبار تفاعلي";
-      const file = $("fFile").value.trim().replace(/\s+/g, "_");
+      const rawFile = $("fFile").value.trim();
+      const isExt = isExternalUrl(rawFile);
+      const file = isExt ? rawFile : rawFile.replace(/\s+/g, "_");
+      const chosenType = $("fType").value;
+      const finalType = detectContentType(file, chosenType);
+      const meta = TYPE_META[finalType] || TYPE_META.exam;
+      const count = $("fCount").value.trim() || meta.defaultCount;
       const desc = $("fDesc").value.trim();
       const topicsRaw = $("fTopics").value.trim();
       const topics = topicsRaw ? topicsRaw.split(/[،,]+/).map(s => s.trim()).filter(Boolean) : [];
 
       if (!title || !file) {
-        setStatus("يرجى اختيار ملف الاختبار أو كتابة العنوان واسم الملف أولاً.", "err");
+        setStatus("يرجى اختيار ملف أو لصق رابط، وكتابة العنوان أولاً.", "err");
         return;
       }
 
       const newEntry = { title, grade, count, desc, topics, file };
+      if (finalType !== "exam") newEntry.type = finalType;
+
       const existingIdx = EXAMS.findIndex(e => e.file === file);
       const backup = JSON.parse(JSON.stringify(EXAMS));
       if (existingIdx >= 0) EXAMS[existingIdx] = newEntry;
@@ -1959,25 +2136,30 @@ let EXAMS = [
       if (getToken()) {
         $("addExamBtn").disabled = true;
         try {
-          if (state.pendingFileText) {
+          if (!isExt && state.pendingIsHtml && state.pendingFileText) {
             setStatus(`1/2 جاري رفع ملف الاختبار (${file}) إلى المنصة...`);
             const finalExamHtml = $("autoInjectBackBtn").checked
               ? injectReturnButtonIfNeeded(state.pendingFileText)
               : state.pendingFileText;
             await ghPutFile(file, finalExamHtml, `إضافة اختبار: ${title}`);
+          } else if (!isExt && state.pendingFileBase64) {
+            setStatus(`1/2 جاري رفع الملف (${file}) إلى المنصة... قد يستغرق ثوانٍ للملفات الكبيرة...`);
+            await ghPutBase64(file, state.pendingFileBase64, `إضافة ملف: ${title}`);
           }
           setStatus("2/2 جاري تحديث الواجهة الرئيسية للمنصة...");
           await syncIndexHtmlToGitHub(`تحديث المنصة بإضافة: ${title}`);
 
           $("fTitle").value = "";
           $("fFile").value = "";
+          $("fType").value = "auto";
+          $("fCount").value = "50 سؤالاً";
           $("fDesc").value = "";
           $("fTopics").value = "";
           clearPendingFile();
           renderAdminList();
           renderGrades();
           renderExams();
-          setStatus("✓ تم رفع ونشر الاختبار مباشرة على المنصة بنجاح! سيظهر لجميع الطلاب خلال دقيقة واحدة.", "ok");
+          setStatus("✓ تم رفع ونشر المحتوى مباشرة على المنصة بنجاح! سيظهر لجميع الطلاب خلال دقيقة واحدة.", "ok");
         } catch (err) {
           EXAMS = backup;
           renderAdminList();
@@ -1990,6 +2172,8 @@ let EXAMS = [
       } else {
         $("fTitle").value = "";
         $("fFile").value = "";
+        $("fType").value = "auto";
+        $("fCount").value = "50 سؤالاً";
         $("fDesc").value = "";
         $("fTopics").value = "";
         clearPendingFile();
@@ -2062,5 +2246,6 @@ let EXAMS = [
     renderExams();
     checkAdminHash();
   </script>
-</body>
-</html>
+
+
+</body></html>
