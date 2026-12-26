@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المراجعة النهائية في النحو (50 سؤالاً) | الصف الثاني الإعدادي — منصة الأستاذ محمود مطر</title>
+  <style>
+    :root {
+      --primary: #0D223D;
+      --primary-dark: #081629;
+      --primary-mid: #15345B;
+      --teal: #0F766E;
+      --teal-light: #E6F4F1;
+      --gold: #D4A137;
+      --gold-light: #FDF6E7;
+      --bg: #F3F6FA;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #DCE4EE;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(13, 34, 61, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Segoe UI", "Cairo", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== Compact Sticky Topbar ===== */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 10px 16px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-badge {
+      background: var(--gold);
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .brand-title { font-size: 0.98rem; font-weight: 800; line-height: 1.3; }
+    .brand-sub { font-size: 0.76rem; color: #CBD5E1; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .back-platform-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #16A34A 0%, #0F766E 100%);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid rgba(134, 239, 172, 0.5);
+      white-space: nowrap;
+    }
+    .back-platform-btn:hover { filter: brightness(1.08); }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pill.timer-warn {
+      background: #DC2626;
+      border-color: #FCA5A5;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+    /* ===== Container ===== */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 18px auto;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-mid); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover:not(:disabled) { background: #0B5E58; }
+    .btn-gold { background: var(--gold); color: var(--primary-dark); }
+    .btn-gold:hover:not(:disabled) { background: #C2912B; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); background: #F8FAFC; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+
+    /* ===== Start Screen ===== */
+    .hero-card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 22px 18px 20px;
+      text-align: center;
+    }
+    .hero-banner h1 { font-size: clamp(1.25rem, 2.8vw, 1.7rem); font-weight: 900; margin-bottom: 5px; }
+    .hero-banner p { color: #CBD5E1; font-size: 0.88rem; }
+    .hero-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .hero-chip {
+      background: rgba(212, 161, 55, 0.2);
+      border: 1px solid rgba(212, 161, 55, 0.55);
+      color: #FDE68A;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .hero-body {
+      padding: 20px 18px;
+      display: grid;
+      gap: 16px;
+    }
+    .field-label {
+      display: block;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .choice-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+    .choice-card:hover { border-color: #94A3B8; background: #F8FAFC; }
+    .choice-card.active {
+      border-color: var(--teal);
+      background: var(--teal-light);
+    }
+    .choice-card-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #8A6110;
+      margin-bottom: 4px;
+    }
+    .choice-card-title { font-weight: 900; color: var(--primary); font-size: 0.94rem; margin-bottom: 2px; }
+    .choice-card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+    .filters-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      background: #F8FAFC;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #F8FAFC;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .toggles-group { display: flex; flex-wrap: wrap; gap: 14px; }
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .toggle-item input { width: 17px; height: 17px; accent-color: var(--teal); }
+    .pool-preview {
+      background: var(--primary);
+      color: #FDE68A;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .start-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .start-actions .btn-start { min-width: 230px; padding: 12px 26px; font-size: 1rem; }
+
+    .signature-strip {
+      text-align: center;
+      padding: 11px;
+      background: var(--gold-light);
+      border-top: 1px solid #F1DFB5;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    /* ===== Exam Layout ===== */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 275px;
+      gap: 16px;
+      align-items: start;
+    }
+    .mobile-map-btn { display: none; }
+
+    .progress-wrap {
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 9px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #14B8A6);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .progress-text { font-size: 0.82rem; font-weight: 800; color: var(--primary); white-space: nowrap; }
+
+    .question-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      padding: 18px;
+    }
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .badge-primary { background: var(--primary); color: #fff; }
+    .badge-teal { background: var(--teal-light); color: var(--teal); }
+    .badge-gold { background: var(--gold-light); color: #8A6110; }
+
+    .flag-btn {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .flag-btn.flagged { background: var(--warn-bg); border-color: #F59E0B; color: var(--warn); }
+
+    /* Reading Passage Box (Used in Alsadaqa) */
+    .passage-box {
+      background: #FFFDF7;
+      border: 1.5px solid #E5CFA0;
+      border-right: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .passage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .passage-label { font-size: 0.8rem; font-weight: 800; color: #8A6110; }
+    .passage-toggle {
+      background: none;
+      border: none;
+      color: var(--teal);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .passage-text {
+      font-size: 0.94rem;
+      line-height: 1.82;
+      color: #1E293B;
+      text-align: justify;
+    }
+
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      line-height: 1.68;
+    }
+
+    .options-list { display: grid; gap: 9px; }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      background: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .option-item:hover { border-color: #94A3B8; background: #F8FAFC; }
+    .option-item.selected { border-color: var(--primary); background: #EFF6FF; color: var(--primary-dark); }
+    .option-item.correct { border-color: var(--success); background: var(--success-bg); color: #14532D; }
+    .option-item.wrong { border-color: var(--danger); background: var(--danger-bg); color: #7F1D1D; }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: #fff;
+      color: var(--muted);
+    }
+    .option-item.selected .option-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .option-item.correct .option-letter { background: var(--success); border-color: var(--success); color: #fff; }
+    .option-item.wrong .option-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .instant-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border-right: 4px solid var(--teal);
+      background: #F8FAFC;
+    }
+    .instant-feedback.is-correct { background: var(--success-bg); border-right-color: var(--success); }
+    .instant-feedback.is-wrong { background: var(--danger-bg); border-right-color: var(--danger); }
+    .instant-feedback-title { font-weight: 900; margin-bottom: 4px; font-size: 0.92rem; }
+    .instant-feedback-reason { font-size: 0.88rem; color: #1E293B; line-height: 1.6; }
+
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== Navigator Sidebar / Mobile Modal ===== */
+    .nav-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      padding: 15px;
+      position: sticky;
+      top: 76px;
+    }
+    .nav-title {
+      font-weight: 900;
+      color: var(--primary);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-close-mobile { display: none; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-dot {
+      height: 35px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-dot.current { border: 2.5px solid var(--primary); background: #EFF6FF; }
+    .nav-dot.answered { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .nav-dot.practice-correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .nav-dot.practice-wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .nav-dot.flagged::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 1px solid #fff;
+    }
+    .nav-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* ===== Results Dashboard ===== */
+    .results-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .score-ring {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: conic-gradient(var(--gold) 0deg, var(--gold) var(--deg, 0deg), rgba(255,255,255,0.16) var(--deg, 0deg));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px;
+    }
+    .score-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--primary-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-pct { font-size: 1.7rem; font-weight: 900; color: #fff; line-height: 1.1; }
+    .score-sub { font-size: 0.78rem; color: var(--gold); font-weight: 800; margin-top: 2px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .kpi-box {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+    .kpi-val { font-size: 1.1rem; font-weight: 900; }
+    .kpi-lbl { font-size: 0.74rem; color: #CBD5E1; }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .panel-title { font-size: 1rem; font-weight: 900; color: var(--primary); margin-bottom: 12px; }
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .bar-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .bar-bg { height: 9px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .filter-tab {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .review-list { display: grid; gap: 12px; }
+    .review-card {
+      border: 1.5px solid var(--border);
+      border-right-width: 5px;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+    }
+    .review-card.status-correct { border-right-color: var(--success); }
+    .review-card.status-wrong { border-right-color: var(--danger); }
+    .review-card.status-skipped { border-right-color: #F59E0B; }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .status-pill { padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+    .status-pill.correct { background: var(--success-bg); color: var(--success); }
+    .status-pill.wrong { background: var(--danger-bg); color: var(--danger); }
+    .status-pill.skipped { background: var(--warn-bg); color: var(--warn); }
+
+    .review-passage {
+      font-size: 0.82rem;
+      color: #475569;
+      background: #FFFDF7;
+      border-right: 3px solid var(--gold);
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .review-q { font-size: 0.96rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 8px; }
+    .review-answers { display: grid; gap: 5px; margin-bottom: 8px; font-size: 0.86rem; }
+    .ans-line { padding: 6px 10px; border-radius: 8px; font-weight: 700; }
+    .ans-line.user-wrong { background: var(--danger-bg); color: #7F1D1D; }
+    .ans-line.user-correct { background: var(--success-bg); color: #14532D; }
+    .ans-line.right-ans { background: #ECFDF5; color: #065F46; border: 1px dashed #6EE7B7; }
+    .review-reason {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+    .review-reason strong { color: var(--primary); }
+
+    .footer {
+      text-align: center;
+      padding: 13px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      margin-top: auto;
+    }
+    .footer strong { color: var(--primary); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 41, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 250;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.12rem; }
+    .modal-box p { color: var(--muted); margin-bottom: 18px; font-size: 0.9rem; }
+    .modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    /* ===== Mobile Optimizations (Phones <= 860px) ===== */
+    @media (max-width: 860px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .mobile-map-btn { display: inline-flex; }
+      .nav-card {
+        display: none;
+        position: fixed;
+        inset: 0;
+        top: 0;
+        z-index: 220;
+        border-radius: 0;
+        border: none;
+        padding: 18px 16px;
+        overflow-y: auto;
+      }
+      .nav-card.mobile-open { display: block; }
+      .nav-close-mobile { display: inline-flex; }
+      .nav-grid { max-height: none; grid-template-columns: repeat(6, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 8px 12px; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 0.88rem; }
+      .brand-badge { font-size: 0.72rem; padding: 3px 8px; }
+      .back-platform-btn { padding: 5px 10px; font-size: 0.76rem; }
+      .pill { font-size: 0.74rem; padding: 4px 9px; }
+      .container { margin: 12px auto; padding: 0 10px; }
+      .hero-banner { padding: 16px 14px; }
+      .hero-body { padding: 14px 13px; gap: 13px; }
+      .option-grid { grid-template-columns: 1fr; }
+      .question-card { padding: 14px 13px; }
+      .q-text { font-size: 0.98rem; }
+      .option-item { padding: 11px 11px; font-size: 0.88rem; }
+      .results-header { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 16px; }
+      .panel { padding: 14px; }
+      .action-bar .btn { flex: 1 1 46%; font-size: 0.82rem; padding: 9px 10px; }
+    }
+
+    @media print {
+      .topbar, .action-bar, .filter-tabs, .btn, .nav-card { display: none !important; }
+      body { background: #fff; color: #000; }
+      .results-header { background: #fff; color: #000; border: 2px solid #0D223D; box-shadow: none; }
+      .results-header p, .kpi-lbl { color: #334155 !important; }
+      .kpi-box { border: 1px solid #CBD5E1; background: #F8FAFC; }
+      .kpi-val { color: #081629 !important; }
+      .score-ring-inner { background: #fff; border: 2px solid #0D223D; }
+      .score-pct, .score-sub { color: #081629 !important; }
+      .panel, .review-card { box-shadow: none; break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">2 إعدادي</div>
+        <div>
+          <div class="brand-title">المراجعة النهائية في النحو (50 سؤالاً)</div>
+          <div class="brand-sub">منصة الأستاذ محمود مطر التعليمية • نسخة الهاتف والكمبيوتر</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="back-platform-btn" href="index.html">🏠 العودة للمنصة</a>
+        <div class="pill hidden" id="answeredPill">0 / 50</div>
+        <div class="pill hidden" id="timerPill">45:00</div>
+        <button class="btn btn-gold btn-sm hidden" id="topSubmitBtn">تسليم</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="startScreen">
+      <div class="hero-card">
+        <div class="hero-banner">
+          <h1>المراجعة النهائية في النحو — الصف الثاني الإعدادي</h1>
+          <p>إعداد الأستاذ محمود مطر • 50 سؤالاً موضوعياً مع التصحيح الفوري والتعليل النحوي</p>
+          <div class="hero-chips">
+            <span class="hero-chip">50 سؤال نحو</span>
+            <span class="hero-chip">المعرب والمبني</span>
+            <span class="hero-chip">الضمائر</span>
+            <span class="hero-chip">أسلوب الشرط</span>
+            <span class="hero-chip">ثوابت الإعراب</span>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div>
+            <label class="field-label" for="studentName">اسم الطالب / الطالبة (يظهر في تقرير النتيجة):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="اكتب اسمك هنا..." />
+          </div>
+
+          <div>
+            <span class="field-label">1) اختر نطاق الاختبار:</span>
+            <div class="option-grid" id="scopeSelector">
+              <div class="choice-card active" data-scope="all">
+                <span class="choice-card-tag">المراجعة الكاملة</span>
+                <div class="choice-card-title">الاختبار الشامل (50 سؤالاً)</div>
+                <div class="choice-card-desc">كل دروس النحو المقررة مرتبة بالتدريج</div>
+              </div>
+              <div class="choice-card" data-scope="quick20">
+                <span class="choice-card-tag">اختبار سريع</span>
+                <div class="choice-card-title">اختبار متوازن (20 سؤالاً)</div>
+                <div class="choice-card-desc">5 أسئلة عشوائية من كل فرع نحوي</div>
+              </div>
+              <div class="choice-card" data-scope="branch">
+                <span class="choice-card-tag">درس محدد</span>
+                <div class="choice-card-title">التدرب على درس واحد</div>
+                <div class="choice-card-desc">اختر فرعاً محدداً للتدريب المركز</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filters-box hidden" id="branchFilterBox">
+            <div>
+              <label class="field-label" for="branchSelect">اختر الدرس النحوي:</label>
+              <select id="branchSelect" class="select-input">
+                <option value="المعرب والمبني">المعرب والمبني (16 سؤالاً)</option>
+                <option value="الضمائر">الضمائر (12 سؤالاً)</option>
+                <option value="أسلوب الشرط">أسلوب الشرط (14 سؤالاً)</option>
+                <option value="ثوابت الإعراب والمضارع">ثوابت الإعراب والمضارع (8 أسئلة)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">2) اختر نظام الاختبار:</span>
+            <div class="option-grid" id="modeSelector">
+              <div class="choice-card active" data-mode="practice">
+                <span class="choice-card-tag">الأفضل للمذاكرة</span>
+                <div class="choice-card-title">وضع التدريب والتعليل الفوري</div>
+                <div class="choice-card-desc">تظهر الإجابة الصحيحة والقاعدة النحوية مباشرة فور اختيارك لكل سؤال.</div>
+              </div>
+              <div class="choice-card" data-mode="exam">
+                <span class="choice-card-tag">اختبار تقييمي</span>
+                <div class="choice-card-title">وضع محاكي الامتحان الرسمي</div>
+                <div class="choice-card-desc">تُجيب عن جميع الأسئلة أولاً ثم تظهر الدرجة والتقرير الكامل بعد التسليم.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="toggles-row">
+            <div class="toggles-group">
+              <label class="toggle-item">
+                <input type="checkbox" id="enableTimer" checked />
+                تفعيل المؤقت الزمني
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="shuffleQuestions" />
+                خلط ترتيب الأسئلة عشوائياً
+              </label>
+            </div>
+            <div class="pool-preview" id="poolPreview">جاهز للتشغيل: 50 سؤالاً</div>
+          </div>
+
+          <div class="start-actions">
+            <button class="btn btn-teal btn-start" id="startExamBtn">ابدأ الاختبار الآن ←</button>
+          </div>
+        </div>
+
+        <div class="signature-strip">
+          منصة الأستاذ محمود مطر التعليمية • سلسلة التفوق في اللغة العربية
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EXAM SCREEN ==================== -->
+    <section id="examScreen" class="hidden">
+      <div class="progress-wrap">
+        <span class="progress-text" id="progressLabel">سؤال 1 من 50</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+        <span class="progress-text" id="progressPct">0%</span>
+        <button class="btn btn-outline btn-sm mobile-map-btn" id="openMobileMapBtn">الخريطة</button>
+      </div>
+
+      <div class="exam-layout">
+        <div>
+          <div class="question-card">
+            <div class="q-header">
+              <div class="q-badges">
+                <span class="badge badge-primary" id="qNumBadge">السؤال 1</span>
+                <span class="badge badge-teal" id="qBranchBadge">المعرب والمبني</span>
+              </div>
+              <button class="flag-btn" id="flagBtn">⚑ تمييز للمراجعة</button>
+            </div>
+
+            <div class="q-text" id="qText"></div>
+            <div class="options-list" id="optionsList"></div>
+
+            <div class="instant-feedback hidden" id="instantFeedback">
+              <div class="instant-feedback-title" id="instantFeedbackTitle"></div>
+              <div class="instant-feedback-reason" id="instantFeedbackReason"></div>
+            </div>
+
+            <div class="q-footer">
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" id="prevBtn">→ السابق</button>
+                <button class="btn btn-outline btn-sm" id="clearChoiceBtn">مسح الاختيار</button>
+              </div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="nextBtn">التالي ←</button>
+                <button class="btn btn-gold btn-sm hidden" id="finishBtn">إنهاء وتسليم ✓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="nav-card" id="navCard">
+          <div class="nav-title">
+            <span>خريطة الأسئلة</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="navSummary" style="font-size:0.8rem; color:var(--muted);">0 / 50</span>
+              <button class="btn btn-outline btn-sm nav-close-mobile" id="closeMobileMapBtn">إغلاق ✕</button>
+            </div>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div class="nav-legend">
+            <div class="legend-item"><span class="swatch" style="background:var(--teal);"></span> مُجاب</div>
+            <div class="legend-item"><span class="swatch" style="background:#F8FAFC; border:1px solid #CBD5E1;"></span> غير مُجاب</div>
+            <div class="legend-item"><span class="swatch" style="background:#F59E0B;"></span> مميّز للمراجعة</div>
+            <div class="legend-item"><span class="swatch" style="background:#EFF6FF; border:2px solid var(--primary);"></span> السؤال الحالي</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="resultsScreen" class="hidden">
+      <div class="results-header">
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring-inner">
+            <div class="score-pct" id="resPct">0%</div>
+            <div class="score-sub" id="resGrade">تقدير</div>
+          </div>
+        </div>
+        <div style="width:100%;">
+          <h2 style="font-size:1.3rem; margin-bottom:4px;">تقرير نتيجة اختبار النحو — الصف الثاني الإعدادي</h2>
+          <p id="resStudentMeta" style="color:#CBD5E1; font-size:0.85rem;"></p>
+          <p id="resMotivation" style="color:#FDE68A; font-size:0.88rem; font-weight:800; margin-top:4px;"></p>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiCorrect" style="color:#4ADE80;">0</div>
+              <div class="kpi-lbl">إجابات صحيحة</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiWrong" style="color:#F87171;">0</div>
+              <div class="kpi-lbl">إجابات خاطئة</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiSkipped" style="color:#FBBF24;">0</div>
+              <div class="kpi-lbl">بدون إجابة</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiScore" style="color:#FDE68A;">0 / 50</div>
+              <div class="kpi-lbl">الدرجة الإجمالية</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiTime">00:00</div>
+              <div class="kpi-lbl">الزمن المستغرق</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn btn-danger hidden" id="retryWrongBtn">التدرب على الأخطاء فقط</button>
+        <button class="btn btn-teal" id="restartSameBtn">إعادة نفس الاختبار</button>
+        <button class="btn btn-primary" id="backHomeBtn">تغيير الإعدادات</button>
+        <a class="btn btn-gold" href="index.html">🏠 العودة للمنصة الرئيسية</a>
+        <button class="btn btn-outline" onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">تحليل الأداء حسب الدروس النحوية</div>
+        <div class="analytics-grid" id="branchBars"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">التغذية الراجعة والإجابات النموذجية مع القاعدة النحوية</div>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="wrong">الأخطاء والمتروكة فقط</button>
+          <button class="filter-tab" data-filter="all">جميع الأسئلة</button>
+          <button class="filter-tab" data-filter="correct">الإجابات الصحيحة</button>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • المراجعة النهائية في النحو — الصف الثاني الإعدادي
+  </footer>
+
+  <!-- Confirm Submit Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal-box">
+      <h3>تأكيد تسليم الاختبار</h3>
+      <p id="confirmModalText"></p>
+      <div class="modal-actions">
+        <button class="btn btn-teal" id="confirmSubmitYes">نعم، اعرض النتيجة</button>
+        <button class="btn btn-outline" id="confirmSubmitNo">رجوع للمراجعة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALL_QUESTIONS = [{"id": 1, "branch": "المعرب والمبني", "q": "أي الكلمات الآتية تُعد اسمًا معربًا؟", "options": ["الذين", "مصر", "أنتما", "هما"], "ans": 1, "reason": "«مصر» اسم علم فهو معرب، أما (الذين) فاسم موصول مبني، و(أنتما، هما) ضميران مبنيان."}, {"id": 2, "branch": "المعرب والمبني", "q": "أي الظروف الآتية يُعد ظرفًا مبنيًا؟", "options": ["أمام", "تحت", "حيث", "خلف"], "ans": 2, "reason": "الظروف المبنية هي: (حيثُ، أمسِ، الآنَ، منذُ، مُذْ، إذ، إذا)، أما (أمام، تحت، خلف) فظروف معربة."}, {"id": 3, "branch": "المعرب والمبني", "q": "علامة بناء الظرفين (أمسِ) و(الآنَ) على الترتيب هي:", "options": ["الكسر — الفتح", "الفتح — السكون", "الضم — الكسر", "السكون — الضم"], "ans": 0, "reason": "تُبنى الظروف على حركة آخرها؛ فـ «أمسِ» ظرف مبني على الكسر، و«الآنَ» ظرف مبني على الفتح، بينما «حيثُ» مبني على الضم."}, {"id": 4, "branch": "المعرب والمبني", "q": "«كافأ المعلم الطالباتِ المتفوقاتِ» — علامة نصب كلمة (الطالباتِ) هي:", "options": ["الفتحة وهي علامة أصلية", "الياء وهي علامة فرعية", "الكسرة وهي علامة فرعية", "الضمة وهي علامة أصلية"], "ans": 2, "reason": "جمع المؤنث السالم يُنصب بالكسرة نيابةً عن الفتحة، لذلك تُعد الكسرة في حالة النصب علامة إعراب فرعية."}, {"id": 5, "branch": "المعرب والمبني", "q": "عند تحويل الاسم المبني إلى اسم معرب في جملة «إن هذا طالب مجتهد» تصبح الجملة:", "options": ["إن هذان طالبان مجتهدان", "إن هؤلاء طلاب مجتهدون", "إن ذلك طالب مجتهد", "إن هذين طالبان مجتهدان"], "ans": 3, "reason": "أسماء الإشارة مبنية ما عدا المثنى (هذان، هاتان)، وبما أنها وقعت اسم «إن» منصوبًا تصبح «هذين» بالياء، ويبقى الخبر مرفوعًا «طالبان مجتهدان»."}, {"id": 6, "branch": "المعرب والمبني", "q": "«المعلمة شرحتِ الدرسَ» — الفعل الماضي (شرحت) مبني على:", "options": ["الفتح", "السكون", "الضم", "الكسر"], "ans": 0, "reason": "التاء في «شرحت» تاء التأنيث الساكنة (حُركت بالكسر منعًا لالتقاء الساكنين فقط)، والفعل الماضي المتصل بتاء التأنيث يُبنى على الفتح."}, {"id": 7, "branch": "المعرب والمبني", "q": "«الفتيات فهمن الدرس» — الفعل (فهمن) مبني على:", "options": ["الفتح", "السكون", "الضم", "حذف النون"], "ans": 1, "reason": "الفعل الماضي إذا اتصلت به نون النسوة يُبنى على السكون (فَهِمْنَ)."}, {"id": 8, "branch": "المعرب والمبني", "q": "«واللهِ لأذاكرنَّ دروسي بجد» — الفعل المضارع (لأذاكرنَّ) مبني على:", "options": ["السكون لاتصاله بنون النسوة", "الضم لأنه لم يسبقه ناصب ولا جازم", "الفتح لاتصاله بنون التوكيد", "حذف النون لأنه من الأفعال الخمسة"], "ans": 2, "reason": "الفعل المضارع يُبنى على الفتح إذا اتصلت به نون التوكيد اتصالًا مباشرًا."}, {"id": 9, "branch": "المعرب والمبني", "q": "«اسعَ في الخير دائمًا» — علامة بناء فعل الأمر (اسعَ) هي:", "options": ["الفتح", "السكون", "حذف النون", "حذف حرف العلة"], "ans": 3, "reason": "فعل الأمر المعتل الآخر (أصله: يسعى) يُبنى على حذف حرف العلة (الألف)، وتوضع الفتحة دليلًا على الألف المحذوفة."}, {"id": 10, "branch": "المعرب والمبني", "q": "«أيها المعلمون، اشرحوا القواعد» و«المعلمون شرحوا القواعد» — علامة بناء (اشرحوا) و(شرحوا) على الترتيب:", "options": ["حذف النون — الضم", "الضم — حذف النون", "الضم — الضم", "السكون — الفتح"], "ans": 0, "reason": "«اشرحوا» فعل أمر اتصلت به واو الجماعة فيُبنى على حذف النون، أما «شرحوا» ففعل ماضٍ اتصلت به واو الجماعة فيُبنى على الضم."}, {"id": 11, "branch": "المعرب والمبني", "q": "«المسلمات يرجون الخير» و«المسلمون يرجون الخير» — الفعل (يرجون) في الجملتين على الترتيب:", "options": ["كلاهما مرفوع بثبوت النون", "الأول مبني على السكون، والثاني مرفوع بثبوت النون", "الأول مرفوع بثبوت النون، والثاني مبني على السكون", "كلاهما مبني على السكون"], "ans": 1, "reason": "مع «المسلمات» النون نون النسوة فيُبنى المضارع على السكون، أما مع «المسلمون» فالواو واو الجماعة فيُعرب مرفوعًا بثبوت النون."}, {"id": 12, "branch": "المعرب والمبني", "q": "«أنتِ تقضين بالحق» و«أنتن تقضين بالحق» — إعراب الفعل (تقضين) في الجملتين على الترتيب:", "options": ["الأول مبني على السكون، والثاني مرفوع بثبوت النون", "كلاهما مبني على الفتح", "الأول مرفوع بثبوت النون، والثاني مبني على السكون", "كلاهما مرفوع بالضمة المقدرة"], "ans": 2, "reason": "في «أنتِ تقضين» اتصلت به ياء المخاطبة فهو من الأفعال الخمسة مرفوع بثبوت النون، وفي «أنتن تقضين» اتصلت به نون النسوة فهو مبني على السكون."}, {"id": 13, "branch": "المعرب والمبني", "q": "«المسلمات ......... رمضان إيمانًا واحتسابًا» — الاختيار الصحيح نحوياً لملء الفراغ هو:", "options": ["يصومون", "يصوموا", "تصومون", "يصمن"], "ans": 3, "reason": "عند إسناد الفعل المضارع «يصوم» إلى نون النسوة يُبنى على السكون وتُحذف الواو منعًا لالتقاء الساكنين فيصبح «يَصُمْنَ»."}, {"id": 14, "branch": "المعرب والمبني", "q": "ما التصويب النحوي الصحيح لجملة «اللهم صلي على محمد»؟", "options": ["اللهم صلِّ على محمد", "اللهم صليِ على محمد", "اللهم صلى على محمد", "اللهم صلوا على محمد"], "ans": 0, "reason": "«صلِّ» فعل أمر (للدعاء) معتل الآخر بالياء، فيُبنى على حذف حرف العلة (الياء) ويُعوض عنها بالكسرة تحت اللام المشددة."}, {"id": 15, "branch": "المعرب والمبني", "q": "«جاء الذي اجتهد في المذاكرة» — لجعل الاسم المبني (الذي) معربًا نكتب:", "options": ["جاء الذين اجتهدوا في المذاكرة", "جاء اللذان اجتهدا في المذاكرة", "جاءت التي اجتهدت في المذاكرة", "جاء اللذين اجتهدا في المذاكرة"], "ans": 1, "reason": "الأسماء الموصولة مبنية ما عدا المثنى (اللذان، اللتان) فيُعرب إعراب المثنى، وبما أنه فاعل مرفوع نكتب «اللذان» بالألف."}, {"id": 16, "branch": "المعرب والمبني", "q": "«لا تهملوا العمل؛ فالمصريون لا يهملون العمل» — إعراب الفعلين (تهملوا) و(يهملون) على الترتيب:", "options": ["الأول مرفوع بحذف النون، والثاني مجزوم بثبوت النون", "كلاهما مبني على حذف النون", "الأول مجزوم بحذف النون، والثاني مرفوع بثبوت النون", "الأول منصوب بحذف النون، والثاني مجزوم بالسكون"], "ans": 2, "reason": "«لا تهملوا» مسبوق بـ «لا الناهية» الجازمة فهو مجزوم بحذف النون، أما «لا يهملون» فمسبوق بـ «لا النافية» غير المؤثرة فهو مرفوع بثبوت النون."}, {"id": 17, "branch": "الضمائر", "q": "«وطننا عزيز علينا» — الضمير المتصل (نا) في كلمة (وطننا) في محل:", "options": ["رفع فاعل", "نصب مفعول به", "رفع مبتدأ", "جر مضاف إليه"], "ans": 3, "reason": "أي ضمير يتصل بالاسم (وطن + نا) يُعرب ضميرًا بارزًا متصلًا مبنيًا في محل جر مضاف إليه."}, {"id": 18, "branch": "الضمائر", "q": "«إنك مجتهد في عملك» — المحل الإعرابي للضمير (الكاف) في (إنك) و(عملك) على الترتيب:", "options": ["نصب اسم إن — جر مضاف إليه", "رفع اسم إن — نصب مفعول به", "جر مضاف إليه — نصب اسم إن", "رفع مبتدأ — جر اسم مجرور"], "ans": 0, "reason": "الضمير المتصل بـ «إن» وأخواتها في محل نصب اسم إن، والضمير المتصل بالاسم «عملك» في محل جر مضاف إليه."}, {"id": 19, "branch": "الضمائر", "q": "أي الكلمات الآتية تشتمل على ضمير متصل في محل نصب؟", "options": ["أصبحتم", "كأننا", "إلينا", "تعاونوا"], "ans": 1, "reason": "«كأننا» فيها الضمير (نا) متصل بحرف ناسخ (كأن) فهو في محل نصب اسم كأن؛ أما (أصبحتم، تعاونوا) ففي محل رفع، و(إلينا) في محل جر."}, {"id": 20, "branch": "الضمائر", "q": "«أكرمنا ذا العلم» و«أكرمنا ذو المال» — المحل الإعرابي للضمير (نا) في الجملتين على الترتيب:", "options": ["كلاهما في محل رفع فاعل", "الأول في محل نصب مفعول به، والثاني في محل رفع فاعل", "الأول في محل رفع فاعل، والثاني في محل نصب مفعول به", "كلاهما في محل نصب مفعول به"], "ans": 2, "reason": "في «أكرمْنا ذا العلم» كلمة «ذا» منصوبة (مفعول به) فتكون «نا» فاعلًا، أما في «أكرمَنا ذو المال» فكلمة «ذو» مرفوعة (فاعل) فتكون «نا» في محل نصب مفعول به."}, {"id": 21, "branch": "الضمائر", "q": "«أنتِ تنظفين البيت بمهارة» — الضمير المتصل في هذه الجملة هو:", "options": ["الضمير (أنتِ)", "نون النسوة", "تاء الخطاب", "ياء المخاطبة في (تنظفين)"], "ans": 3, "reason": "«أنتِ» ضمير منفصل، والنون في «تنظفين» علامة رفع (ثبوت النون)، أما الضمير المتصل فهو «ياء المخاطبة» في محل رفع فاعل."}, {"id": 22, "branch": "الضمائر", "q": "أي الكلمات الآتية تشتمل على «نون النسوة»؟", "options": ["يكتبن", "يكتبون", "تكتبين", "كتبتن"], "ans": 0, "reason": "النون في «يكتبن» نون النسوة (ضمير رفع)، أما في (يكتبون، تكتبين) فعلامة رفع، وفي (كتبتن) الضمير هو التاء والنون المشددة علامة جمع الإناث."}, {"id": 23, "branch": "الضمائر", "q": "«العالمة كانت مجتهدة» — الضمير المستتر في الجملة تقديره:", "options": ["هو", "هي", "أنتِ", "نحن"], "ans": 1, "reason": "اسم الفعل الناسخ «كانت» ضمير مستتر تقديره «هي» يعود على «العالمة»، والتاء للتأنيث لا محل لها من الإعراب."}, {"id": 24, "branch": "الضمائر", "q": "«احذرِ التسويفَ» و«احذروا التسويفَ» — الفاعل في الجملتين على الترتيب هو:", "options": ["التسويف — التسويف", "واو الجماعة — ضمير مستتر تقديره أنت", "ضمير مستتر تقديره أنت — واو الجماعة", "ضمير مستتر تقديره هو — ألف الاثنين"], "ans": 2, "reason": "في فعل الأمر للمفرد المذكر «احذر» الفاعل ضمير مستتر وجوبًا تقديره «أنت»، وفي «احذروا» الفاعل ضمير بارز متصل هو «واو الجماعة»."}, {"id": 25, "branch": "الضمائر", "q": "«لسنا مهملين في واجبنا» — الضمير المتصل في (لسنا) يُعرب في محل:", "options": ["نصب مفعول به", "جر مضاف إليه", "رفع فاعل", "رفع اسم ليس"], "ans": 3, "reason": "«ليس» من أخوات كان الناسخة، فالضمير المتصل بها (نا) مبني في محل رفع اسم «ليس»."}, {"id": 26, "branch": "الضمائر", "q": "«التعليم هو مفتاح التقدم» — المحل الإعرابي للضمير المنفصل (هو) هو:", "options": ["في محل رفع مبتدأ ثانٍ", "في محل رفع خبر المبتدأ", "في محل رفع فاعل", "في محل نصب مفعول به"], "ans": 0, "reason": "«التعليم» مبتدأ أول، و«هو» ضمير منفصل مبني في محل رفع مبتدأ ثانٍ، و«مفتاح» خبر المبتدأ الثاني، والجملة الاسمية خبر المبتدأ الأول."}, {"id": 27, "branch": "الضمائر", "q": "أي الجمل الآتية كُتبت بصورة نحوية وإملائية صحيحة تمامًا؟", "options": ["هما اجتهدان في المذاكرة", "هنّ ذاكرن الدرس بجد", "جزاكي الله خيرًا يا أختي", "أنتم طالبات نشيطات"], "ans": 1, "reason": "«هنّ ذاكرن» صحيحة (ماضٍ متصل بنون النسوة)، أما الصواب في الباقي: (هما اجتهدا، جزاكِ الله خيرًا، أنتنّ طالبات نشيطات)."}, {"id": 28, "branch": "الضمائر", "q": "«الطالب كان فاشلًا وأصبح متفوقًا» — الضمير المستتر في الفعلين (كان، أصبح) تقديره ومحله الإعرابي:", "options": ["تقديره (هو) في محل رفع فاعل", "تقديره (أنت) في محل نصب مفعول به", "تقديره (هو) في محل رفع اسم الفعل الناسخ", "تقديره (هي) في محل رفع مبتدأ"], "ans": 2, "reason": "اسما الفعلين الناسخين «كان» و«أصبح» ضميران مستتران تقديرهما «هو» يعود على «الطالب» في محل رفع اسم كان واسم أصبح."}, {"id": 29, "branch": "أسلوب الشرط", "q": "«أينما تتوطن الأخلاق تسمُ النفس» — علامة جزم فعل الشرط وجواب الشرط على الترتيب:", "options": ["حذف حرف العلة — السكون", "حذف النون — حذف حرف العلة", "السكون — السكون", "السكون — حذف حرف العلة"], "ans": 3, "reason": "«تتوطن» صحيح الآخر فيُجزم بالسكون، أما «تسمُ» (أصله: تسمو) فمعتل الآخر بالواو فيُجزم بحذف حرف العلة."}, {"id": 30, "branch": "أسلوب الشرط", "q": "«أينما تعملي بجد يعلُ شأنك» — علامة جزم فعل الشرط (تعملي) هي:", "options": ["حذف النون", "حذف حرف العلة", "السكون", "الكسرة"], "ans": 0, "reason": "«تعملي» من الأفعال الخمسة لاتصاله بياء المخاطبة (أصله: تعملين)، ولذلك يُجزم بحذف النون."}, {"id": 31, "branch": "أسلوب الشرط", "q": "«أين تسر في مصر ترَ العجائب» — علامة جزم الفعلين (تسر) و(ترَ) على الترتيب:", "options": ["حذف حرف العلة — حذف حرف العلة", "السكون — حذف حرف العلة", "السكون — السكون", "حذف حرف العلة — السكون"], "ans": 1, "reason": "«تسر» (أصله: تسير) صحيح الآخر فيُجزم بالسكون وحُذفت الياء منعًا لالتقاء الساكنين، أما «ترَ» (أصله: ترى) فمعتل الآخر فيُجزم بحذف حرف العلة."}, {"id": 32, "branch": "أسلوب الشرط", "q": "«متى تأتيا أحتفِ بكما» — علامة جزم فعل الشرط (تأتيا) وجواب الشرط (أحتفِ) على الترتيب:", "options": ["حذف حرف العلة — السكون", "السكون — حذف النون", "حذف النون — حذف حرف العلة", "حذف النون — حذف النون"], "ans": 2, "reason": "«تأتيا» من الأفعال الخمسة (اتصل بألف الاثنين) فيُجزم بحذف النون، و«أحتفِ» (أصله: أحتفي) معتل الآخر بالياء فيُجزم بحذف حرف العلة."}, {"id": 33, "branch": "أسلوب الشرط", "q": "أداة الشرط الجازمة التي تُستخدم للزمان هي:", "options": ["أينما", "كيفما", "مهما", "أيان"], "ans": 3, "reason": "«متى، أيان» أداتا شرط للزمان، أما (أينما) فللمكان، و(كيفما) للحال، و(مهما) لغير العاقل."}, {"id": 34, "branch": "أسلوب الشرط", "q": "«......... كتاب تقرأه ينفعك» — أداة الشرط الجازمة الوحيدة التي تصلح في الفراغ هي:", "options": ["أيّ", "متى", "أينما", "مهما"], "ans": 0, "reason": "أداة الشرط «أي» هي الأداة الوحيدة التي يأتي بعدها اسم ظاهر يُعرب مضافًا إليه، ويتحدد معناها بحسب ما تُضاف إليه."}, {"id": 35, "branch": "أسلوب الشرط", "q": "عند الربط بأداة شرط جازمة بين الجملتين (يكون مضيعًا وقته — يصيبه الندم) نقول:", "options": ["من يكون مضيعًا وقته يصيبه الندم", "من يكن مضيعًا وقته يصبه الندم", "من يكُ مضيعًا وقته يصبُه الندم", "من يكن مضيعًا وقته يصيبه الندم"], "ans": 1, "reason": "الفعلان صحيحا الآخر يُجزمان بالسكون، ويُحذف حرف العلة قبل الآخر في كليهما منعًا لالتقاء الساكنين: (يكن — يصبه)."}, {"id": 36, "branch": "أسلوب الشرط", "q": "عند الربط بأداة شرط جازمة بين (تغرسين القيم — ترين الفضيلة) تصبح الجملة:", "options": ["متى تغرسين القيم ترين الفضيلة", "متى تغرسِ القيم ترَ الفضيلة", "متى تغرسي القيم تري الفضيلة", "متى تغرسي القيم ترين الفضيلة"], "ans": 2, "reason": "الفعلان من الأفعال الخمسة لاتصالهما بياء المخاطبة، فتُحذف النون من كليهما علامةً للجزم: (تغرسي — تري)."}, {"id": 37, "branch": "أسلوب الشرط", "q": "«من قال الصدق علت منزلته» — عند جعل فعلي الشرط والجواب مضارعين نكتب:", "options": ["من يقول الصدق تعلو منزلته", "من يقل الصدق تعلو منزلته", "من يقول الصدق تعلُ منزلته", "من يقل الصدق تعلُ منزلته"], "ans": 3, "reason": "«يقل» مجزوم بالسكون وحُذفت الواو منعًا لالتقاء الساكنين، و«تعلُ» مجزوم بحذف حرف العلة (الواو)."}, {"id": 38, "branch": "أسلوب الشرط", "q": "«متى تفِ بوعودك ......... محبوبة» — الاختيار الصحيح لخطاب المفردة المؤنثة في الفراغ هو:", "options": ["تكوني", "تكونين", "تكن", "تكون"], "ans": 0, "reason": "الخطاب للمفردة المؤنثة (محبوبة)، فيأتي الفعل من الأفعال الخمسة مجزومًا بحذف النون «تكوني» (أصلها: تكونين)."}, {"id": 39, "branch": "أسلوب الشرط", "q": "«ينال السعادة مَن يرضى بما قسم الله له» — نوع (مَن) في الجملة السابقة هو:", "options": ["شرطية جازمة", "اسم موصول بمعنى الذي", "استفهامية", "حرف جر"], "ans": 1, "reason": "«مَن» هنا بمعنى (الذي) وليست شرطية؛ بدليل عدم وجود جواب شرط وبقاء الفعل «يرضى» مرفوعًا دون حذف الألف."}, {"id": 40, "branch": "أسلوب الشرط", "q": "«لو تقرأ كثيرًا تسمُ بنفسك» — تصويب الخطأ النحوي في الجملة هو:", "options": ["لو تقرئ كثيرًا تسمُ بنفسك", "لو تقرأْ كثيرًا تسمُ بنفسك", "لو تقرأُ كثيرًا تسمو بنفسك", "لو تقرأُ كثيرًا تسمي بنفسك"], "ans": 2, "reason": "«لو» أداة شرط غير جازمة، فلا تحذف حرف العلة من جواب الشرط؛ لذا يُكتب الفعل مرفوعًا «تسمو» بإثبات الواو."}, {"id": 41, "branch": "أسلوب الشرط", "q": "«إذا ينصتُ الطلابُ ......... الدرسَ» — التكملة الصحيحة نحوياً هي:", "options": ["يفهموا", "فهمواْ بحذف النون", "يفهمْ", "يفهمون"], "ans": 3, "reason": "«إذا» أداة شرط غير جازمة، لذا يبقى الفعل المضارع بعدها مرفوعًا بثبوت النون «يفهمون»."}, {"id": 42, "branch": "أسلوب الشرط", "q": "أي الجمل الآتية صحيحة في استخدام أداة الشرط غير الجازمة (كلما)؟", "options": ["كلما زاد اجتهادك، ارتفع شأنك", "كلما زرنا الأقارب، نسعد بهم", "كلما سمت نفسك، ارتقِ شأنك", "كلما تقرأ، كلما تزداد معرفتك"], "ans": 0, "reason": "أداة الشرط غير الجازمة «كلما» تفيد التكرار ولا يدخل إلا على الفعل الماضي في الشرط والجواب، ولا يصح تكرارها في الجواب."}, {"id": 43, "branch": "ثوابت الإعراب والمضارع", "q": "«لتعطف على الفقير» و«اجتهد لتنجح» — نوع اللام وإعراب الفعل بعدها على الترتيب:", "options": ["لام التعليل (منصوب) — لام الأمر (مجزوم)", "لام الأمر (مجزوم) — لام التعليل (منصوب)", "كلاهما لام التعليل (منصوب)", "كلاهما لام الأمر (مجزوم)"], "ans": 1, "reason": "«لتعطفْ» لام الأمر الجازمة (تفيد الطلب)، أما «لتنجحَ» فلام التعليل الناصبة (تبيّن سبب الاجتهاد)."}, {"id": 44, "branch": "ثوابت الإعراب والمضارع", "q": "«إتقان العمل أمر ضروري؛ لأننا نعمل أملًا في تقدم بلادنا عملًا عظيمًا» — إعراب (أملًا) و(عملًا) على الترتيب:", "options": ["حال منصوبة — مفعول به منصوب", "مفعول مطلق — مفعول لأجله", "مفعول لأجله — مفعول مطلق", "تمييز منصوب — نعت منصوب"], "ans": 2, "reason": "«أملًا» مفعول لأجله (إجابة عن: لماذا نعمل؟)، و«عملًا» مفعول مطلق مبين للنوع مأخوذ من لفظ الفعل (نعمل)."}, {"id": 45, "branch": "ثوابت الإعراب والمضارع", "q": "«إن تجعل القراءة جزءًا من يومك، يتفتح ذهنك» — إعراب كلمة (جزءًا) هو:", "options": ["حال منصوبة بالفتحة", "خبر إن منصوب بالفتحة", "مفعول لأجله منصوب بالفتحة", "مفعول به ثانٍ منصوب بالفتحة"], "ans": 3, "reason": "الفعل «جعل» من الأفعال التي تنصب مفعولين أصلهما المبتدأ والخبر؛ «القراءة» مفعول به أول، و«جزءًا» مفعول به ثانٍ منصوب بالفتحة."}, {"id": 46, "branch": "ثوابت الإعراب والمضارع", "q": "«أبناء مصر يُبنى بهم المستقبلُ، وتُقام المؤتمراتُ نشرًا للأفكار» — إعراب (المستقبلُ) و(المؤتمراتُ) هو:", "options": ["نائب فاعل مرفوع بالضمة", "فاعل مرفوع بالضمة", "مبتدأ مؤخر مرفوع بالضمة", "مفعول به منصوب"], "ans": 0, "reason": "الفعلان «يُبنى» و«تُقام» مبنيان للمجهول، والاسم المرفوع بعد الفعل المبني للمجهول يُعرب نائب فاعل مرفوعًا."}, {"id": 47, "branch": "ثوابت الإعراب والمضارع", "q": "«لم يستطع الحاقدون أن ينالوا من عزيمة المخلصين» — علامة إعراب الفعلين (يستطع) و(ينالوا) على الترتيب:", "options": ["حذف حرف العلة — حذف النون", "السكون — حذف النون", "السكون — ثبوت النون", "الفتحة — حذف النون"], "ans": 1, "reason": "«يستطعْ» مجزوم بـ «لم» وعلامة جزمه السكون (وحُذفت الياء منعًا لالتقاء الساكنين)، و«ينالوا» منصوب بـ «أن» وعلامة نصبه حذف النون."}, {"id": 48, "branch": "ثوابت الإعراب والمضارع", "q": "«فاحرص على أن تكون واحدًا منهم لتعيش سعيدًا ويفخر بك أبواك» — إعراب (سعيدًا) و(أبواك) على الترتيب:", "options": ["مفعول به — مضاف إليه", "نعت منصوب — فاعل مرفوع بالواو", "حال منصوبة — فاعل مرفوع بالألف", "مفعول لأجله — نائب فاعل مرفوع بالألف"], "ans": 2, "reason": "«سعيدًا» حال منصوبة بالفتحة (كيف تعيش؟)، و«أبواك» مثنى (أبوان وحُذفت النون للإضافة) فاعل مرفوع وعلامة رفعه الألف لأنه مثنى."}, {"id": 49, "branch": "ثوابت الإعراب والمضارع", "q": "«يسعى المجتهد لتحقيق التفوق ويبذل كل جهده، فهو ذو عزيمة» — إعراب كلمة (عزيمة) هو:", "options": ["خبر مرفوع بالضمة", "نعت مرفوع بالضمة", "مفعول به منصوب بالفتحة", "مضاف إليه مجرور بالكسرة"], "ans": 3, "reason": "«ذو» من الأسماء الخمسة بمعنى صاحب (خبر مرفوع بالواو)، وما يأتي بعد الأسماء الخمسة يُعرب دائمًا مضافًا إليه مجرورًا."}, {"id": 50, "branch": "ثوابت الإعراب والمضارع", "q": "«الوقت هو العمر؛ لذلك حرر المصريون أرضهم تحريرًا» — نوع المفعول المطلق (تحريرًا) هو:", "options": ["مؤكد للفعل", "مبين للنوع", "مبين للعدد", "مفعول لأجله وليس مفعولًا مطلقًا"], "ans": 0, "reason": "المفعول المطلق «تحريرًا» لم يأتِ بعده نعت ولا مضاف إليه، فيكون نوعه مؤكدًا للفعل."}];
+    const BRANCHES = ["المعرب والمبني", "الضمائر", "أسلوب الشرط", "ثوابت الإعراب والمضارع"];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+
+    const state = {
+      scope: "all",
+      mode: "practice",
+      enableTimer: true,
+      shuffle: false,
+      studentName: "",
+      activeQuestions: [],
+      currentIndex: 0,
+      answers: {},
+      flagged: new Set(),
+      timerId: null,
+      totalSeconds: 0,
+      remainingSeconds: 0,
+      startTimeMs: 0,
+      reviewFilter: "wrong"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionPool() {
+      if (state.scope === "quick20") {
+        let pool = [];
+        BRANCHES.forEach(b => {
+          const sub = shuffleArray(ALL_QUESTIONS.filter(q => q.branch === b));
+          pool = pool.concat(sub.slice(0, 5));
+        });
+        return state.shuffle ? shuffleArray(pool) : pool;
+      }
+      let pool = ALL_QUESTIONS;
+      if (state.scope === "branch") {
+        const sel = $("branchSelect").value;
+        pool = pool.filter(q => q.branch === sel);
+      }
+      return state.shuffle ? shuffleArray(pool) : [...pool];
+    }
+
+    function updatePoolPreview() {
+      state.shuffle = $("shuffleQuestions").checked;
+      $("branchFilterBox").classList.toggle("hidden", state.scope !== "branch");
+      const cnt = buildQuestionPool().length;
+      $("poolPreview").textContent = `جاهز للتشغيل: ${cnt} سؤالاً`;
+      $("startExamBtn").disabled = cnt === 0;
+    }
+
+    document.querySelectorAll("#scopeSelector .choice-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#scopeSelector .choice-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        state.scope = card.dataset.scope;
+        updatePoolPreview();
+      });
+    });
+
+    document.querySelectorAll("#modeSelector .choice-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#modeSelector .choice-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        state.mode = card.dataset.mode;
+      });
+    });
+
+    $("branchSelect").addEventListener("change", updatePoolPreview);
+    $("shuffleQuestions").addEventListener("change", updatePoolPreview);
+
+    $("openMobileMapBtn").addEventListener("click", () => $("navCard").classList.add("mobile-open"));
+    $("closeMobileMapBtn").addEventListener("click", () => $("navCard").classList.remove("mobile-open"));
+
+    function startExam(customPool = null) {
+      state.studentName = $("studentName").value.trim();
+      state.enableTimer = $("enableTimer").checked;
+      state.shuffle = $("shuffleQuestions").checked;
+
+      const pool = customPool ? [...customPool] : buildQuestionPool();
+      if (!pool.length) return;
+
+      state.activeQuestions = pool;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = new Set();
+      state.startTimeMs = Date.now();
+
+      state.totalSeconds = Math.max(300, state.activeQuestions.length * 55);
+      state.remainingSeconds = state.totalSeconds;
+
+      clearInterval(state.timerId);
+      $("timerPill").classList.remove("timer-warn");
+      if (state.enableTimer) {
+        $("timerPill").classList.remove("hidden");
+        updateTimerUI();
+        state.timerId = setInterval(() => {
+          state.remainingSeconds--;
+          updateTimerUI();
+          if (state.remainingSeconds <= 0) {
+            clearInterval(state.timerId);
+            finishExam();
+          }
+        }, 1000);
+      } else {
+        $("timerPill").classList.add("hidden");
+      }
+
+      $("startScreen").classList.add("hidden");
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("answeredPill").classList.remove("hidden");
+      $("topSubmitBtn").classList.remove("hidden");
+
+      buildNavGrid();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    function updateTimerUI() {
+      $("timerPill").textContent = "⏱ " + formatTime(state.remainingSeconds);
+      if (state.remainingSeconds <= 180) $("timerPill").classList.add("timer-warn");
+    }
+
+    function buildNavGrid() {
+      const grid = $("navGrid");
+      grid.innerHTML = "";
+      state.activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-dot";
+        btn.textContent = idx + 1;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          $("navCard").classList.remove("mobile-open");
+          renderQuestion();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateNavAndProgress() {
+      const total = state.activeQuestions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      $("answeredPill").textContent = `${answeredCount} / ${total}`;
+      $("navSummary").textContent = `${answeredCount} / ${total}`;
+      $("progressLabel").textContent = `سؤال ${state.currentIndex + 1} من ${total}`;
+      $("progressBarFill").style.width = pct + "%";
+      $("progressPct").textContent = pct + "%";
+
+      const dots = $("navGrid").children;
+      state.activeQuestions.forEach((q, idx) => {
+        const dot = dots[idx];
+        dot.className = "nav-dot";
+        if (idx === state.currentIndex) dot.classList.add("current");
+        if (state.flagged.has(q.id)) dot.classList.add("flagged");
+        if (state.answers[q.id] !== undefined) {
+          if (state.mode === "practice") {
+            dot.classList.add(state.answers[q.id] === q.ans ? "practice-correct" : "practice-wrong");
+          } else {
+            dot.classList.add("answered");
+          }
+        }
+      });
+    }
+
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const chosen = state.answers[q.id];
+
+      $("qNumBadge").textContent = `السؤال ${state.currentIndex + 1}`;
+      $("qBranchBadge").textContent = q.branch;
+      $("qText").textContent = q.q;
+
+      const isFlagged = state.flagged.has(q.id);
+      $("flagBtn").classList.toggle("flagged", isFlagged);
+      $("flagBtn").textContent = isFlagged ? "⚑ مميّز للمراجعة" : "⚑ تمييز للمراجعة";
+
+      const list = $("optionsList");
+      list.innerHTML = "";
+      q.options.forEach((optText, optIdx) => {
+        const div = document.createElement("div");
+        div.className = "option-item";
+
+        if (state.mode === "practice" && chosen !== undefined) {
+          if (optIdx === q.ans) div.classList.add("correct");
+          else if (optIdx === chosen && chosen !== q.ans) div.classList.add("wrong");
+        } else if (chosen === optIdx) {
+          div.classList.add("selected");
+        }
+
+        div.innerHTML = `<span class="option-letter">${LETTERS[optIdx]}</span><span>${optText}</span>`;
+        div.addEventListener("click", () => selectOption(optIdx));
+        list.appendChild(div);
+      });
+
+      const fb = $("instantFeedback");
+      if (state.mode === "practice" && chosen !== undefined) {
+        const isRight = chosen === q.ans;
+        fb.classList.remove("hidden", "is-correct", "is-wrong");
+        fb.classList.add(isRight ? "is-correct" : "is-wrong");
+        $("instantFeedbackTitle").textContent = isRight
+          ? "✓ إجابة صحيحة! أحسنت يا بطل."
+          : `✕ إجابة غير صحيحة — الصواب هو: (${LETTERS[q.ans]}) ${q.options[q.ans]}`;
+        $("instantFeedbackReason").innerHTML = `<strong>القاعدة والتعليل:</strong> ${q.reason}`;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === total - 1;
+      $("nextBtn").classList.toggle("hidden", isLast);
+      $("finishBtn").classList.toggle("hidden", !isLast);
+      $("clearChoiceBtn").classList.toggle("hidden", chosen === undefined || state.mode === "practice");
+
+      updateNavAndProgress();
+    }
+
+    function selectOption(optIdx) {
+      const q = state.activeQuestions[state.currentIndex];
+      if (state.mode === "practice" && state.answers[q.id] !== undefined) return;
+      state.answers[q.id] = optIdx;
+      renderQuestion();
+    }
+
+    $("clearChoiceBtn").addEventListener("click", () => {
+      delete state.answers[state.activeQuestions[state.currentIndex].id];
+      renderQuestion();
+    });
+
+    $("flagBtn").addEventListener("click", () => {
+      const qid = state.activeQuestions[state.currentIndex].id;
+      if (state.flagged.has(qid)) state.flagged.delete(qid);
+      else state.flagged.add(qid);
+      renderQuestion();
+    });
+
+    $("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      if (state.currentIndex < state.activeQuestions.length - 1) { state.currentIndex++; renderQuestion(); }
+    });
+
+    function openConfirmModal() {
+      const total = state.activeQuestions.length;
+      const answered = Object.keys(state.answers).length;
+      const unanswered = total - answered;
+      let msg = `أجبت عن ${answered} من أصل ${total} سؤالاً.`;
+      if (unanswered > 0) msg += ` لا يزال هناك ${unanswered} سؤالاً بدون إجابة.`;
+      msg += " هل تريد تسليم الاختبار وعرض النتيجة الآن؟";
+      $("confirmModalText").textContent = msg;
+      $("confirmModal").classList.remove("hidden");
+    }
+
+    $("topSubmitBtn").addEventListener("click", openConfirmModal);
+    $("finishBtn").addEventListener("click", openConfirmModal);
+    $("confirmSubmitNo").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+    $("confirmSubmitYes").addEventListener("click", () => {
+      $("confirmModal").classList.add("hidden");
+      finishExam();
+    });
+
+    function finishExam() {
+      clearInterval(state.timerId);
+      const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+
+      let correct = 0, wrong = 0, skipped = 0;
+      const wrongList = [];
+      const branchStats = {};
+
+      state.activeQuestions.forEach(q => {
+        if (!branchStats[q.branch]) branchStats[q.branch] = { total: 0, correct: 0 };
+        branchStats[q.branch].total++;
+
+        const ans = state.answers[q.id];
+        if (ans === undefined) { skipped++; wrongList.push(q); }
+        else if (ans === q.ans) { correct++; branchStats[q.branch].correct++; }
+        else { wrong++; wrongList.push(q); }
+      });
+
+      const total = state.activeQuestions.length;
+      const pct = Math.round((correct / total) * 100);
+
+      let gradeText = "يحتاج مراجعة", motiv = "راجع القواعد النحوية بالأسفل ثم أعد التدرب على الأخطاء وستصل للتفوق!";
+      if (pct >= 90) { gradeText = "ممتاز"; motiv = "أداء رائع ومتميز! مستعد تماماً للدرجة النهائية في النحو."; }
+      else if (pct >= 80) { gradeText = "جيد جداً"; motiv = "مجهود ممتاز! راجع النقاط القليلة التي أخطأت فيها للوصول للدرجة الكاملة."; }
+      else if (pct >= 65) { gradeText = "جيد"; motiv = "مستوى طيب! راجع التعليلات النحوية ثم أعد المحاولة."; }
+
+      $("scoreRing").style.setProperty("--deg", `${Math.round(pct * 3.6)}deg`);
+      $("resPct").textContent = pct + "%";
+      $("resGrade").textContent = gradeText;
+      $("resMotivation").textContent = motiv;
+
+      const namePrefix = state.studentName ? `الطالب/ة: ${state.studentName} • ` : "";
+      $("resStudentMeta").textContent = `${namePrefix}نحو الصف الثاني الإعدادي • عدد الأسئلة: ${total} • ${new Date().toLocaleDateString("ar-EG")}`;
+
+      $("kpiCorrect").textContent = correct;
+      $("kpiWrong").textContent = wrong;
+      $("kpiSkipped").textContent = skipped;
+      $("kpiScore").textContent = `${correct} / ${total}`;
+      $("kpiTime").textContent = formatTime(elapsedSec);
+
+      const retryBtn = $("retryWrongBtn");
+      if (wrongList.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `إعادة التدرب على الأخطاء (${wrongList.length})`;
+        retryBtn.onclick = () => startExam(wrongList);
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      const barsEl = $("branchBars");
+      barsEl.innerHTML = "";
+      Object.entries(branchStats).forEach(([label, st]) => {
+        const bpct = Math.round((st.correct / st.total) * 100);
+        const color = bpct >= 80 ? "#15803D" : bpct >= 60 ? "#0F766E" : "#DC2626";
+        barsEl.innerHTML += `
+          <div class="bar-card">
+            <div class="bar-row-top">
+              <span>${label}</span>
+              <span style="color:${color}">${st.correct} / ${st.total} (${bpct}%)</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${bpct}%; background:${color};"></div></div>
+          </div>
+        `;
+      });
+
+      state.reviewFilter = wrongList.length > 0 ? "wrong" : "all";
+      document.querySelectorAll("#filterTabs .filter-tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.filter === state.reviewFilter);
+      });
+      renderReviewList();
+
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("resultsScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList() {
+      const list = $("reviewList");
+      list.innerHTML = "";
+      const items = state.activeQuestions.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        let status = "skipped";
+        if (chosen !== undefined) status = chosen === q.ans ? "correct" : "wrong";
+        return { q, idx, chosen, status };
+      }).filter(item => {
+        if (state.reviewFilter === "all") return true;
+        if (state.reviewFilter === "wrong") return item.status === "wrong" || item.status === "skipped";
+        return item.status === "correct";
+      });
+
+      if (!items.length) {
+        list.innerHTML = '<div style="text-align:center; padding:22px; color:var(--muted); font-weight:800;">لا توجد أسئلة ضمن هذا التصنيف — أحسنت!</div>';
+        return;
+      }
+
+      items.forEach(({ q, idx, chosen, status }) => {
+        const statusText = status === "correct" ? "✓ صحيحة" : status === "wrong" ? "✕ خاطئة" : "! بدون إجابة";
+        const userAnsHtml = status === "skipped"
+          ? '<div class="ans-line user-wrong">إجابتك: لم يتم اختيار إجابة</div>'
+          : status === "correct"
+            ? `<div class="ans-line user-correct">إجابتك الصحيحة: ${q.options[chosen]}</div>`
+            : `<div class="ans-line user-wrong">إجابتك: ${q.options[chosen]}</div>`;
+        const rightAnsHtml = status !== "correct"
+          ? `<div class="ans-line right-ans">الإجابة النموذجية: ${q.options[q.ans]}</div>`
+          : "";
+
+        list.innerHTML += `
+          <div class="review-card status-${status}">
+            <div class="review-meta">
+              <div class="q-badges">
+                <span class="badge badge-primary">سؤال ${idx + 1}</span>
+                <span class="badge badge-teal">${q.branch}</span>
+              </div>
+              <span class="status-pill ${status}">${statusText}</span>
+            </div>
+            <div class="review-q">${q.q}</div>
+            <div class="review-answers">${userAnsHtml}${rightAnsHtml}</div>
+            <div class="review-reason"><strong>القاعدة والتعليل:</strong> ${q.reason}</div>
+          </div>
+        `;
+      });
+    }
+
+    document.querySelectorAll("#filterTabs .filter-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#filterTabs .filter-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        state.reviewFilter = tab.dataset.filter;
+        renderReviewList();
+      });
+    });
+
+    $("startExamBtn").addEventListener("click", () => startExam());
+    $("restartSameBtn").addEventListener("click", () => startExam());
+    $("backHomeBtn").addEventListener("click", () => {
+      clearInterval(state.timerId);
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("startScreen").classList.remove("hidden");
+      updatePoolPreview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    updatePoolPreview();
+  </script>
+</body>
+</html>
