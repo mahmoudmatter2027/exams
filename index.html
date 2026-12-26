@@ -3,23 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة الاختبارات التفاعلية | الأستاذ محمود مطر</title>
+  <title>منصة الأستاذ محمود مطر التعليمية | الاختبارات التفاعلية الشاملة</title>
   <style>
     :root {
-      --primary: #1B365D;
-      --primary-dark: #10233E;
-      --primary-mid: #284D82;
+      --navy: #13294B;
+      --navy-dark: #0B1A33;
+      --navy-soft: #1E3E6E;
+      --gold: #C5942E;
+      --gold-light: #FBF5E6;
+      --gold-border: #E5CFA0;
       --teal: #0F766E;
       --teal-light: #E6F4F1;
-      --gold: #C89632;
-      --gold-light: #FDF6E7;
       --bg: #F6F8FB;
-      --card: #FFFFFF;
+      --surface: #FFFFFF;
       --text: #0F172A;
       --muted: #475569;
       --border: #DCE4EE;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
       --radius: 20px;
-      --shadow: 0 8px 28px rgba(27, 54, 93, 0.08);
+      --shadow-sm: 0 3px 12px rgba(19, 41, 75, 0.06);
+      --shadow-md: 0 10px 30px rgba(19, 41, 75, 0.09);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -34,264 +38,973 @@
       flex-direction: column;
     }
 
-    /* ===== Clean Light Header ===== */
-    .header {
+    .hidden { display: none !important; }
+
+    /* ===== Luxurious Light Hero Header ===== */
+    .hero {
       background: #FFFFFF;
       border-bottom: 4px solid var(--gold);
-      box-shadow: 0 2px 14px rgba(27, 54, 93, 0.06);
-      padding: 24px 20px;
-      text-align: center;
+      box-shadow: 0 4px 24px rgba(19, 41, 75, 0.07);
+      position: relative;
+      overflow: hidden;
     }
-    .header-inner {
-      max-width: 1080px;
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 50%, var(--navy) 100%);
+    }
+    .hero-inner {
+      max-width: 1220px;
       margin: 0 auto;
+      padding: 34px 22px 28px;
+      text-align: center;
+      position: relative;
     }
-    .series-badge {
-      display: inline-block;
+
+    .emblem-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #FFFFFF 0%, var(--gold-light) 100%);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(197, 148, 46, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--gold-light);
-      color: #8A5A0A;
-      border: 1.5px solid rgba(200, 150, 50, 0.45);
-      padding: 5px 18px;
+      color: #845909;
+      border: 1.5px solid var(--gold-border);
+      padding: 5px 20px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .header h1 {
-      font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
       font-weight: 900;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
+      color: var(--navy-dark);
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+      margin-bottom: 8px;
     }
-    .header p {
-      font-size: clamp(1rem, 1.5vw, 1.25rem);
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.6vw, 1.28rem);
       color: var(--muted);
       font-weight: 700;
+      max-width: 760px;
+      margin: 0 auto 20px;
     }
+
+    .hero-stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .stat-chip {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .stat-chip strong { color: var(--teal); }
 
     /* ===== Main Container ===== */
     .container {
-      max-width: 1080px;
+      max-width: 1220px;
       width: 100%;
-      margin: 32px auto;
+      margin: 28px auto 36px;
       padding: 0 18px;
       flex: 1;
     }
 
-    .section-head {
+    /* ===== Subject Categories Section ===== */
+    .sec-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    .section-title {
-      font-size: clamp(1.2rem, 2vw, 1.6rem);
+    .sec-title {
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
       font-weight: 900;
-      color: var(--primary);
+      color: var(--navy);
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .section-title::before {
+    .sec-title::before {
       content: "";
       width: 6px;
-      height: 28px;
+      height: 26px;
       border-radius: 999px;
       background: var(--gold);
       display: inline-block;
     }
-    .count-pill {
-      background: var(--teal-light);
-      color: var(--teal);
-      padding: 5px 15px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 800;
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
     }
 
-    /* ===== Exam Cards Grid ===== */
+    .subject-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+    }
+    .subject-card:hover {
+      border-color: var(--navy-soft);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .subject-card.active {
+      border-color: var(--navy);
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FC 100%);
+      box-shadow: 0 6px 20px rgba(19, 41, 75, 0.14);
+    }
+
+    .subj-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .subj-name {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+    .subj-count {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: #F1F5F9;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .subject-card.active .subj-count {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    /* ===== Filter & Search Toolbar ===== */
+    .toolbar {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .grade-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grade-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .grade-pill:hover { border-color: var(--navy); color: var(--navy); }
+    .grade-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 230px;
+      max-width: 360px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 16px 10px 38px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      background: #F8FAFC;
+      color: var(--text);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* ===== Exams Grid ===== */
     .exams-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
     }
 
     .exam-card {
-      background: var(--card);
+      background: var(--surface);
       border: 2px solid var(--border);
-      border-top: 6px solid var(--primary);
+      border-top: 6px solid var(--navy);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 26px 24px 24px;
+      box-shadow: var(--shadow-sm);
+      padding: 22px 22px 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 13px;
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .exam-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 34px rgba(27, 54, 93, 0.12);
-      border-color: var(--primary-mid);
+      box-shadow: var(--shadow-md);
+      border-color: var(--navy-soft);
     }
 
     .card-badges {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
     .badge {
-      padding: 4px 13px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
     }
+    .badge-subj { background: var(--gold-light); color: #845909; }
     .badge-grade { background: #E0F2FE; color: #0369A1; }
-    .badge-subject { background: var(--gold-light); color: #8A5A0A; }
     .badge-count { background: var(--teal-light); color: var(--teal); }
 
     .exam-title {
-      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+      font-size: clamp(1.18rem, 1.8vw, 1.45rem);
       font-weight: 900;
-      color: var(--primary-dark);
-      line-height: 1.4;
+      color: var(--navy-dark);
+      line-height: 1.45;
     }
     .exam-desc {
-      font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+      font-size: 0.95rem;
       color: var(--muted);
       font-weight: 600;
     }
 
-    .topics-list {
+    .topics-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
     .topic-tag {
       background: #F8FAFC;
-      border: 1.5px solid var(--border);
-      color: var(--primary);
-      padding: 4px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
-    .exam-btn {
+    .exam-cta {
       margin-top: auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
-      padding: 15px 22px;
+      padding: 13px 18px;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--teal) 0%, #0D9488 100%);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+      font-size: 1.08rem;
       font-weight: 900;
-      transition: filter 0.16s ease, transform 0.16s ease;
-      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.24);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.22);
+      transition: filter 0.15s ease, transform 0.15s ease;
     }
-    .exam-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .exam-btn:active { transform: scale(0.98); }
+    .exam-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .exam-cta:active { transform: scale(0.98); }
 
-    /* ===== Info Strip ===== */
-    .tips-box {
-      margin-top: 28px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-right: 5px solid var(--gold);
-      border-radius: 16px;
-      padding: 18px 22px;
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 42px 24px;
+      text-align: center;
+    }
+    .empty-state h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .empty-state p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 600;
     }
-    .tips-box strong { color: var(--primary-dark); }
 
     /* ===== Footer ===== */
     .footer {
       background: #FFFFFF;
-      border-top: 1.5px solid var(--border);
-      text-align: center;
-      padding: 18px 16px;
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-top: 32px;
+      border-top: 2px solid var(--border);
+      padding: 20px 18px;
+      margin-top: auto;
     }
-    .footer strong { color: var(--primary); }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .footer strong { color: var(--navy); }
+    .admin-trigger {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .admin-trigger:hover { border-color: var(--gold); background: var(--gold-light); }
+
+    /* ===== Teacher Manager Modal ===== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 26, 51, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 22px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.28);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 16px 22px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head h3 { font-size: 1.15rem; font-weight: 900; }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: grid;
+      gap: 18px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+    .form-field input:focus, .form-field select:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-teal { background: var(--teal); color: #FFFFFF; }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-gold { background: var(--gold); color: var(--navy-dark); }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-del {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: none;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-list {
+      display: grid;
+      gap: 8px;
+    }
+    .admin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      flex-wrap: wrap;
+    }
+    .admin-item-info { font-size: 0.9rem; font-weight: 700; color: var(--navy-dark); }
+    .admin-item-file { font-size: 0.8rem; color: var(--muted); direction: ltr; display: inline-block; }
+
+    .export-bar {
+      background: var(--gold-light);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .export-bar p {
+      font-size: 0.88rem;
+      color: #6B4707;
+      font-weight: 700;
+    }
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .toast {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--teal);
+    }
   </style>
 </head>
 <body>
 
-  <header class="header">
-    <div class="header-inner">
-      <div class="series-badge">سلسلة التفوق في اللغة العربية</div>
-      <h1>منصة الاختبارات التفاعلية</h1>
-      <p>إعداد الأستاذ محمود مطر • الفصل الدراسي الأول 2026 / 2027</p>
+  <!-- ===== Hero Header ===== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="emblem-wrap" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" fill="#FBF5E6"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" fill="#FBF5E6"/>
+          <path d="M12 7v14" stroke="#C5942E"/>
+        </svg>
+      </div>
+      <div>
+        <div class="series-pill">سلسلة التفوق التعليمية • بوابة الاختبارات التفاعلية</div>
+      </div>
+      <h1>منصة <span>الأستاذ محمود مطر</span> التعليمية</h1>
+      <p class="hero-sub">منصة تفاعلية شاملة لجميع المواد الدراسية — اختر المادة والصف وابدأ التدريب فوراً</p>
+      <div class="hero-stats">
+        <span class="stat-chip">الأقسام: <strong>6 مواد دراسية</strong></span>
+        <span class="stat-chip">الاختبارات المتاحة: <strong id="totalExamsChip">1</strong></span>
+        <span class="stat-chip">تعمل على الموبايل والشاشة التفاعلية</span>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="section-head">
-      <h2 class="section-title">الاختبارات المتاحة الآن</h2>
-      <span class="count-pill" id="examsCount">1 اختبار تفاعلي</span>
+
+    <!-- ===== 1. Subjects Selector ===== -->
+    <div class="sec-header">
+      <h2 class="sec-title">اختر المادة الدراسية</h2>
+    </div>
+    <div class="subjects-grid" id="subjectsGrid"></div>
+
+    <!-- ===== 2. Grade Filter & Search ===== -->
+    <div class="toolbar">
+      <div class="grade-pills" id="gradePills">
+        <button class="grade-pill active" data-grade="all">جميع الصفوف</button>
+        <button class="grade-pill" data-grade="الأول الإعدادي">الأول الإعدادي</button>
+        <button class="grade-pill" data-grade="الثاني الإعدادي">الثاني الإعدادي</button>
+        <button class="grade-pill" data-grade="الثالث الإعدادي">الثالث الإعدادي</button>
+        <button class="grade-pill" data-grade="المرحلة الثانوية">المرحلة الثانوية</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم الاختبار أو الدرس..." />
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
     </div>
 
+    <!-- ===== 3. Available Exams ===== -->
+    <div class="sec-header">
+      <h2 class="sec-title" id="listHeading">جميع الاختبارات المتاحة</h2>
+      <span class="stat-chip" id="filteredCount">1 اختبار</span>
+    </div>
     <div class="exams-grid" id="examsGrid"></div>
 
-    <div class="tips-box">
-      <strong>ملاحظة للطلاب:</strong> جميع الاختبارات تعمل مباشرة من المتصفح على الموبايل والكمبيوتر والشاشة التفاعلية، مع تصحيح فوري وتعليل كامل لكل سؤال. يتم تحديث هذه الصفحة وإضافة اختبارات جديدة باستمرار.
-    </div>
   </main>
 
+  <!-- ===== Footer ===== -->
   <footer class="footer">
-    <strong>الأستاذ محمود مطر</strong> &nbsp;|&nbsp; سلسلة التفوق في اللغة العربية — جميع الحقوق محفوظة
+    <div class="footer-inner">
+      <div><strong>منصة الأستاذ محمود مطر التعليمية</strong> • سلسلة التفوق — جميع الحقوق محفوظة</div>
+      <button class="admin-trigger" id="openAdminBtn">⚙ إدارة المنصة (إضافة أو تحديث اختبار)</button>
+    </div>
   </footer>
 
-  <script>
-    // لإضافة اختبار جديد لاحقاً: أضف عنصراً جديداً داخل هذه القائمة باسم الملف المرفوع
-    const EXAMS = [
+  <!-- ===== Teacher Admin Modal (No-Code Exam Updater) ===== -->
+  <div class="modal-bg hidden" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>بوابة المعلم — إضافة وتحديث اختبارات المنصة</h3>
+        <button class="close-btn" id="closeAdminBtn">إغلاق ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fTitle">عنوان الاختبار (كما يظهر للطالب)</label>
+            <input type="text" id="fTitle" placeholder="مثال: النموذج الاسترشادي الثاني دراسات" />
+          </div>
+          <div class="form-field">
+            <label for="fSubject">المادة الدراسية</label>
+            <select id="fSubject">
+              <option value="اللغة العربية">اللغة العربية</option>
+              <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+              <option value="الدراسات الاجتماعية">الدراسات الاجتماعية</option>
+              <option value="الرياضيات">الرياضيات</option>
+              <option value="العلوم">العلوم</option>
+              <option value="التربية الدينية">التربية الدينية</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fGrade">الصف الدراسي</label>
+            <select id="fGrade">
+              <option value="الأول الإعدادي">الأول الإعدادي</option>
+              <option value="الثاني الإعدادي" selected>الثاني الإعدادي</option>
+              <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+              <option value="المرحلة الثانوية">المرحلة الثانوية</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fCount">عدد الأسئلة</label>
+            <input type="text" id="fCount" placeholder="مثال: 50 سؤالاً" value="50 سؤالاً" />
+          </div>
+          <div class="form-field">
+            <label for="fFile">اسم ملف الاختبار المرفوع على GitHub</label>
+            <input type="text" id="fFile" dir="ltr" placeholder="مثال: Social_Studies_Model2.html" />
+          </div>
+          <div class="form-field">
+            <label for="fTopics">الموضوعات (افصل بينها بفاصلة)</label>
+            <input type="text" id="fTopics" placeholder="مثال: الجغرافيا، التاريخ، الخرائط" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="fDesc">وصف مختصر للاختبار (اختياري)</label>
+          <input type="text" id="fDesc" placeholder="مثال: اختبار تفاعلي شامل مع تصحيح فوري وتعليل لكل سؤال." />
+        </div>
+        <div>
+          <button class="btn btn-teal" id="addExamBtn">+ إضافة الاختبار إلى القائمة</button>
+        </div>
+
+        <div>
+          <strong style="display:block; margin-bottom:8px; color:var(--navy);">الاختبارات المسجلة حالياً في المنصة:</strong>
+          <div class="admin-list" id="adminList"></div>
+        </div>
+
+        <div class="export-bar">
+          <p>لحفظ التعديلات نهائياً على الإنترنت: اضغط «تحميل ملف index.html المحدّث» ثم ارفعه داخل مشروع exams على GitHub (ليستبدل القديم تلقائياً).</p>
+          <div class="export-actions">
+            <button class="btn btn-gold" id="downloadIndexBtn">⬇ تحميل ملف index.html المحدّث</button>
+            <button class="btn btn-outline" id="copyCodeBtn">📋 نسخ كود القائمة فقط</button>
+          </div>
+          <div class="toast hidden" id="adminToast"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script id="mainScript">
+/*EXAMS_START*/
+let EXAMS = [
+  {
+    "title": "المراجعة النهائية في النحو — الصف الثاني الإعدادي",
+    "subject": "اللغة العربية",
+    "grade": "الثاني الإعدادي",
+    "count": "50 سؤالاً",
+    "desc": "بنك أسئلة شامل يغطي جميع دروس النحو المقررة مع وضع الشرح التفاعلي ووضع المسابقة والتعليل النحوي لكل سؤال.",
+    "topics": ["المعرب والمبني", "الضمائر", "أسلوب الشرط", "ثوابت الإعراب"],
+    "file": "Nahw_Prep2_50Q_Smartboard_70inch.html"
+  }
+];
+/*EXAMS_END*/
+
+    const SUBJECTS = [
       {
-        title: "المراجعة النهائية في النحو — الصف الثاني الإعدادي",
-        grade: "الصف الثاني الإعدادي",
-        subject: "اللغة العربية — النحو",
-        count: "50 سؤالاً",
-        desc: "بنك أسئلة شامل يغطي جميع دروس النحو المقررة مع وضع الشرح التفاعلي ووضع المسابقة والتعليل النحوي لكل سؤال.",
-        topics: ["المعرب والمبني", "الضمائر", "أسلوب الشرط", "ثوابت الإعراب والمضارع"],
-        file: "Nahw_Prep2_50Q_Smartboard_70inch.html"
+        id: "all", name: "جميع المواد", bg: "#EEF2F7", color: "#13294B", border: "#13294B",
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
+      },
+      {
+        id: "اللغة العربية", name: "اللغة العربية", bg: "#FEF3C7", color: "#92400E", border: "#C5942E",
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'
+      },
+      {
+        id: "اللغة الإنجليزية", name: "اللغة الإنجليزية", bg: "#E0E7FF", color: "#3730A3", border: "#4F46E5",
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
+      },
+      {
+        id: "الدراسات الاجتماعية", name: "الدراسات الاجتماعية", bg: "#E0F2FE", color: "#0369A1", border: "#0284C7",
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>'
+      },
+      {
+        id: "الرياضيات", name: "الرياضيات", bg: "#FCE7F3", color: "#9D174D", border: "#DB2777",
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>'
+      },
+      {
+        id: "العلوم", name: "العلوم", bg: "#DCFCE7", color: "#166534", border: "#15803D",
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 3h6"/><path d="M10 3v6.5L5 19a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 19l-5-9.5V3"/></svg>'
+      },
+      {
+        id: "التربية الدينية", name: "التربية الدينية", bg: "#E6F4F1", color: "#0F766E", border: "#0F766E",
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'
       }
     ];
 
-    const grid = document.getElementById("examsGrid");
-    const countEl = document.getElementById("examsCount");
+    const state = {
+      subject: "all",
+      grade: "all",
+      query: ""
+    };
 
-    countEl.textContent = EXAMS.length === 1
-      ? "اختبار واحد متاح"
-      : `${EXAMS.length} اختبارات متاحة`;
+    const $ = (id) => document.getElementById(id);
 
-    EXAMS.forEach(exam => {
-      const topicsHtml = exam.topics.map(t => `<span class="topic-tag">${t}</span>`).join("");
-      const card = document.createElement("article");
-      card.className = "exam-card";
-      card.innerHTML = `
-        <div class="card-badges">
-          <span class="badge badge-grade">${exam.grade}</span>
-          <span class="badge badge-subject">${exam.subject}</span>
-          <span class="badge badge-count">${exam.count}</span>
-        </div>
-        <h3 class="exam-title">${exam.title}</h3>
-        <p class="exam-desc">${exam.desc}</p>
-        <div class="topics-list">${topicsHtml}</div>
-        <a class="exam-btn" href="${exam.file}">ابدأ الاختبار الآن ←</a>
-      `;
-      grid.appendChild(card);
+    function getSubjectMeta(subjName) {
+      return SUBJECTS.find(s => s.id === subjName) || SUBJECTS[0];
+    }
+
+    function renderSubjects() {
+      const grid = $("subjectsGrid");
+      grid.innerHTML = "";
+      SUBJECTS.forEach(s => {
+        const cnt = s.id === "all"
+          ? EXAMS.length
+          : EXAMS.filter(e => e.subject === s.id).length;
+
+        const btn = document.createElement("button");
+        btn.className = "subject-card" + (state.subject === s.id ? " active" : "");
+        btn.innerHTML = `
+          <div class="subj-icon" style="background:${s.bg}; color:${s.color};">${s.icon}</div>
+          <div class="subj-name">${s.name}</div>
+          <div class="subj-count">${cnt === 0 ? "قريباً" : (cnt === 1 ? "1 اختبار" : cnt + " اختبارات")}</div>
+        `;
+        btn.addEventListener("click", () => {
+          state.subject = s.id;
+          renderSubjects();
+          renderExams();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderExams() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = EXAMS.filter(e => {
+        if (state.subject !== "all" && e.subject !== state.subject) return false;
+        if (state.grade !== "all" && e.grade !== state.grade) return false;
+        if (q) {
+          const blob = `${e.title} ${e.subject} ${e.grade} ${e.desc || ""} ${(e.topics || []).join(" ")}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      $("totalExamsChip").textContent = EXAMS.length;
+      $("listHeading").textContent = state.subject === "all"
+        ? "جميع الاختبارات المتاحة"
+        : `اختبارات مادة ${state.subject}`;
+      $("filteredCount").textContent = filtered.length === 1
+        ? "1 اختبار"
+        : `${filtered.length} اختبارات`;
+
+      const grid = $("examsGrid");
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const subjLabel = state.subject === "all" ? "هذا التصنيف" : `مادة ${state.subject}`;
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>لا توجد اختبارات مضافة في ${subjLabel} حالياً</h3>
+            <p>جارٍ تجهيز وإضافة اختبارات جديدة قريباً — يمكنك اختيار مادة أخرى أو تصفح جميع المواد.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(exam => {
+        const meta = getSubjectMeta(exam.subject);
+        const topicsHtml = (exam.topics || []).map(t => `<span class="topic-tag">${t}</span>`).join("");
+        const card = document.createElement("article");
+        card.className = "exam-card";
+        card.style.borderTopColor = meta.border;
+        card.innerHTML = `
+          <div class="card-badges">
+            <span class="badge badge-subj" style="background:${meta.bg}; color:${meta.color};">${exam.subject}</span>
+            <span class="badge badge-grade">${exam.grade}</span>
+            <span class="badge badge-count">${exam.count || "اختبار تفاعلي"}</span>
+          </div>
+          <h3 class="exam-title">${exam.title}</h3>
+          ${exam.desc ? `<p class="exam-desc">${exam.desc}</p>` : ""}
+          ${topicsHtml ? `<div class="topics-row">${topicsHtml}</div>` : ""}
+          <a class="exam-cta" href="${exam.file}">ابدأ الاختبار الآن ←</a>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Grade pills listeners
+    document.querySelectorAll("#gradePills .grade-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#gradePills .grade-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.grade = btn.dataset.grade;
+        renderExams();
+      });
     });
+
+    $("searchInput").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderExams();
+    });
+
+    // ===== Teacher Admin Manager =====
+    function showToast(msg) {
+      const t = $("adminToast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 4000);
+    }
+
+    function renderAdminList() {
+      const list = $("adminList");
+      list.innerHTML = "";
+      if (EXAMS.length === 0) {
+        list.innerHTML = '<div style="color:var(--muted); font-size:0.9rem;">لا توجد اختبارات مسجلة بعد.</div>';
+        return;
+      }
+      EXAMS.forEach((ex, idx) => {
+        const row = document.createElement("div");
+        row.className = "admin-item";
+        row.innerHTML = `
+          <div>
+            <div class="admin-item-info">${idx + 1}. ${ex.title} (${ex.subject} — ${ex.grade})</div>
+            <div class="admin-item-file">${ex.file}</div>
+          </div>
+          <button class="btn-del" data-idx="${idx}">حذف</button>
+        `;
+        row.querySelector(".btn-del").addEventListener("click", () => {
+          EXAMS.splice(idx, 1);
+          renderAdminList();
+          renderSubjects();
+          renderExams();
+          showToast("تم حذف الاختبار من القائمة — لا تنسَ تحميل ملف index.html المحدّث.");
+        });
+        list.appendChild(row);
+      });
+    }
+
+    $("openAdminBtn").addEventListener("click", () => {
+      renderAdminList();
+      $("adminModal").classList.remove("hidden");
+    });
+    $("closeAdminBtn").addEventListener("click", () => $("adminModal").classList.add("hidden"));
+    $("adminModal").addEventListener("click", (e) => {
+      if (e.target === $("adminModal")) $("adminModal").classList.add("hidden");
+    });
+
+    $("addExamBtn").addEventListener("click", () => {
+      const title = $("fTitle").value.trim();
+      const subject = $("fSubject").value;
+      const grade = $("fGrade").value;
+      const count = $("fCount").value.trim() || "اختبار تفاعلي";
+      const file = $("fFile").value.trim();
+      const desc = $("fDesc").value.trim();
+      const topicsRaw = $("fTopics").value.trim();
+      const topics = topicsRaw ? topicsRaw.split(/[،,]+/).map(s => s.trim()).filter(Boolean) : [];
+
+      if (!title || !file) {
+        showToast("يرجى كتابة «عنوان الاختبار» و«اسم ملف الـ HTML المرفوع على GitHub» أولاً.");
+        return;
+      }
+
+      EXAMS.push({ title, subject, grade, count, desc, topics, file });
+      $("fTitle").value = "";
+      $("fFile").value = "";
+      $("fDesc").value = "";
+      $("fTopics").value = "";
+
+      renderAdminList();
+      renderSubjects();
+      renderExams();
+      showToast("✓ تمت إضافة الاختبار بنجاح! اضغط «تحميل ملف index.html المحدّث» لرفعه على GitHub.");
+    });
+
+    function buildExamsCodeBlock() {
+      return `/*EXAMS_START*/\nlet EXAMS = ${JSON.stringify(EXAMS, null, 2)};\n/*EXAMS_END*/`;
+    }
+
+    $("copyCodeBtn").addEventListener("click", () => {
+      const block = buildExamsCodeBlock();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(block).then(() => {
+          showToast("✓ تم نسخ كود القائمة! استبدل ما بين EXAMS_START و EXAMS_END في GitHub.");
+        }).catch(() => showToast("تعذر النسخ التلقائي — استخدم زر تحميل ملف index.html المحدّث."));
+      } else {
+        showToast("استخدم زر تحميل ملف index.html المحدّث مباشرة.");
+      }
+    });
+
+    $("downloadIndexBtn").addEventListener("click", () => {
+      const clone = document.documentElement.cloneNode(true);
+      const sGrid = clone.querySelector("#subjectsGrid");
+      const eGrid = clone.querySelector("#examsGrid");
+      const aList = clone.querySelector("#adminList");
+      const aModal = clone.querySelector("#adminModal");
+      const aToast = clone.querySelector("#adminToast");
+      const sInput = clone.querySelector("#searchInput");
+      if (sGrid) sGrid.innerHTML = "";
+      if (eGrid) eGrid.innerHTML = "";
+      if (aList) aList.innerHTML = "";
+      if (aModal) aModal.classList.add("hidden");
+      if (aToast) aToast.classList.add("hidden");
+      if (sInput) sInput.setAttribute("value", "");
+
+      clone.querySelectorAll("#gradePills .grade-pill").forEach((b, i) => {
+        b.classList.toggle("active", i === 0);
+      });
+
+      const scriptEl = clone.querySelector("#mainScript");
+      if (scriptEl) {
+        scriptEl.textContent = scriptEl.textContent.replace(
+          /\/\*EXAMS_START\*\/[\s\S]*?\/\*EXAMS_END\*\//,
+          buildExamsCodeBlock()
+        );
+      }
+
+      const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("✓ تم تنزيل ملف index.html المحدّث — ارفعه في مشروع exams على GitHub.");
+    });
+
+    // Initial render
+    renderSubjects();
+    renderExams();
   </script>
 </body>
 </html>
