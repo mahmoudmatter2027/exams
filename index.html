@@ -836,6 +836,165 @@
     .export-bar p { font-size: 0.85rem; color: #6B4707; font-weight: 700; }
     .export-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
+
+    /* ===== Dual Action Buttons for PDF Cards & Built-in PDF Viewer ===== */
+    .exam-actions-row {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .exam-actions-row .exam-start-link {
+      margin-top: 0;
+      padding: 11px 12px;
+      font-size: 0.94rem;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .exam-start-link.pdf-view-btn {
+      background: linear-gradient(135deg, #B91C1C 0%, #DC2626 100%);
+      color: #FFFFFF;
+    }
+    .exam-start-link.pdf-dl-btn {
+      background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+      color: #FFFFFF;
+    }
+
+    .pdf-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 41, 0.88);
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+    }
+    .pdf-modal-box {
+      background: #FFFFFF;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 1100px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .pdf-modal-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pdf-modal-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #FEF08A;
+      flex: 1 1 180px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pdf-modal-tools {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .pdf-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .pdf-tool-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .pdf-tool-btn.dl {
+      background: #0F766E;
+      border-color: #5EEAD4;
+    }
+    .pdf-tool-btn.close {
+      background: #B91C1C;
+      border-color: #FCA5A5;
+    }
+    .pdf-frame-wrap {
+      flex: 1;
+      position: relative;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .pdf-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.96rem;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #FFFFFF;
+      position: relative;
+      z-index: 3;
+    }
+    .pdf-modal-foot {
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .pdf-foot-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pdf-foot-link {
+      color: var(--navy);
+      font-weight: 900;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
+
     /* ===== Sleek Compact Mobile Layout (Phones <= 640px) ===== */
     @media (max-width: 640px) {
       .hero { border-bottom-width: 3px; }
@@ -960,6 +1119,13 @@
       .e-badge { font-size: 0.74rem; padding: 2px 10px; }
       .exam-topic { font-size: 0.74rem; }
       .exam-start-link { padding: 10px 14px; font-size: 0.92rem; }
+      .exam-actions-row { gap: 7px; }
+      .exam-actions-row .exam-start-link { padding: 9px 8px; font-size: 0.82rem; }
+      .pdf-modal-bg { padding: 0; }
+      .pdf-modal-box { border-radius: 0; }
+      .pdf-modal-head { padding: 10px 12px; gap: 7px; }
+      .pdf-modal-title { font-size: 0.86rem; flex-basis: 100%; }
+      .pdf-tool-btn { padding: 5px 9px; font-size: 0.76rem; }
 
       .footer { padding: 14px 12px; }
       .footer-inner { font-size: 0.8rem; }
@@ -1156,6 +1322,34 @@
             <button type="button" class="btn btn-gold btn-sm" id="downloadIndexBtn">⬇ تحميل ملف index.html المحدّث</button>
             <button type="button" class="btn btn-outline btn-sm" id="copyCodeBtn">📋 نسخ كود القائمة</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Built-in Direct PDF Viewer Modal (Mobile & Desktop) ===== -->
+  <div class="pdf-modal-bg hidden" id="pdfModal">
+    <div class="pdf-modal-box">
+      <div class="pdf-modal-head">
+        <div class="pdf-modal-title" id="pdfModalTitle">عرض ملف PDF</div>
+        <div class="pdf-modal-tools">
+          <button type="button" class="pdf-tool-btn" id="pdfReloadBtn" title="تحديث العرض">🔄 تحديث</button>
+          <a class="pdf-tool-btn" id="pdfDirectOpenBtn" href="#" target="_blank" rel="noopener">↗️ فتح خارجي</a>
+          <a class="pdf-tool-btn dl" id="pdfDownloadBtn" href="#" download="">⬇ تحميل</a>
+          <button type="button" class="pdf-tool-btn close" id="closePdfBtn">✕ إغلاق</button>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <div class="pdf-loading" id="pdfLoading">
+          <div>⏳ جاري فتح ملف الـ PDF للعرض المباشر...</div>
+          <div style="font-size:0.82rem; color:var(--muted); font-weight:600;">إذا تأخر التحميل اضغط «🔄 تحديث» أو «⬇ تحميل» بالأعلى</div>
+        </div>
+        <iframe class="pdf-frame" id="pdfFrame" src="about:blank" title="عارض ملفات PDF"></iframe>
+      </div>
+      <div class="pdf-modal-foot">
+        <span>إذا ظهرت صفحة فارغة على الهاتف اضغط «🔄 تحديث» أو «⬇ تحميل»</span>
+        <div class="pdf-foot-links">
+          <button type="button" class="pdf-foot-link" id="pdfSwitchModeBtn">التبديل لعارض المتصفح الأصلي</button>
         </div>
       </div>
     </div>
@@ -1495,6 +1689,128 @@ let EXAMS = [
       return /^https?:\/\//i.test(String(path || "").trim());
     }
 
+    function encodeFilePath(file) {
+      const raw = String(file || "").trim();
+      if (!raw || isExternalUrl(raw)) return raw;
+      return raw.split("/").map(seg => {
+        try { return encodeURIComponent(decodeURIComponent(seg)); }
+        catch (e) { return encodeURIComponent(seg); }
+      }).join("/");
+    }
+
+    function sanitizeFileName(name) {
+      const clean = String(name || "").trim()
+        .replace(/\s+/g, "_")
+        .replace(/[#?%&+"'<>:*|\\\/]/g, "")
+        .replace(/^[._]+/, "");
+      return clean || ("file_" + Date.now());
+    }
+
+    function buildAbsoluteUrl(file) {
+      const raw = String(file || "").trim();
+      if (!raw) return "";
+      if (isExternalUrl(raw)) return raw;
+      try { return new URL(encodeFilePath(raw), window.location.href).href; }
+      catch (e) { return encodeFilePath(raw); }
+    }
+
+    function extractGDriveId(url) {
+      const m1 = String(url || "").match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+      if (m1) return m1[1];
+      const m2 = String(url || "").match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([a-zA-Z0-9_-]+)/i);
+      return m2 ? m2[1] : "";
+    }
+
+    function getPdfUrls(file) {
+      const absUrl = buildAbsoluteUrl(file);
+      const gdId = isExternalUrl(absUrl) ? extractGDriveId(absUrl) : "";
+      if (gdId) {
+        return {
+          rawFile: file,
+          googleViewer: `https://drive.google.com/file/d/${gdId}/preview`,
+          nativeUrl: `https://drive.google.com/file/d/${gdId}/preview`,
+          downloadUrl: `https://drive.google.com/uc?export=download&id=${gdId}`,
+          isExternal: true
+        };
+      }
+      const isHttp = /^https?:\/\//i.test(absUrl);
+      return {
+        rawFile: file,
+        googleViewer: isHttp ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(absUrl)}` : absUrl,
+        nativeUrl: absUrl,
+        downloadUrl: isExternalUrl(file) ? absUrl : encodeFilePath(file),
+        isExternal: isExternalUrl(file)
+      };
+    }
+
+    let currentPdfInfo = null;
+    let currentPdfMode = "google";
+
+    function loadPdfFrame() {
+      if (!currentPdfInfo) return;
+      const frame = $("pdfFrame");
+      const loading = $("pdfLoading");
+      loading.classList.remove("hidden");
+      const targetUrl = currentPdfMode === "native" ? currentPdfInfo.nativeUrl : currentPdfInfo.googleViewer;
+      frame.src = "about:blank";
+      setTimeout(() => {
+        frame.src = targetUrl;
+      }, 60);
+      $("pdfSwitchModeBtn").textContent = currentPdfMode === "native"
+        ? "التبديل لعارض Google المباشر (للهواتف)"
+        : "التبديل لعارض المتصفح الأصلي";
+    }
+
+    function openPdfViewer(title, file) {
+      currentPdfInfo = getPdfUrls(file);
+      currentPdfMode = /^https?:\/\//i.test(currentPdfInfo.nativeUrl) ? "google" : "native";
+      $("pdfModalTitle").textContent = title || "عرض ملف PDF";
+      $("pdfDirectOpenBtn").href = currentPdfInfo.nativeUrl;
+      const dlBtn = $("pdfDownloadBtn");
+      dlBtn.href = currentPdfInfo.downloadUrl;
+      if (currentPdfInfo.isExternal) {
+        dlBtn.removeAttribute("download");
+        dlBtn.setAttribute("target", "_blank");
+        dlBtn.setAttribute("rel", "noopener");
+      } else {
+        const cleanName = String(file || "file.pdf").split("/").pop();
+        dlBtn.setAttribute("download", cleanName);
+        dlBtn.removeAttribute("target");
+      }
+      $("pdfModal").classList.remove("hidden");
+      loadPdfFrame();
+    }
+
+    function closePdfViewer() {
+      $("pdfModal").classList.add("hidden");
+      $("pdfFrame").src = "about:blank";
+      currentPdfInfo = null;
+    }
+
+    async function triggerSmartDownload(file, event) {
+      if (isExternalUrl(file)) return;
+      const encoded = encodeFilePath(file);
+      const cleanName = String(file || "document.pdf").split("/").pop();
+      if (/^https?:\/\//i.test(window.location.href)) {
+        event.preventDefault();
+        try {
+          const res = await fetch(encoded, { cache: "no-store" });
+          if (!res.ok) throw new Error("not-ready");
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = cleanName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        } catch (err) {
+          window.open(encoded, "_blank", "noopener");
+        }
+      }
+    }
+
     function detectContentType(itemOrFile, explicitType = "") {
       if (explicitType && explicitType !== "auto") return explicitType;
       const raw = typeof itemOrFile === "string" ? itemOrFile : (itemOrFile.file || "");
@@ -1624,15 +1940,31 @@ let EXAMS = [
         const meta = TYPE_META[cType] || TYPE_META.exam;
         const topicsHtml = (exam.topics || []).map(t => `<span class="exam-topic">${t}</span>`).join("");
         const typeBadgeHtml = meta.badge ? `<span class="e-badge ${meta.badgeClass}">${meta.badge}</span>` : "";
-        const linkAttrs = [];
-        if (meta.newTab || isExternalUrl(exam.file)) {
-          linkAttrs.push('target="_blank" rel="noopener"');
-        }
-        if (meta.download && !isExternalUrl(exam.file)) {
-          linkAttrs.push('download');
-        }
+        const safeHref = encodeFilePath(exam.file);
         const card = document.createElement("article");
         card.className = "exam-card";
+
+        let actionsHtml = "";
+        if (cType === "pdf") {
+          const pdfUrls = getPdfUrls(exam.file);
+          const dlAttrs = pdfUrls.isExternal ? 'target="_blank" rel="noopener"' : `download="${String(exam.file || "file.pdf").split("/").pop()}"`;
+          actionsHtml = `
+            <div class="exam-actions-row">
+              <button type="button" class="exam-start-link pdf-view-btn">👁️ عرض مباشر</button>
+              <a class="exam-start-link pdf-dl-btn" href="${pdfUrls.downloadUrl}" ${dlAttrs}>⬇ تحميل PDF</a>
+            </div>
+          `;
+        } else {
+          const linkAttrs = [];
+          if (meta.newTab || isExternalUrl(exam.file)) {
+            linkAttrs.push('target="_blank" rel="noopener"');
+          }
+          if (meta.download && !isExternalUrl(exam.file)) {
+            linkAttrs.push('download');
+          }
+          actionsHtml = `<a class="exam-start-link" href="${safeHref}" ${linkAttrs.join(" ")}>${meta.btn}</a>`;
+        }
+
         card.innerHTML = `
           <div class="exam-badges">
             <span class="e-badge e-badge-grade">${exam.grade}</span>
@@ -1642,8 +1974,15 @@ let EXAMS = [
           <h4 class="exam-title">${exam.title}</h4>
           ${exam.desc ? `<p class="exam-desc">${exam.desc}</p>` : ""}
           ${topicsHtml ? `<div class="exam-topics">${topicsHtml}</div>` : ""}
-          <a class="exam-start-link" href="${exam.file}" ${linkAttrs.join(" ")}>${meta.btn}</a>
+          ${actionsHtml}
         `;
+
+        if (cType === "pdf") {
+          const viewBtn = card.querySelector(".pdf-view-btn");
+          if (viewBtn) viewBtn.addEventListener("click", () => openPdfViewer(exam.title, exam.file));
+          const dlLink = card.querySelector(".pdf-dl-btn");
+          if (dlLink) dlLink.addEventListener("click", (ev) => triggerSmartDownload(exam.file, ev));
+        }
         grid.appendChild(card);
       });
     }
@@ -1802,7 +2141,7 @@ let EXAMS = [
         const el = clone.querySelector("#" + id);
         if (el) el.innerHTML = "";
       });
-      ["examsPanel", "adminModal", "adminStatus", "selectedFileChip", "ghDisconnectBtn"].forEach(id => {
+      ["examsPanel", "adminModal", "pdfModal", "adminStatus", "selectedFileChip", "ghDisconnectBtn"].forEach(id => {
         const el = clone.querySelector("#" + id);
         if (el) el.classList.add("hidden");
       });
@@ -1816,6 +2155,8 @@ let EXAMS = [
       if (tInput) tInput.setAttribute("value", "");
       const avatarEl = clone.querySelector("#teacherAvatar");
       if (avatarEl) avatarEl.setAttribute("src", "");
+      const pfEl = clone.querySelector("#pdfFrame");
+      if (pfEl) pfEl.setAttribute("src", "about:blank");
 
       const scriptEl = clone.querySelector("#mainScript");
       if (scriptEl) {
@@ -1945,7 +2286,7 @@ let EXAMS = [
         return;
       }
 
-      const safeName = file.name.trim().replace(/\s+/g, "_");
+      const safeName = sanitizeFileName(file.name);
       const isHtml = lowerName.endsWith(".html") || lowerName.endsWith(".htm");
       const detectedType = detectContentType(safeName);
       const sizeStr = formatFileSize(file.size);
@@ -2111,7 +2452,7 @@ let EXAMS = [
       const grade = $("fGrade").value;
       const rawFile = $("fFile").value.trim();
       const isExt = isExternalUrl(rawFile);
-      const file = isExt ? rawFile : rawFile.replace(/\s+/g, "_");
+      const file = isExt ? rawFile : sanitizeFileName(rawFile);
       const chosenType = $("fType").value;
       const finalType = detectContentType(file, chosenType);
       const meta = TYPE_META[finalType] || TYPE_META.exam;
@@ -2238,6 +2579,32 @@ let EXAMS = [
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       setStatus("✓ تم تنزيل ملف index.html المحدّث — ارفعه في مشروع exams على GitHub.", "ok");
+    });
+
+    // ===== PDF Viewer Modal Listeners =====
+    $("pdfFrame").addEventListener("load", () => {
+      if ($("pdfFrame").src && $("pdfFrame").src !== "about:blank") {
+        $("pdfLoading").classList.add("hidden");
+      }
+    });
+    $("pdfReloadBtn").addEventListener("click", loadPdfFrame);
+    $("pdfSwitchModeBtn").addEventListener("click", () => {
+      currentPdfMode = currentPdfMode === "google" ? "native" : "google";
+      loadPdfFrame();
+    });
+    $("pdfDownloadBtn").addEventListener("click", (ev) => {
+      if (currentPdfInfo && !currentPdfInfo.isExternal) {
+        triggerSmartDownload(currentPdfInfo.rawFile || currentPdfInfo.downloadUrl, ev);
+      }
+    });
+    $("closePdfBtn").addEventListener("click", closePdfViewer);
+    $("pdfModal").addEventListener("click", (e) => {
+      if (e.target === $("pdfModal")) closePdfViewer();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !$("pdfModal").classList.contains("hidden")) {
+        closePdfViewer();
+      }
     });
 
     // Initial startup
