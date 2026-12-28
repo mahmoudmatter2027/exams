@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار نص ريفنا المصري التفاعلي (50 سؤالاً) | الأستاذ محمود مطر</title>
+  <style>
+    :root {
+      --navy: #0D223D;
+      --navy-mid: #15345B;
+      --navy-deep: #081629;
+      --gold: #D4A137;
+      --gold-bright: #F0C45C;
+      --gold-light: #FDF6E4;
+      --emerald: #0F766E;
+      --emerald-soft: #E6F6F4;
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #DCE4EE;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --err: #B91C1C;
+      --err-bg: #FEE2E2;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(13, 34, 61, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Segoe UI", "Cairo", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hidden { display: none !important; }
+
+    /* Top Banner */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-mid) 100%);
+      color: #fff;
+      border-bottom: 4px solid var(--gold);
+      padding: 18px 16px 20px;
+      box-shadow: 0 6px 24px rgba(8, 22, 41, 0.22);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .series-pill {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--navy-deep);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+    .topbar h1 {
+      font-size: clamp(1.3rem, 3.2vw, 2rem);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .topbar h1 span { color: var(--gold-bright); }
+    .topbar-sub {
+      color: #DBEAFE;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s, background 0.14s;
+    }
+    .tool-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .tool-btn.platform-back {
+      background: linear-gradient(135deg, #16A34A, #0F766E);
+      border-color: rgba(134, 239, 172, 0.55);
+    }
+    .tool-btn.gold-btn {
+      background: rgba(212, 161, 55, 0.22);
+      border-color: var(--gold-bright);
+      color: #FEF08A;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 920px;
+      width: 100%;
+      margin: 20px auto 34px;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    /* Student Name + Filter Strip */
+    .meta-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+    }
+    .student-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .name-input {
+      flex: 1 1 220px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      background: #F8FAFC;
+      color: var(--text);
+    }
+    .name-input:focus { outline: none; border-color: var(--navy); background: #fff; }
+    .stats-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stat-pill {
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      background: #EFF6FF;
+      color: var(--navy);
+      border: 1px solid #BFDBFE;
+    }
+    .stat-pill.ok { background: var(--ok-bg); color: var(--ok); border-color: #86EFAC; }
+    .stat-pill.err { background: var(--err-bg); color: var(--err); border-color: #FCA5A5; }
+
+    .progress-track {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .q-num-badge {
+      background: var(--navy);
+      color: var(--gold-bright);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+    .q-sec-badge {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #99F6E4;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .verse-ref {
+      background: var(--gold-light);
+      border: 1.5px solid #E8CF8E;
+      border-right: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      color: var(--navy-deep);
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .q-text {
+      font-size: clamp(1.08rem, 2.4vw, 1.32rem);
+      font-weight: 900;
+      color: var(--navy-deep);
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #FAFCFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      line-height: 1.55;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: #EFF6FF;
+      transform: translateX(-3px);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #14532D;
+    }
+    .opt-btn.correct .opt-letter { background: var(--ok); }
+    .opt-btn.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: #7F1D1D;
+    }
+    .opt-btn.wrong .opt-letter { background: var(--err); }
+
+    .explain-box {
+      margin-top: 15px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      color: #14532D;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+    .explain-box.is-wrong {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+      color: #7C2D12;
+    }
+    .explain-title {
+      font-weight: 900;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Bottom Navigation */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .nav-btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: filter 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #0D6E67, #14968B); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--navy-deep); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+
+    /* Question Map */
+    .q-map-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .q-map-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+    }
+    .map-dot {
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .map-dot.current { border-color: var(--navy); box-shadow: 0 0 0 2.5px rgba(13,34,61,0.22); background: #EFF6FF; }
+    .map-dot.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .map-dot.err { background: var(--err); color: #fff; border-color: var(--err); }
+
+    /* Result Certificate */
+    .result-card {
+      background: var(--surface);
+      border: 2.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .score-ring {
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+      border: 5px solid var(--gold);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(13, 34, 61, 0.25);
+    }
+    .score-big { font-size: 2.1rem; font-weight: 900; color: var(--gold-bright); line-height: 1.1; }
+    .score-pct { font-size: 0.92rem; font-weight: 800; color: #DBEAFE; }
+    .res-title { font-size: 1.45rem; font-weight: 900; color: var(--navy-deep); margin-bottom: 6px; }
+    .res-msg { color: var(--muted); font-weight: 700; margin-bottom: 18px; }
+    .sec-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+      text-align: right;
+    }
+    .sec-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .sec-box strong { display: block; color: var(--navy); font-size: 0.84rem; }
+    .sec-box span { color: var(--emerald); font-weight: 900; font-size: 0.98rem; }
+    .res-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Poem Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 41, 0.78);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.35);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 18px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body {
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      gap: 10px;
+    }
+    .poem-line {
+      display: grid;
+      grid-template-columns: 34px 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+      background: #FAFCFF;
+      border: 1.5px solid var(--border);
+      border-right: 4px solid var(--emerald);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--navy-deep);
+    }
+    .poem-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      color: var(--navy);
+      border: 1.5px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .footer {
+      background: #fff;
+      border-top: 1.5px solid var(--border);
+      text-align: center;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .footer strong { color: var(--navy); }
+
+    @media (max-width: 640px) {
+      .q-card { padding: 15px 13px; }
+      .opt-btn { padding: 11px 12px; font-size: 0.94rem; }
+      .poem-line { grid-template-columns: 28px 1fr; gap: 4px 8px; font-size: 0.92rem; }
+      .poem-line .hem2 { grid-column: 2; color: var(--emerald); }
+      .nav-btn { flex: 1 1 44%; justify-content: center; padding: 10px 12px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <span class="series-pill">سلسلة التفوق • الصف الثاني الإعدادي</span>
+        <span style="font-size:0.86rem; color:#FDE68A; font-weight:800;">إعداد الأستاذ محمود مطر • 01224418718</span>
+      </div>
+      <h1>اختبار نص <span>«ريفنا المصري»</span> التفاعلي الشامل (50 سؤالاً)</h1>
+      <p class="topbar-sub">الشاعر محمود غنيم • مفردات • شرح ومناقشة • مواطن الجمال والصور الحسية • تطبيقات نحوية • تصحيح فوري بالتعليل</p>
+      <div class="top-controls">
+        <a class="tool-btn platform-back" href="index.html">🏠 العودة للمنصة الرئيسية</a>
+        <button type="button" class="tool-btn gold-btn" id="openPoemBtn">📖 عرض أبيات النص</button>
+        <button type="button" class="tool-btn" id="soundToggleBtn">🔊 الصوت: يعمل</button>
+        <button type="button" class="tool-btn" id="finishNowBtn">🏆 عرض النتيجة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Meta & Progress -->
+    <section class="meta-card">
+      <div class="student-row">
+        <input type="text" id="studentName" class="name-input" placeholder="اكتب اسمك هنا ليظهر في شهادة النتيجة (اختياري)...">
+        <div class="stats-badges">
+          <span class="stat-pill" id="answeredStat">تم حل: 0 / 50</span>
+          <span class="stat-pill ok" id="correctStat">صح: 0</span>
+          <span class="stat-pill err" id="wrongStat">خطأ: 0</span>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="filter-row" id="filterRow"></div>
+    </section>
+
+    <!-- Quiz View -->
+    <section id="quizSection">
+      <div class="q-card">
+        <div class="q-head">
+          <span class="q-num-badge" id="qNumBadge">السؤال 1 من 50</span>
+          <span class="q-sec-badge" id="qSecBadge">المفردات واللغويات</span>
+        </div>
+        <div class="verse-ref" id="qVerseRef"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="explain-box hidden" id="explainBox"></div>
+      </div>
+
+      <div class="nav-bar">
+        <button type="button" class="nav-btn btn-outline" id="prevBtn">→ السؤال السابق</button>
+        <button type="button" class="nav-btn btn-gold" id="openPoemBtn2">📖 راجع الأبيات</button>
+        <button type="button" class="nav-btn btn-primary" id="nextBtn">السؤال التالي ←</button>
+      </div>
+
+      <div class="q-map-card">
+        <div class="q-map-title">
+          <span>خريطة الأسئلة السريعة (اضغط على أي رقم للانتقال إليه)</span>
+          <span id="mapHint" style="font-size:0.78rem; color:var(--muted);">الأخضر: صح • الأحمر: خطأ</span>
+        </div>
+        <div class="q-map-grid" id="qMapGrid"></div>
+      </div>
+    </section>
+
+    <!-- Result View -->
+    <section class="result-card hidden" id="resultSection">
+      <div class="score-ring">
+        <div class="score-big" id="resScore">0 / 50</div>
+        <div class="score-pct" id="resPct">0%</div>
+      </div>
+      <h2 class="res-title" id="resTitle">نتيجة الاختبار</h2>
+      <p class="res-msg" id="resMsg"></p>
+      <div class="sec-breakdown" id="secBreakdown"></div>
+      <div class="res-actions">
+        <button type="button" class="nav-btn btn-emerald" id="reviewWrongBtn">🔍 مراجعة الأخطاء فقط</button>
+        <button type="button" class="nav-btn btn-gold" id="restartBtn">🔄 إعادة الاختبار من جديد</button>
+        <a class="nav-btn btn-primary" href="https://wa.me/201224418718" target="_blank" rel="noopener">📲 تواصل واتساب مع الأستاذ محمود مطر</a>
+        <a class="nav-btn btn-outline" href="index.html">🏠 العودة للمنصة الرئيسية</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Poem Modal -->
+  <div class="modal-bg hidden" id="poemModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong style="font-size:1.05rem;">📖 نص «ريفنا المصري» — للشاعر محمود غنيم</strong>
+        <button type="button" class="tool-btn" id="closePoemBtn" style="padding:5px 12px;">إغلاق ✕</button>
+      </div>
+      <div class="modal-body" id="poemModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • سلسلة التفوق في اللغة العربية • هاتف وواتساب: <span dir="ltr">01224418718</span>
+  </footer>
+
+  <script>
+    const POEM_VERSES = [
+  [
+    "١",
+    "عَشِقوا الجَمالَ الزّائِفَ المَجلوبا",
+    "وَعَشِقتُ فيكِ جَمالَكِ المَوهوبا"
+  ],
+  [
+    "٢",
+    "قَدَّستُ فيكِ مِنَ الطَّبيعَةِ سِرَّها",
+    "أَنعِم بِشَمسِكِ مُشرِقًا وَغُروبا"
+  ],
+  [
+    "٣",
+    "كَسَتِ الطَّبيعَةُ وَجهَ أَرضِكِ سُندُسًا",
+    "وَحَبَت نَسيمَكِ إِذ تَضَوَّعَ طيبا"
+  ],
+  [
+    "٤",
+    "مالَت عَلى الماءِ الغُصونُ كَما انحَنَت",
+    "أُمٌّ تُقَبِّلُ طِفلَها المَحبوبا"
+  ],
+  [
+    "٥",
+    "وَحَمامَةٍ سَمِعَ الفُؤادُ هُتافَها",
+    "فَسَمِعتُهُ بَينَ الضُّلوعِ مُجيبا"
+  ],
+  [
+    "٦",
+    "وَتَرى الجَداوِلَ في الأَصيلِ كَأَنَّها",
+    "مِن فِضَّةٍ فيها النُّضارُ أُذيبا"
+  ],
+  [
+    "٧",
+    "في الرّيفِ فِتيانٌ تَسيلُ جِباهُهُم",
+    "عَرَقًا فَيُصبِحُ لُؤلُؤًا مَثقوبا"
+  ],
+  [
+    "٨",
+    "بَذَلوا لِمِصرَ فَوقَ ما في وُسعِهِم",
+    "وَرَضوا بِما دونَ الكَفافِ نَصيبا"
+  ]
+];
+    const ALL_QUESTIONS = [
+  {
+    "id": 1,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      0
+    ],
+    "verse": "عشقوا الجمال الزائف المجلوبا  ***  وعشقت فيك جمالك الموهوبا",
+    "q": "ما مرادف كلمة «الزائف» في البيت الأول؟",
+    "options": [
+      "الحقيقي الأصيل",
+      "المزيف الخادع",
+      "النادر الغريب",
+      "القديم الباقي"
+    ],
+    "answer": 1,
+    "explain": "«الزائف» معناها المزيف والخادع (المصطنع)، ومضادها «الحقيقي»."
+  },
+  {
+    "id": 2,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      0
+    ],
+    "verse": "عشقوا الجمال الزائف المجلوبا  ***  وعشقت فيك جمالك الموهوبا",
+    "q": "المراد بكلمة «المجلوبا» في سياق البيت الأول:",
+    "options": [
+      "المستورد المصطنع",
+      "الطبيعي الفطري",
+      "المتجدد الدائم",
+      "الخفي الغامض"
+    ],
+    "answer": 0,
+    "explain": "«المجلوب» هو المنقول والغريب، والمراد به الجمال المصطنع المتكلف، ويقابله «الموهوب» أي الطبيعي الفطري."
+  },
+  {
+    "id": 3,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      1
+    ],
+    "verse": "قدست فيك من الطبيعة سرها  ***  أنعم بشمسك مشرقا وغروبا",
+    "q": "ما مضاد كلمة «قدّستُ» في البيت الثاني؟",
+    "options": [
+      "عظّمتُ",
+      "أحببتُ",
+      "حقّرتُ",
+      "تأملتُ"
+    ],
+    "answer": 2,
+    "explain": "«قدّستُ» معناها عظّمتُ وأجللتُ، وبالتالي مضادها «حقّرتُ»."
+  },
+  {
+    "id": 4,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      2
+    ],
+    "verse": "كست الطبيعة وجه أرضك سندسا  ***  وحبت نسيمك إذ تضوع طيبا",
+    "q": "ما المقصود بكلمة «سندسًا» في البيت الثالث؟",
+    "options": [
+      "القطن الأبيض",
+      "الكتان السميك",
+      "الحرير الخشن",
+      "الحرير الناعم"
+    ],
+    "answer": 3,
+    "explain": "«السندس» هو الحرير الناعم الرقيق، وقد استعاره الشاعر للتعبير عن جمال الخضرة ونعومتها في أرض الريف."
+  },
+  {
+    "id": 5,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      2
+    ],
+    "verse": "كست الطبيعة وجه أرضك سندسا  ***  وحبت نسيمك إذ تضوع طيبا",
+    "q": "ما مضاد كلمة «حَبَتْ» في قوله «وحبت نسيمك»؟",
+    "options": [
+      "منحت",
+      "أعطت",
+      "منعت وحرمت",
+      "وهبت"
+    ],
+    "answer": 2,
+    "explain": "«حَبَتْ» معناها أعطت ومنحت ووهبت، ومضادها «منعت وحرمت وسلبت»."
+  },
+  {
+    "id": 6,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      2
+    ],
+    "verse": "كست الطبيعة وجه أرضك سندسا  ***  وحبت نسيمك إذ تضوع طيبا",
+    "q": "ما معنى الفعل «تضوّع» في قوله «إذ تضوع طيبًا»؟",
+    "options": [
+      "فاح وانتشر",
+      "اختفى وتلاشى",
+      "سكن وهدأ",
+      "توقف وانقطع"
+    ],
+    "answer": 0,
+    "explain": "«تضوّع الطيب» أي فاح وانتشرت رائحته العطرة الجميلة في أرجاء الريف."
+  },
+  {
+    "id": 7,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      2
+    ],
+    "verse": "كست الطبيعة وجه أرضك سندسا  ***  وحبت نسيمك إذ تضوع طيبا",
+    "q": "ما جمع كلمة «نسيم»؟",
+    "options": [
+      "نواسم",
+      "نسائم وأنسام",
+      "تنسيمات",
+      "مناسم"
+    ],
+    "answer": 1,
+    "explain": "«النسيم» هو الهواء العليل اللطيف، ويُجمع على «نسائم» و«أنسام»."
+  },
+  {
+    "id": 8,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      3
+    ],
+    "verse": "مالت على الماء الغصون كما انحنت  ***  أم تقبل طفلها المحبوبا",
+    "q": "ما مضاد كلمة «انحنت» في البيت الرابع؟",
+    "options": [
+      "مالت",
+      "اقتربت",
+      "تمايلت",
+      "استقامت واعتدلت"
+    ],
+    "answer": 3,
+    "explain": "«انحنت» معناها مالت، ومضادها «استقامت واعتدلت»."
+  },
+  {
+    "id": 9,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      4
+    ],
+    "verse": "وحمامة سمع الفؤاد هتافها  ***  فسمعته بين الضلوع مجيبا",
+    "q": "ما المراد بكلمة «هتافها» في البيت الخامس؟",
+    "options": [
+      "بكاءها ونواحها",
+      "شدوها وغناءها وهديلها",
+      "رفرفة أجنحتها",
+      "طيرانها السريع"
+    ],
+    "answer": 1,
+    "explain": "«الهتاف» في الأصل الصوت العالي، والمراد به هنا شدو الحمامة وغناؤها وهديلها الجميل، ومضاده نواحها وبكاؤها."
+  },
+  {
+    "id": 10,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      4
+    ],
+    "verse": "وحمامة سمع الفؤاد هتافها  ***  فسمعته بين الضلوع مجيبا",
+    "q": "ما جمع كلمة «الفؤاد»؟",
+    "options": [
+      "فؤادات",
+      "فوائد",
+      "أفئدة",
+      "فؤود"
+    ],
+    "answer": 2,
+    "explain": "«الفؤاد» معناه القلب، وجمعه «أفئدة» (أما فوائد فمفردها فائدة)."
+  },
+  {
+    "id": 11,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      5
+    ],
+    "verse": "وترى الجداول في الأصيل كأنها  ***  من فضة فيها النضار أذيبا",
+    "q": "ما المقصود بـ «الجداول» في البيت السادس؟",
+    "options": [
+      "مجاري المياه الصغيرة",
+      "البحار الواسعة",
+      "السهول الجبلية",
+      "الآبار العميقة"
+    ],
+    "answer": 0,
+    "explain": "«الجداول» مفردها «جدول»، وهي مجاري المياه الصغيرة التي تجري بين الحقول."
+  },
+  {
+    "id": 12,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      5
+    ],
+    "verse": "وترى الجداول في الأصيل كأنها  ***  من فضة فيها النضار أذيبا",
+    "q": "ما معنى كلمة «الأصيل» في البيت السادس؟",
+    "options": [
+      "وقت شروق الشمس",
+      "منتصف الظهيرة",
+      "الوقت قبيل الغروب",
+      "منتصف الليل"
+    ],
+    "answer": 2,
+    "explain": "«الأصيل» هو الوقت قبيل الغروب (العشي)، وجمعه: آصال، وأصلان، وأصائل، وأُصُل."
+  },
+  {
+    "id": 13,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      5
+    ],
+    "verse": "وترى الجداول في الأصيل كأنها  ***  من فضة فيها النضار أذيبا",
+    "q": "ما معنى كلمة «النضار» في قوله «فيها النضار أذيبا»؟",
+    "options": [
+      "الفضة الخالصة",
+      "النحاس اللامع",
+      "اللؤلؤ الأبيض",
+      "الذهب"
+    ],
+    "answer": 3,
+    "explain": "«النضار» معناه الذهب، والمقصود به هنا أشعة الشمس الذهبية المنعكسة على صفحة الماء وقت الغروب."
+  },
+  {
+    "id": 14,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      7
+    ],
+    "verse": "بذلوا لمصر فوق ما في وسعهم  ***  ورضوا بما دون الكفاف نصيبا",
+    "q": "ما معنى كلمة «وسعهم» في البيت الثامن؟",
+    "options": [
+      "رغبتهم وميولهم",
+      "أموالهم وثروتهم",
+      "بيوتهم وحقولهم",
+      "طاقتهم وقدرتهم"
+    ],
+    "answer": 3,
+    "explain": "«وسعهم» معناها طاقتهم وقدرتهم، ومضادها «عجزهم»."
+  },
+  {
+    "id": 15,
+    "section": "المفردات واللغويات",
+    "vIdx": [
+      7
+    ],
+    "verse": "بذلوا لمصر فوق ما في وسعهم  ***  ورضوا بما دون الكفاف نصيبا",
+    "q": "ما المقصود بكلمة «الكفاف» في البيت الأخير؟",
+    "options": [
+      "الحد الكافي ومقدار الحاجة",
+      "الثراء الفاحش والغنى",
+      "التوقف عن العمل",
+      "الإنفاق بإسراف"
+    ],
+    "answer": 0,
+    "explain": "«الكفاف» هو الحد الكافي من العيش ومقدار الحاجة، وجمع «نصيب»: أنصبة وأنصباء."
+  },
+  {
+    "id": 16,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      0,
+      1
+    ],
+    "verse": "نص «ريفنا المصري» — الصف الثاني الإعدادي",
+    "q": "مَن قائل نص «ريفنا المصري»؟",
+    "options": [
+      "أحمد رامي",
+      "محمود غنيم",
+      "أحمد شوقي",
+      "إبراهيم ناجي"
+    ],
+    "answer": 1,
+    "explain": "قائل نص «ريفنا المصري» هو الشاعر المصري «محمود غنيم»، وقد أبدع في وصف جمال الريف المصري وبطولة فلاحيه."
+  },
+  {
+    "id": 17,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      0
+    ],
+    "verse": "عشقوا الجمال الزائف المجلوبا  ***  وعشقت فيك جمالك الموهوبا",
+    "q": "فيمَ يختلف الشاعر عن غيره من الناس في عشقه للجمال كما تفهم من البيت الأول؟",
+    "options": [
+      "الشاعر يعشق جمال المدن الحديثة وغيره يعشق الريف",
+      "الشاعر لا يهتم بالجمال بينما يهتم به الآخرون",
+      "الشاعر يعشق الجمال الفطري الطبيعي للريف بينما يعشق غيره الجمال المزيف المصطنع",
+      "الشاعر يعشق السفر للخارج وغيره يفضل البقاء"
+    ],
+    "answer": 2,
+    "explain": "يبرز الشاعر تباينًا واضحًا: فالآخرون فُتنوا بالجمال الزائف المصطنع (جمال المدينة المتكلف)، أما هو فعشق الجمال الفطري الذي وهبه الله للريف المصري."
+  },
+  {
+    "id": 18,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      1
+    ],
+    "verse": "قدست فيك من الطبيعة سرها  ***  أنعم بشمسك مشرقا وغروبا",
+    "q": "بم يُبدي الشاعر إعجابه في البيت الثاني؟",
+    "options": [
+      "بجمال الطبيعة في الريف وبشمسه وقت الشروق والغروب",
+      "بالمباني الشاهقة والطرق الواسعة",
+      "بكثرة الأسواق والمتاجر في القرية",
+      "بهطول الأمطار الغزيرة في الشتاء فقط"
+    ],
+    "answer": 0,
+    "explain": "يعظم الشاعر أسرار الطبيعة الخلابة في الريف ويُعجب بشمسه الساحرة عند الشروق وعند الغروب."
+  },
+  {
+    "id": 19,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      2
+    ],
+    "verse": "كست الطبيعة وجه أرضك سندسا  ***  وحبت نسيمك إذ تضوع طيبا",
+    "q": "ما أثر الطبيعة في أرض الريف ونسيمه كما ورد في البيت الثالث؟",
+    "options": [
+      "جعلت الأرض جافة والرياح شديدة",
+      "ألبست الأرض خضرة كالحرير الناعم ومنحت النسيم رائحة عطرة",
+      "غطّت الأرض بالرمال الذهبية الصافية",
+      "أوقفت هبوب الهواء طوال النهار"
+    ],
+    "answer": 1,
+    "explain": "حوّلت الطبيعة أرض الريف إلى جنة خضراء تشبه السندس (الحرير الناعم)، وعطّرت النسيم برائحة طيبة تبعث الطمأنينة."
+  },
+  {
+    "id": 20,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      2
+    ],
+    "verse": "كست الطبيعة وجه أرضك سندسا  ***  وحبت نسيمك إذ تضوع طيبا",
+    "q": "(من كتاب المدرسة) أيّ الجمل الآتية الأكثر تعبيرًا عن معنى البيت الثالث؟",
+    "options": [
+      "الأرض في الريف واسعة وخصبة صالحة للزراعة فقط",
+      "للربيع أثره المؤقت في الريف وفي الناس",
+      "صناعة الحرير والعطور من أهم حرف أهل الريف",
+      "من جمال الطبيعة في الريف أن نرى الأرض مخضرة ونشم الروائح الجميلة في كل مكان"
+    ],
+    "answer": 3,
+    "explain": "البيت يجمع بين جمال الخضرة المرئية (سندسًا) وجمال الرائحة العطرة للنسيم (تضوع طيبًا) في كل أرجاء الريف."
+  },
+  {
+    "id": 21,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      3
+    ],
+    "verse": "مالت على الماء الغصون كما انحنت  ***  أم تقبل طفلها المحبوبا",
+    "q": "ما الصورة التي رسمها الشاعر لانحناء الأغصان فوق الماء في البيت الرابع؟",
+    "options": [
+      "صوّرها كأنهار تجري بسرعة نحو البحر",
+      "صوّرها كجنود يقفون في صفوف منتظمة",
+      "صوّرها كأم حنون تنحني لتقبّل طفلها المحبوب",
+      "صوّرها كطيور تحلّق في السماء العالية"
+    ],
+    "answer": 2,
+    "explain": "رسم الشاعر لوحة وجدانية بديعة؛ إذ شبّه الأغصان المائلة فوق الماء بأم رقيقة تنحني بحنان لتقبّل طفلها."
+  },
+  {
+    "id": 22,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      4
+    ],
+    "verse": "وحمامة سمع الفؤاد هتافها  ***  فسمعته بين الضلوع مجيبا",
+    "q": "كيف ظهر التجاوب بين الشاعر وعناصر الطبيعة في البيت الخامس؟",
+    "options": [
+      "هتفت الحمامة فرحًا بجو الريف، فأثّر شدوها في الشاعر وتجاوب قلبه مع غنائها",
+      "انزعج الشاعر من صوت الحمامة وابتعد عنها",
+      "اصطاد الشاعر الحمامة ليسمع صوتها في بيته",
+      "توقفت الحمامة عن الغناء عند قدوم الشاعر"
+    ],
+    "answer": 0,
+    "explain": "غردت الحمامة ابتهاجًا بجمال الريف فاستقبل قلب الشاعر لحنها وتجاوب معه بين ضلوعه في ألفة وانسجام."
+  },
+  {
+    "id": 23,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      5
+    ],
+    "verse": "وترى الجداول في الأصيل كأنها  ***  من فضة فيها النضار أذيبا",
+    "q": "كيف وصف الشاعر جداول الماء وقت الغروب (الأصيل)؟",
+    "options": [
+      "بأنها مياه راكدة معتمة لا لون لها",
+      "بأنها كالفضة الصافية التي أُذيب وامتزج فيها الذهب (أشعة الشمس)",
+      "بأنها أمواج هائجة تصطدم بالشواطئ",
+      "بأنها جافة تمامًا في نهاية اليوم"
+    ],
+    "answer": 1,
+    "explain": "عندما تنعكس أشعة الشمس الذهبية قبيل الغروب على جداول الماء الصافية الفضية، تبدو كأنها فضة مُذاب فيها ذهب."
+  },
+  {
+    "id": 24,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      6
+    ],
+    "verse": "في الريف فتيان تسيل جباههم  ***  عرقا فيصبح لؤلؤا مثقوبا",
+    "q": "بم يشيد الشاعر في البيت السابع؟",
+    "options": [
+      "بمهارة شباب الريف في الغوص لاستخراج اللؤلؤ",
+      "بجمال ملابس شباب الريف وزينتهم",
+      "بقضاء شباب الريف أوقاتهم في اللهو والراحة",
+      "بجد شباب الريف وكدهم وإخلاصهم وتصبب عرقهم في العمل"
+    ],
+    "answer": 3,
+    "explain": "يمجد الشاعر كفاح شباب الريف وعملهم الدؤوب؛ حتى صار عرق جباههم في قيمته وشرفه كاللؤلؤ المثقوب الثمين."
+  },
+  {
+    "id": 25,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      7
+    ],
+    "verse": "بذلوا لمصر فوق ما في وسعهم  ***  ورضوا بما دون الكفاف نصيبا",
+    "q": "ما المفارقة الرائعة التي عرضها الشاعر في البيت الأخير؟",
+    "options": [
+      "أن أهل الريف يبذلون لمصر فوق طاقتهم، ومع ذلك يقنعون ويرضون بأقل من حد الكفاف",
+      "أن أهل الريف يطالبون بأجور ضخمة دون عمل",
+      "أن أهل الريف يهاجرون من القرية إلى المدينة",
+      "أن أهل الريف يعملون في الصيف فقط"
+    ],
+    "answer": 0,
+    "explain": "المفارقة هي عظمة البذل والعطاء (فوق ما في وسعهم) مقابل القناعة والرضا بالقليل (دون الكفاف نصيبًا) حبًا في مصر."
+  },
+  {
+    "id": 26,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      7
+    ],
+    "verse": "بذلوا لمصر فوق ما في وسعهم  ***  ورضوا بما دون الكفاف نصيبا",
+    "q": "(من كتاب المدرسة) أيّ الجمل الآتية الأكثر تعبيرًا عن معنى البيت الثامن؟",
+    "options": [
+      "تبرع الفلاحون بممتلكاتهم وتركوا الزراعة",
+      "لم يدخر المصريون مالهم بل أنفقوه في الترف",
+      "أعطى المصريون كل جهدهم لخدمة وطنهم قانعين بالقليل",
+      "اكتفى شباب الريف بالعمل اليسير السهل"
+    ],
+    "answer": 2,
+    "explain": "البيت يثبت أن حب مصر بالأفعال لا الأقوال؛ فقد قدّم أبناء الريف أقصى جهدهم لوطنهم في قناعة ورضا بالقليل."
+  },
+  {
+    "id": 27,
+    "section": "الفهم والمناقشة",
+    "vIdx": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "verse": "النص كاملًا — الأبيات (١ - ٨)",
+    "q": "ما العاطفة المسيطرة على الشاعر في نص «ريفنا المصري»؟",
+    "options": [
+      "الحزن والتشاؤم من الحياة الريفية",
+      "الخوف والقلق من تقلبات الطقس",
+      "العتاب والغضب من أهل القرية",
+      "الإعجاب بجمال الطبيعة الفطري والتأثر به، ممزوجًا بالإشادة بجهود أبناء الريف وقناعتهم"
+    ],
+    "answer": 3,
+    "explain": "تسيطر على الشاعر عاطفة صادقة تجمع بين عشق الجمال الطبيعي للريف والتقدير العظيم لكفاح شبابه وقناعتهم."
+  },
+  {
+    "id": 28,
+    "section": "التشبيهات ومواطن الجمال",
+    "vIdx": [
+      0
+    ],
+    "verse": "عشقوا الجمال الزائف المجلوبا  ***  وعشقت فيك جمالك الموهوبا",
+    "q": "علامَ يدل التعبير «عشقوا الجمال الزائف المجلوبا»؟",
+    "options": [
+      "إعجاب الشاعر بحضارة المدن المصطنعة",
+      "نقد الشاعر للانبهار بكل ما هو زائف ومصطنع",
+      "الدعوة إلى استيراد مظاهر الجمال من الخارج",
+      "عدم وجود جمال حقيقي في الطبيعة"
+    ],
+    "answer": 1,
+    "explain": "التعبير ينتقد انبهار بعض الناس بالجمال الزائف المتكلف، تمهيدًا لإبراز تفضيل الشاعر للجمال الفطري الأصيل."
+  },
+  {
+    "id": 29,
+    "section": "التشبيهات ومواطن الجمال",
+    "vIdx": [
+      1
+    ],
+    "verse": "قدست فيك من الطبيعة سرها  ***  أنعم بشمسك مشرقا وغروبا",
+    "q": "ما المعنى الضمني (الدلالة) في قوله «قدّستُ فيك من الطبيعة سرها»؟",
+    "options": [
+      "التأمل العميق في جمال الطبيعة وعشقها وتعظيمها",
+      "الخوف من غموض الطبيعة وأسرارها",
+      "تفضيل الغروب على الشروق",
+      "تجاهل مظاهر الكون المحيطة"
+    ],
+    "answer": 0,
+    "explain": "يدل التعبير على عمق تأمل الشاعر في أسرار الطبيعة وإجلاله وعشقه الصادق لها."
+  },
+  {
+    "id": 30,
+    "section": "التشبيهات ومواطن الجمال",
+    "vIdx": [
+      2
+    ],
+    "verse": "كست الطبيعة وجه أرضك سندسا  ***  وحبت نسيمك إذ تضوع طيبا",
+    "q": "ما الجمال في قول الشاعر «كست الطبيعة وجه أرضك سندسًا»؟",
+    "options": [
+      "صوّر الأرض ببحر واسع متلاطم الأمواج",
+      "أسلوب نهي غرضه التحذير والنصح",
+      "صوّر الطبيعة بإنسان يكسو، وصوّر خضرة الأرض بالسندس (الحرير الناعم)",
+      "تشبيه النسيم بالسندس الأخضر"
+    ],
+    "answer": 2,
+    "explain": "في التعبير تصوران جميلان: تشخيص الطبيعة كإنسان يكسو غيره، وتشبيه الخضرة بالسندس لبيان رقتها ونضارتها."
+  },
+  {
+    "id": 31,
+    "section": "التشبيهات ومواطن الجمال",
+    "vIdx": [
+      3
+    ],
+    "verse": "مالت على الماء الغصون كما انحنت  ***  أم تقبل طفلها المحبوبا",
+    "q": "بمَ يوحي تشبيه انحناء الغصون على الماء بانحناء الأم لتقبيل طفلها؟",
+    "options": [
+      "بالقوة والشدة والصلابة",
+      "بالحزن والفراق والألم",
+      "بالحنان والرقة والمحبة والجمال",
+      "بالسرعة والعجلة والاندفاع"
+    ],
+    "answer": 2,
+    "explain": "صوّر الشاعر الأغصان المائلة بأم حنون تقبّل طفلها؛ مما يبث في المشهد مشاعر الرقة والحنان والمودة والجمال."
+  },
+  {
+    "id": 32,
+    "section": "التشبيهات ومواطن الجمال",
+    "vIdx": [
+      4
+    ],
+    "verse": "وحمامة سمع الفؤاد هتافها  ***  فسمعته بين الضلوع مجيبا",
+    "q": "ما التصوير البلاغي في قوله «سمع الفؤاد هتافها... مجيبًا»؟",
+    "options": [
+      "صوّر الحمامة بالماء الصافي",
+      "صوّر الفؤاد بشخص يسمع غناء الحمامة ويتجاوب معه",
+      "صوّر الضلوع بأشجار عالية",
+      "صوّر الهتاف بذهب مذاب"
+    ],
+    "answer": 1,
+    "explain": "شخّص الشاعر قلبه (الفؤاد) كإنسان يسمع شدو الحمامة ويرد عليه؛ مما يبرز شدة تأثره واندماجه مع الطبيعة."
+  },
+  {
+    "id": 33,
+    "section": "التشبيهات ومواطن الجمال",
+    "vIdx": [
+      5
+    ],
+    "verse": "وترى الجداول في الأصيل كأنها  ***  من فضة فيها النضار أذيبا",
+    "q": "ما سر جمال تشبيه الجداول في الأصيل بـ «فضة فيها النضار أذيبا»؟",
+    "options": [
+      "يدل على الصفاء واللمعان وروعة امتزاج الماء بضوء الشمس الذهبي",
+      "يدل على ثراء أهل الريف وامتلاكهم مناجم ذهب",
+      "يدل على برودة المياه في فصل الشتاء",
+      "يدل على عمق الأنهار وخطورتها"
+    ],
+    "answer": 0,
+    "explain": "شبه الجداول بفضة ممزوجة بالذهب؛ ليبرز نقاء الماء وصفاءه ولمعانه الساحر تحت أشعة الغروب الذهبية."
+  },
+  {
+    "id": 34,
+    "section": "التشبيهات ومواطن الجمال",
+    "vIdx": [
+      6
+    ],
+    "verse": "في الريف فتيان تسيل جباههم  ***  عرقا فيصبح لؤلؤا مثقوبا",
+    "q": "بمَ شبّه الشاعر عرق شباب الريف في البيت السابع؟ وعلام يدل؟",
+    "options": [
+      "شبهه بالمطر الغزير؛ ويدل على كثرة الزراعة",
+      "شبهه باللؤلؤ المثقوب؛ ويدل على شرف العمل وقيمة كفاحهم وإخلاصهم",
+      "شبهه بالرمال؛ ويدل على جفاف الصحراء",
+      "شبهه بالنسيم؛ ويدل على سهولة العمل"
+    ],
+    "answer": 1,
+    "explain": "شبه الشاعر قطرات العرق باللؤلؤ المثقوب؛ إعلاءً لقيمة الجهد الشريف وإخلاص شباب الريف وتفانيهم."
+  },
+  {
+    "id": 35,
+    "section": "التشبيهات ومواطن الجمال",
+    "vIdx": [
+      7
+    ],
+    "verse": "بذلوا لمصر فوق ما في وسعهم  ***  ورضوا بما دون الكفاف نصيبا",
+    "q": "ما الدلالة المعنوية لقوله «بذلوا لمصر فوق ما في وسعهم»؟",
+    "options": [
+      "كثرة الأموال التي ينفقونها في الأسواق",
+      "شكوى الفلاحين من صعوبة العمل",
+      "حاجة الريف إلى عمالة من الخارج",
+      "الوطنية الصادقة والتضحية وبذل أقصى الجهد في سبيل مصر"
+    ],
+    "answer": 3,
+    "explain": "تعبير قوي يدل على الوطنية الصادقة والتفاني والتضحية في العمل لبناء الوطن وخدمته."
+  },
+  {
+    "id": 36,
+    "section": "التشبيهات ومواطن الجمال",
+    "vIdx": [
+      7
+    ],
+    "verse": "بذلوا لمصر فوق ما في وسعهم  ***  ورضوا بما دون الكفاف نصيبا",
+    "q": "أيّ قيمة من القيم الآتية يدل عليها الشطر «ورضوا بما دون الكفاف نصيبًا»؟",
+    "options": [
+      "حب الجمال الطبيعي",
+      "الشجاعة في المعارك",
+      "القناعة والرضا بالقليل وعفة النفس",
+      "التسرع في اتخاذ القرار"
+    ],
+    "answer": 2,
+    "explain": "يجسّد الشطر قيمة القناعة والرضا بالقليل مع بذل الكثير، وهي من أسمى القيم التي يستخلصها القارئ من النص."
+  },
+  {
+    "id": 37,
+    "section": "التشبيهات ومواطن الجمال",
+    "vIdx": [
+      6
+    ],
+    "verse": "في الريف فتيان تسيل جباههم  ***  عرقا فيصبح لؤلؤا مثقوبا",
+    "q": "لماذا قدّم الشاعر شبه الجملة «في الريف» على المبتدأ «فتيان» في قوله «في الريف فتيان»؟",
+    "options": [
+      "لأنه أسلوب نفي للشك",
+      "لأن الخبر شبه جملة والمبتدأ نكرة، ويفيد التخصيص والاهتمام بفتيان الريف",
+      "لأن كلمة فتيان مفعول به",
+      "لأن الجملة أسلوب استفهام"
+    ],
+    "answer": 1,
+    "explain": "تقديم الخبر شبه الجملة «في الريف» على المبتدأ النكرة «فتيان» واجب نحويًا، ويفيد بلاغيًا التخصيص والاهتمام ببيان أن الريف منبع هؤلاء الأبطال."
+  },
+  {
+    "id": 38,
+    "section": "الصور الحسية والعلاقات والأساليب",
+    "vIdx": [
+      2
+    ],
+    "verse": "كست الطبيعة وجه أرضك سندسا  ***  وحبت نسيمك إذ تضوع طيبا",
+    "q": "تُعد كلمة «سندسًا» (الحرير الناعم) في البيت الثالث صورة حسية:",
+    "options": [
+      "سمعية",
+      "شمية",
+      "لمسية",
+      "تذوقية"
+    ],
+    "answer": 2,
+    "explain": "«سندسًا» (الحرير الناعم) تحفّز حاسة اللمس فتشعر القارئ بالنعومة والرقة (صورة حسية لمسية)."
+  },
+  {
+    "id": 39,
+    "section": "الصور الحسية والعلاقات والأساليب",
+    "vIdx": [
+      2
+    ],
+    "verse": "كست الطبيعة وجه أرضك سندسا  ***  وحبت نسيمك إذ تضوع طيبا",
+    "q": "تُعد عبارة «إذ تضوّع طيبًا» في البيت الثالث صورة حسية:",
+    "options": [
+      "شمية",
+      "بصرية",
+      "سمعية",
+      "لمسية"
+    ],
+    "answer": 0,
+    "explain": "انتشار الطيب والعطر يحفز حاسة الشم؛ لذا فهي صورة حسية «شمية» تشعر بالانتعاش والجمال."
+  },
+  {
+    "id": 40,
+    "section": "الصور الحسية والعلاقات والأساليب",
+    "vIdx": [
+      4
+    ],
+    "verse": "وحمامة سمع الفؤاد هتافها  ***  فسمعته بين الضلوع مجيبا",
+    "q": "تُعد عبارة «سمع الفؤاد هتافها» في البيت الخامس صورة حسية:",
+    "options": [
+      "لمسية",
+      "شمية",
+      "تذوقية",
+      "سمعية"
+    ],
+    "answer": 3,
+    "explain": "لفظتا «سمع» و«هتافها» تحفّزان حاسة السمع، فتمنحان الأبيات إيقاعًا حيًا (صورة حسية سمعية)."
+  },
+  {
+    "id": 41,
+    "section": "الصور الحسية والعلاقات والأساليب",
+    "vIdx": [
+      0
+    ],
+    "verse": "عشقوا الجمال الزائف المجلوبا  ***  وعشقت فيك جمالك الموهوبا",
+    "q": "ما العلاقة البلاغية بين كلمتي «المجلوبا» و«الموهوبا»؟ وما أثرها؟",
+    "options": [
+      "ترادف يؤكد المعنى",
+      "تجانس لفظي وتضاد؛ يعطي نغمة موسيقية تطرب الأذن ويبرز المعنى",
+      "تعليل يوضح السبب",
+      "تفصيل بعد إجمال"
+    ],
+    "answer": 1,
+    "explain": "بين «المجلوبا» و«الموهوبا» تجانس لفظي (اتفاق في معظم الحروف والإيقاع) يُحدث نغمة موسيقية تطرب الأذن، كما يتضادان في المعنى (مصطنع × فطري)."
+  },
+  {
+    "id": 42,
+    "section": "الصور الحسية والعلاقات والأساليب",
+    "vIdx": [
+      1,
+      7
+    ],
+    "verse": "أنعم بشمسك مشرقا وغروبا  ***  بذلوا لمصر فوق ما في وسعهم ورضوا بما دون الكفاف",
+    "q": "ما العلاقة بين «مشرقًا» و«غروبًا»، وكذلك بين «فوق» و«دون» في النص؟",
+    "options": [
+      "تضاد يوضح المعنى ويؤكده ويفيد الشمول",
+      "ترادف لتقوية اللفظ",
+      "نتيجة لما قبله",
+      "تجانس لفظي فقط"
+    ],
+    "answer": 0,
+    "explain": "بين «مشرقًا × غروبًا» و«فوق × دون» تضاد يبرز المعنى ويؤكده، ويفيد استمرار جمال الريف في كل الأوقات."
+  },
+  {
+    "id": 43,
+    "section": "الصور الحسية والعلاقات والأساليب",
+    "vIdx": [
+      3
+    ],
+    "verse": "مالت على الماء الغصون كما انحنت  ***  أم تقبل طفلها المحبوبا",
+    "q": "ما العلاقة بين الفعلين «مالت» و«انحنت» في البيت الرابع؟",
+    "options": [
+      "تضاد يبرز المعنى",
+      "تجانس لفظي",
+      "ترادف يؤكد المعنى ويقويه",
+      "تعليل وسبب"
+    ],
+    "answer": 2,
+    "explain": "«مالت» و«انحنت» لهما نفس المعنى، فبينهما ترادف يؤكد رقة الغصون وعطفها."
+  },
+  {
+    "id": 44,
+    "section": "الصور الحسية والعلاقات والأساليب",
+    "vIdx": [
+      4,
+      6
+    ],
+    "verse": "فسمعته بين الضلوع مجيبا  ***  عرقا فيصبح لؤلؤا مثقوبا",
+    "q": "ما علاقة جملة «فسمعته بين الضلوع مجيبًا» وكذلك «فيصبح لؤلؤًا» بما قبلهما؟",
+    "options": [
+      "تعليل لما قبلهما",
+      "تفصيل بعد إجمال",
+      "ترادف وتأكيد",
+      "نتيجة لما قبلهما"
+    ],
+    "answer": 3,
+    "explain": "النتيجة المترتبة على سماع القلب لهتاف الحمامة أنه أجابها، والنتيجة المترتبة على سيلان العرق أنه يصبح لؤلؤًا (والفاء تفيد الترتيب والتعقيب)."
+  },
+  {
+    "id": 45,
+    "section": "الصور الحسية والعلاقات والأساليب",
+    "vIdx": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "verse": "النص كاملًا — الأبيات (١ - ٨)",
+    "q": "ما نوع النص من حيث التصنيف (أدبي أم معلوماتي)؟ وما الأسلوب الغالب على أبياته؟",
+    "options": [
+      "نص معلوماتي، وأسلوبه إنشائي للاستفهام",
+      "نص أدبي شعري يعتمد على المشاعر والخيال، ويغلب عليه الأسلوب الخبري للوصف والتقرير",
+      "تقرير تاريخي مباشر خالٍ من التصوير",
+      "مقال علمي غرضه عرض الإحصائيات"
+    ],
+    "answer": 1,
+    "explain": "«ريفنا المصري» نص أدبي شعري حافل بالمشاعر والتشبيهات والصور الحسية، ويغلب عليه الأسلوب الخبري لإظهار الإعجاب وتقرير الحقائق الجمالية."
+  },
+  {
+    "id": 46,
+    "section": "تطبيقات نحوية من النص",
+    "vIdx": [
+      0,
+      7
+    ],
+    "verse": "عشقوا الجمال الزائف المجلوبا  ***  بذلوا لمصر فوق ما في وسعهم",
+    "q": "علامَ بُنيت الأفعال الماضية «عشقوا»، «بذلوا»، «رضوا» في الأبيات؟",
+    "options": [
+      "مبنية على الفتح",
+      "مبنية على السكون",
+      "مبنية على الضم لاتصالها بواو الجماعة",
+      "مجزومة بحذف النون"
+    ],
+    "answer": 2,
+    "explain": "الفعل الماضي يُبنى على الضم إذا اتصلت به واو الجماعة (عشِقُوا، بَذَلُوا)، وفي «رَضُوا» ضمّ مقدر على الياء المحذوفة."
+  },
+  {
+    "id": 47,
+    "section": "تطبيقات نحوية من النص",
+    "vIdx": [
+      0,
+      1
+    ],
+    "verse": "وعشقتُ فيك جمالك الموهوبا  ***  قدستُ فيك من الطبيعة سرها",
+    "q": "ما علامة بناء الفعل «عشقتُ»؟ وما المحل الإعرابي للتاء المتصلة به؟",
+    "options": [
+      "مبني على السكون، والتاء ضمير متصل مبني في محل رفع فاعل",
+      "مبني على الفتح، والتاء للتأنيث لا محل لها من الإعراب",
+      "مبني على الضم، والتاء في محل نصب مفعول به",
+      "فعل معرب مرفوع بالضمة"
+    ],
+    "answer": 0,
+    "explain": "الفعل الماضي إذا اتصلت به تاء الفاعل يُبنى على السكون، وتاء الفاعل ضمير متصل مبني في محل رفع فاعل."
+  },
+  {
+    "id": 48,
+    "section": "تطبيقات نحوية من النص",
+    "vIdx": [
+      2
+    ],
+    "verse": "كست الطبيعة وجه أرضك سندسا  ***  وحبت نسيمك إذ تضوع طيبا",
+    "q": "ما المحل الإعرابي لكاف الخطاب في «أرضك» و«نسيمك» و«شمسك»؟",
+    "options": [
+      "في محل رفع فاعل",
+      "في محل نصب مفعول به",
+      "في محل جر اسم مجرور",
+      "في محل جر مضاف إليه"
+    ],
+    "answer": 3,
+    "explain": "أي ضمير يتصل بالاسم (مثل أرضك، نسيمك، شمسك) يُعرب ضميرًا متصلًا مبنيًا في محل جر مضاف إليه."
+  },
+  {
+    "id": 49,
+    "section": "تطبيقات نحوية من النص",
+    "vIdx": [
+      6
+    ],
+    "verse": "في الريف فتيان تسيل جباههم  ***  عرقا فيصبح لؤلؤا مثقوبا",
+    "q": "كلمة «فتيان» في قوله «في الريف فتيان» اسم معرب، فما علامة إعرابه؟",
+    "options": [
+      "مرفوع بالألف لأنه مثنى (علامة فرعية)",
+      "مرفوع بالضمة لأنه جمع تكسير (علامة أصلية)",
+      "مرفوع بالواو لأنه جمع مذكر سالم",
+      "مبني على الكسر في محل رفع"
+    ],
+    "answer": 1,
+    "explain": "انتبه للفخ! «فتيان» جمع تكسير مفرده «فتى» وليس مثنى، ولذلك يُعرب بعلامة أصلية: مبتدأ مؤخر مرفوع وعلامة رفعه الضمة."
+  },
+  {
+    "id": 50,
+    "section": "تطبيقات نحوية من النص",
+    "vIdx": [
+      5
+    ],
+    "verse": "وترى الجداول في الأصيل كأنها  ***  من فضة فيها النضار أذيبا",
+    "q": "ما نوع الفعل «ترى» في البيت السادس من حيث الإعراب والبناء؟ وما المحل الإعرابي للهاء في «كأنها»؟",
+    "options": [
+      "فعل مبني على الفتح، والهاء في محل رفع فاعل",
+      "فعل معرب مرفوع بالضمة المقدرة، والهاء ضمير متصل في محل نصب اسم كأنّ",
+      "فعل مبني على حذف حرف العلة، والهاء في محل جر مضاف إليه",
+      "فعل معرب مجزوم بالسكون، والهاء في محل رفع خبر كأنّ"
+    ],
+    "answer": 1,
+    "explain": "«ترى» فعل مضارع لم يتصل بنون النسوة أو نون التوكيد فهو معرب مرفوع بالضمة المقدرة، والهاء المتصلة بـ «كأنّ» (من أخوات إنّ) في محل نصب اسم كأنّ."
+  }
+];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+
+    const state = {
+      activeFilter: "الكل",
+      visibleIndices: ALL_QUESTIONS.map((_, i) => i),
+      pos: 0,
+      answers: {},
+      soundOn: true
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Web Audio Chime
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = isCorrect ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(isCorrect ? 587 : 240, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(isCorrect ? 880 : 170, audioCtx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.22);
+      } catch (e) {}
+    }
+
+    function buildPoemModal() {
+      const body = $("poemModalBody");
+      body.innerHTML = POEM_VERSES.map(([num, h1, h2]) => `
+        <div class="poem-line">
+          <span class="poem-num">${num}</span>
+          <span>${h1}</span>
+          <span class="hem2">${h2}</span>
+        </div>
+      `).join("");
+    }
+
+    function buildFilters() {
+      const sections = ["الكل", ...new Set(ALL_QUESTIONS.map(q => q.section))];
+      const row = $("filterRow");
+      row.innerHTML = "";
+      sections.forEach(sec => {
+        const cnt = sec === "الكل" ? ALL_QUESTIONS.length : ALL_QUESTIONS.filter(q => q.section === sec).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-chip" + (state.activeFilter === sec ? " active" : "");
+        btn.textContent = `${sec} (${cnt})`;
+        btn.addEventListener("click", () => {
+          state.activeFilter = sec;
+          state.visibleIndices = sec === "الكل"
+            ? ALL_QUESTIONS.map((_, i) => i)
+            : ALL_QUESTIONS.map((q, i) => q.section === sec ? i : -1).filter(i => i !== -1);
+          state.pos = 0;
+          $("resultSection").classList.add("hidden");
+          $("quizSection").classList.remove("hidden");
+          buildFilters();
+          renderQuestion();
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function updateStats() {
+      const total = ALL_QUESTIONS.length;
+      let answered = 0, correct = 0, wrong = 0;
+      ALL_QUESTIONS.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      $("answeredStat").textContent = `تم حل: ${answered} / ${total}`;
+      $("correctStat").textContent = `صح: ${correct}`;
+      $("wrongStat").textContent = `خطأ: ${wrong}`;
+      $("progressFill").style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function renderMap() {
+      const grid = $("qMapGrid");
+      grid.innerHTML = "";
+      state.visibleIndices.forEach((qIdx, vPos) => {
+        const q = ALL_QUESTIONS[qIdx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "map-dot";
+        if (vPos === state.pos) cls += " current";
+        if (state.answers[q.id] !== undefined) {
+          cls += (state.answers[q.id] === q.answer) ? " ok" : " err";
+        }
+        btn.className = cls;
+        btn.textContent = q.id;
+        btn.addEventListener("click", () => {
+          state.pos = vPos;
+          renderQuestion();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (state.visibleIndices.length === 0) return;
+      const qIdx = state.visibleIndices[state.pos];
+      const q = ALL_QUESTIONS[qIdx];
+      const chosen = state.answers[q.id];
+      const isAnswered = chosen !== undefined;
+
+      $("qNumBadge").textContent = `السؤال ${q.id} من ${ALL_QUESTIONS.length}`;
+      $("qSecBadge").textContent = q.section;
+      $("qVerseRef").textContent = q.verse;
+      $("qText").textContent = q.q;
+
+      const grid = $("optionsGrid");
+      grid.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "opt-btn";
+        if (isAnswered) {
+          if (idx === q.answer) cls += " correct";
+          else if (idx === chosen) cls += " wrong";
+        }
+        btn.className = cls;
+        btn.disabled = isAnswered;
+        btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = idx;
+          playTone(idx === q.answer);
+          renderQuestion();
+          updateStats();
+        });
+        grid.appendChild(btn);
+      });
+
+      const expBox = $("explainBox");
+      if (isAnswered) {
+        const ok = chosen === q.answer;
+        expBox.className = "explain-box" + (ok ? "" : " is-wrong");
+        expBox.innerHTML = `<span class="explain-title">${ok ? "✓ أحسنت! إجابة صحيحة" : `✕ إجابة غير صحيحة — الصواب: (${LETTERS[q.answer]}) ${q.options[q.answer]}`}</span>${q.explain}`;
+        expBox.classList.remove("hidden");
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.pos === 0;
+      $("nextBtn").textContent = (state.pos === state.visibleIndices.length - 1) ? "🏆 إنهاء وعرض النتيجة" : "السؤال التالي ←";
+
+      updateStats();
+      renderMap();
+    }
+
+    function showResult() {
+      let correct = 0, wrong = 0;
+      const bySec = {};
+      ALL_QUESTIONS.forEach(q => {
+        if (!bySec[q.section]) bySec[q.section] = { total: 0, ok: 0 };
+        bySec[q.section].total++;
+        if (state.answers[q.id] === q.answer) {
+          correct++;
+          bySec[q.section].ok++;
+        } else if (state.answers[q.id] !== undefined) {
+          wrong++;
+        }
+      });
+      const total = ALL_QUESTIONS.length;
+      const pct = Math.round((correct / total) * 100);
+      const name = $("studentName").value.trim();
+
+      $("resScore").textContent = `${correct} / ${total}`;
+      $("resPct").textContent = `${pct}%`;
+
+      let gradeMsg = "أداء يحتاج لمراجعة الأبيات والتعليل مرة أخرى — أنت قادر على التفوق!";
+      let titleText = "انتهى الاختبار";
+      if (pct >= 90) { titleText = "🏆 ممتاز — من أوائل الأستاذ محمود مطر!"; gradeMsg = "إتقان رائع لنص «ريفنا المصري» بكل مفرداته وجمالياته!"; }
+      else if (pct >= 75) { titleText = "⭐ جيد جدًا — مستوى مميز!"; gradeMsg = "مستوى قوي جدًا، راجع الأخطاء القليلة لتصل للدرجة النهائية."; }
+      else if (pct >= 60) { titleText = "👍 جيد — بداية طيبة!"; gradeMsg = "تحتاج فقط لمراجعة مواطن الجمال وبعض المفردات لتتفوق."; }
+
+      $("resTitle").textContent = name ? `${titleText} — يا ${name}` : titleText;
+      $("resMsg").textContent = gradeMsg;
+
+      $("secBreakdown").innerHTML = Object.entries(bySec).map(([sec, d]) => `
+        <div class="sec-box">
+          <strong>${sec}</strong>
+          <span>${d.ok} / ${d.total}</span>
+        </div>
+      `).join("");
+
+      $("reviewWrongBtn").style.display = wrong > 0 ? "inline-flex" : "none";
+      $("quizSection").classList.add("hidden");
+      $("resultSection").classList.remove("hidden");
+      $("resultSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    $("prevBtn").addEventListener("click", () => {
+      if (state.pos > 0) { state.pos--; renderQuestion(); }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      if (state.pos < state.visibleIndices.length - 1) {
+        state.pos++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+    $("finishNowBtn").addEventListener("click", showResult);
+    $("restartBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.activeFilter = "الكل";
+      state.visibleIndices = ALL_QUESTIONS.map((_, i) => i);
+      state.pos = 0;
+      $("resultSection").classList.add("hidden");
+      $("quizSection").classList.remove("hidden");
+      buildFilters();
+      renderQuestion();
+    });
+    $("reviewWrongBtn").addEventListener("click", () => {
+      const wrongIndices = ALL_QUESTIONS.map((q, i) => (state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer) ? i : -1).filter(i => i !== -1);
+      if (wrongIndices.length === 0) return;
+      state.visibleIndices = wrongIndices;
+      state.pos = 0;
+      $("resultSection").classList.add("hidden");
+      $("quizSection").classList.remove("hidden");
+      renderQuestion();
+    });
+
+    $("soundToggleBtn").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggleBtn").textContent = state.soundOn ? "🔊 الصوت: يعمل" : "🔇 الصوت: صامت";
+    });
+
+    const openPoem = () => $("poemModal").classList.remove("hidden");
+    const closePoem = () => $("poemModal").classList.add("hidden");
+    $("openPoemBtn").addEventListener("click", openPoem);
+    $("openPoemBtn2").addEventListener("click", openPoem);
+    $("closePoemBtn").addEventListener("click", closePoem);
+    $("poemModal").addEventListener("click", (e) => { if (e.target === $("poemModal")) closePoem(); });
+
+    buildPoemModal();
+    buildFilters();
+    renderQuestion();
+  </script>
+</body>
+</html>
