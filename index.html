@@ -1693,14 +1693,6 @@ let EXAMS = [
     "topics": [],
     "file": "تقييمات_دين_1ث.pdf",
     "type": "pdf"
-  },
-  {
-    "title": "منصة الأستاذ محمود مطرالتعليمية الشاملة",
-    "grade": "الصف الثاني الإعدادي",
-    "count": "50 سؤالاً",
-    "desc": "",
-    "topics": [],
-    "file": "index.html"
   }
 ];
 /*EXAMS_END*/
@@ -2716,22 +2708,30 @@ let EXAMS = [
       requestAnimationFrame(step);
     }
 
-    async function fetchGoatCount() {
-      const endpoints = [
-        `https://${GOAT_SITE}.goatcounter.com/counter/TOTAL.json`,
-        `https://${GOAT_SITE}.goatcounter.com/counter/${encodeURIComponent(window.location.pathname || "/")}.json`
-      ];
-      for (const url of endpoints) {
-        try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) continue;
-          const data = await res.json();
-          const digits = String((data && data.count) || "0").replace(/[^\d]/g, "");
-          const live = parseInt(digits, 10);
-          if (!isNaN(live)) return live;
-        } catch (e) {}
+    async function fetchSingleGoatEndpoint(pathPart) {
+      try {
+        const url = `https://${GOAT_SITE}.goatcounter.com/counter/${pathPart}.json`;
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const digits = String((data && data.count) || "0").replace(/[^\d]/g, "");
+        const num = parseInt(digits, 10);
+        return isNaN(num) ? null : num;
+      } catch (e) {
+        return null;
       }
-      return null;
+    }
+
+    async function fetchGoatCount() {
+      const [cExams, cIndex, cTotal] = await Promise.all([
+        fetchSingleGoatEndpoint("%2Fexams"),
+        fetchSingleGoatEndpoint("%2Fexams%2Findex.html"),
+        fetchSingleGoatEndpoint("TOTAL")
+      ]);
+      const anyOk = (cExams !== null) || (cIndex !== null) || (cTotal !== null);
+      if (!anyOk) return null;
+      const sumPaths = (cExams || 0) + (cIndex || 0);
+      return Math.max(sumPaths, cTotal || 0);
     }
 
     function initVisitorCounter() {
@@ -2753,8 +2753,8 @@ let EXAMS = [
       };
 
       // Wait briefly so GoatCounter count.js registers the current visit first
-      setTimeout(refreshCount, 900);
-      setTimeout(refreshCount, 4000);
+      setTimeout(refreshCount, 350);
+      setTimeout(refreshCount, 3000);
     }
 
     // Initial startup
