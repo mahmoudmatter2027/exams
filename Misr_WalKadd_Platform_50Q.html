@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار نصي مصر التي في خاطري والكد سبيل المعالي (50 سؤالاً) | الأستاذ محمود مطر</title>
+  <style>
+    :root {
+      --navy: #0D223D;
+      --navy-mid: #15345B;
+      --navy-deep: #081629;
+      --gold: #D4A137;
+      --gold-bright: #F0C45C;
+      --gold-light: #FDF6E4;
+      --emerald: #0F766E;
+      --emerald-soft: #E6F6F4;
+      --burgundy: #881337;
+      --burg-soft: #FDF2F4;
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #DCE4EE;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --err: #B91C1C;
+      --err-bg: #FEE2E2;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(13, 34, 61, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Segoe UI", "Cairo", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hidden { display: none !important; }
+
+    /* Top Banner */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-mid) 100%);
+      color: #fff;
+      border-bottom: 4px solid var(--gold);
+      padding: 18px 16px 20px;
+      box-shadow: 0 6px 24px rgba(8, 22, 41, 0.22);
+    }
+    .topbar-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .series-pill {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--navy-deep);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+    .topbar h1 {
+      font-size: clamp(1.22rem, 3vw, 1.9rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .topbar h1 span { color: var(--gold-bright); }
+    .topbar-sub {
+      color: #DBEAFE;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s, background 0.14s;
+    }
+    .tool-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .tool-btn.platform-back {
+      background: linear-gradient(135deg, #16A34A, #0F766E);
+      border-color: rgba(134, 239, 172, 0.55);
+    }
+    .tool-btn.gold-btn {
+      background: rgba(212, 161, 55, 0.22);
+      border-color: var(--gold-bright);
+      color: #FEF08A;
+    }
+
+    /* Main Wrap */
+    .wrap {
+      max-width: 940px;
+      width: 100%;
+      margin: 20px auto 34px;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+    }
+    .student-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .name-input {
+      flex: 1 1 220px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      background: #F8FAFC;
+      color: var(--text);
+    }
+    .name-input:focus { outline: none; border-color: var(--navy); background: #fff; }
+    .stats-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat-pill {
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      background: #EFF6FF;
+      color: var(--navy);
+      border: 1px solid #BFDBFE;
+    }
+    .stat-pill.ok { background: var(--ok-bg); color: var(--ok); border-color: #86EFAC; }
+    .stat-pill.err { background: var(--err-bg); color: var(--err); border-color: #FCA5A5; }
+
+    .progress-track {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy), var(--gold), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .filter-chip.misr-chip.active { background: var(--burgundy); border-color: var(--burgundy); }
+    .filter-chip.kadd-chip.active { background: var(--emerald); border-color: var(--emerald); }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--burgundy);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      transition: border-top-color 0.2s;
+    }
+    .q-card.kadd-mode { border-top-color: var(--emerald); }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .q-num-badge {
+      background: var(--navy);
+      color: var(--gold-bright);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+    .q-sec-badge {
+      background: var(--burg-soft);
+      color: var(--burgundy);
+      border: 1px solid #FBCFE8;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .q-card.kadd-mode .q-sec-badge {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: #99F6E4;
+    }
+    .verse-ref {
+      background: var(--gold-light);
+      border: 1.5px solid #E8CF8E;
+      border-right: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      color: var(--navy-deep);
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .q-text {
+      font-size: clamp(1.06rem, 2.3vw, 1.3rem);
+      font-weight: 900;
+      color: var(--navy-deep);
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+    .options-grid { display: grid; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #FAFCFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      line-height: 1.55;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: #EFF6FF;
+      transform: translateX(-3px);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532D; }
+    .opt-btn.correct .opt-letter { background: var(--ok); }
+    .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: #7F1D1D; }
+    .opt-btn.wrong .opt-letter { background: var(--err); }
+
+    .explain-box {
+      margin-top: 15px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      color: #14532D;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+    .explain-box.is-wrong { background: #FFF7ED; border-color: #FDBA74; color: #7C2D12; }
+    .explain-title { font-weight: 900; margin-bottom: 4px; display: block; }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .nav-btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: filter 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #0D6E67, #14968B); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--navy-deep); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+
+    .q-map-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .q-map-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+    }
+    .map-dot {
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .map-dot.current { border-color: var(--navy); box-shadow: 0 0 0 2.5px rgba(13,34,61,0.22); background: #EFF6FF; }
+    .map-dot.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .map-dot.err { background: var(--err); color: #fff; border-color: var(--err); }
+
+    /* Result Certificate */
+    .result-card {
+      background: var(--surface);
+      border: 2.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .score-ring {
+      width: 142px; height: 142px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+      border: 5px solid var(--gold);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(13, 34, 61, 0.25);
+    }
+    .score-big { font-size: 2.1rem; font-weight: 900; color: var(--gold-bright); line-height: 1.1; }
+    .score-pct { font-size: 0.92rem; font-weight: 800; color: #DBEAFE; }
+    .res-title { font-size: 1.45rem; font-weight: 900; color: var(--navy-deep); margin-bottom: 6px; }
+    .res-msg { color: var(--muted); font-weight: 700; margin-bottom: 18px; }
+    .sec-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+      text-align: right;
+    }
+    .sec-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .sec-box strong { display: block; color: var(--navy); font-size: 0.82rem; }
+    .sec-box span { color: var(--emerald); font-weight: 900; font-size: 0.98rem; }
+    .res-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    /* Tabbed Poems Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 41, 0.78);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.35);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 18px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .poem-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 18px 0;
+    }
+    .ptab {
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .ptab.active-misr { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+    .ptab.active-kadd { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .modal-body {
+      padding: 14px 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      gap: 9px;
+    }
+    .poem-line {
+      display: grid;
+      grid-template-columns: 34px 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+      background: #FAFCFF;
+      border: 1.5px solid var(--border);
+      border-right: 4px solid var(--burgundy);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--navy-deep);
+    }
+    .poem-line.kadd-line { border-right-color: var(--emerald); }
+    .poem-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      color: var(--navy);
+      border: 1.5px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .footer {
+      background: #fff;
+      border-top: 1.5px solid var(--border);
+      text-align: center;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .footer strong { color: var(--navy); }
+
+    @media (max-width: 640px) {
+      .q-card { padding: 15px 13px; }
+      .opt-btn { padding: 11px 12px; font-size: 0.94rem; }
+      .poem-line { grid-template-columns: 28px 1fr; gap: 4px 8px; font-size: 0.92rem; }
+      .poem-line .hem2 { grid-column: 2; color: var(--emerald); }
+      .nav-btn { flex: 1 1 44%; justify-content: center; padding: 10px 12px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <span class="series-pill">سلسلة التفوق • الصف الثاني الإعدادي</span>
+        <span style="font-size:0.86rem; color:#FDE68A; font-weight:800;">إعداد الأستاذ محمود مطر • 01224418718</span>
+      </div>
+      <h1>اختبار نصي <span>«مصر التي في خاطري»</span> و<span>«الكدّ سبيل المعالي»</span> (50 سؤالاً)</h1>
+      <p class="topbar-sub">أحمد رامي &amp; الإمام الشافعي • لغويات • مناقشة • معنى مباشر وضمني • بلاغة وتطبيقات نحوية • تصحيح فوري</p>
+      <div class="top-controls">
+        <a class="tool-btn platform-back" href="index.html">🏠 العودة للمنصة الرئيسية</a>
+        <button type="button" class="tool-btn gold-btn" id="openPoemBtn">📖 عرض النصين كاملين</button>
+        <button type="button" class="tool-btn" id="soundToggleBtn">🔊 الصوت: يعمل</button>
+        <button type="button" class="tool-btn" id="finishNowBtn">🏆 عرض النتيجة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="meta-card">
+      <div class="student-row">
+        <input type="text" id="studentName" class="name-input" placeholder="اكتب اسمك هنا ليظهر في شهادة النتيجة (اختياري)...">
+        <div class="stats-badges">
+          <span class="stat-pill" id="answeredStat">تم حل: 0 / 50</span>
+          <span class="stat-pill ok" id="correctStat">صح: 0</span>
+          <span class="stat-pill err" id="wrongStat">خطأ: 0</span>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="filter-row" id="filterRow"></div>
+    </section>
+
+    <section id="quizSection">
+      <div class="q-card" id="qCard">
+        <div class="q-head">
+          <span class="q-num-badge" id="qNumBadge">السؤال 1 من 50</span>
+          <span class="q-sec-badge" id="qSecBadge">مصر في خاطري: لغويات</span>
+        </div>
+        <div class="verse-ref" id="qVerseRef"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="explain-box hidden" id="explainBox"></div>
+      </div>
+
+      <div class="nav-bar">
+        <button type="button" class="nav-btn btn-outline" id="prevBtn">→ السؤال السابق</button>
+        <button type="button" class="nav-btn btn-gold" id="openPoemBtn2">📖 راجع أبيات النص</button>
+        <button type="button" class="nav-btn btn-primary" id="nextBtn">السؤال التالي ←</button>
+      </div>
+
+      <div class="q-map-card">
+        <div class="q-map-title">
+          <span>خريطة الأسئلة السريعة (1–28: مصر في خاطري • 29–50: الكدّ سبيل المعالي)</span>
+          <span style="font-size:0.78rem; color:var(--muted);">الأخضر: صح • الأحمر: خطأ</span>
+        </div>
+        <div class="q-map-grid" id="qMapGrid"></div>
+      </div>
+    </section>
+
+    <section class="result-card hidden" id="resultSection">
+      <div class="score-ring">
+        <div class="score-big" id="resScore">0 / 50</div>
+        <div class="score-pct" id="resPct">0%</div>
+      </div>
+      <h2 class="res-title" id="resTitle">نتيجة الاختبار</h2>
+      <p class="res-msg" id="resMsg"></p>
+      <div class="sec-breakdown" id="secBreakdown"></div>
+      <div class="res-actions">
+        <button type="button" class="nav-btn btn-emerald" id="reviewWrongBtn">🔍 مراجعة الأخطاء فقط</button>
+        <button type="button" class="nav-btn btn-gold" id="restartBtn">🔄 إعادة الاختبار من جديد</button>
+        <a class="nav-btn btn-primary" href="https://wa.me/201224418718" target="_blank" rel="noopener">📲 تواصل واتساب مع الأستاذ محمود مطر</a>
+        <a class="nav-btn btn-outline" href="index.html">🏠 العودة للمنصة الرئيسية</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tabbed Poems Modal -->
+  <div class="modal-bg hidden" id="poemModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong style="font-size:1.05rem;" id="poemModalTitle">📖 أبيات النصين — الصف الثاني الإعدادي</strong>
+        <button type="button" class="tool-btn" id="closePoemBtn" style="padding:5px 12px;">إغلاق ✕</button>
+      </div>
+      <div class="poem-tabs">
+        <button type="button" class="ptab active-misr" id="tabMisrBtn">١- مصر التي في خاطري (أحمد رامي)</button>
+        <button type="button" class="ptab" id="tabKaddBtn">٢- الكدّ سبيل المعالي (الإمام الشافعي)</button>
+      </div>
+      <div class="modal-body" id="poemModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • سلسلة التفوق في اللغة العربية • هاتف وواتساب: <span dir="ltr">01224418718</span>
+  </footer>
+
+  <script>
+    const POEMS = {
+  "misr": {
+    "title": "نص «مصر التي في خاطري»",
+    "poet": "الشاعر أحمد رامي",
+    "verses": [
+      [
+        "١",
+        "مِصْرُ الَّتِي فِي خَاطِرِي وَفِي فَمِي",
+        "أُحِبُّهَا مِنْ كُلِّ رُوحِي وَدَمِي"
+      ],
+      [
+        "٢",
+        "يَا لَيْتَ كُلَّ مُؤْمِنٍ بِعِزِّهَا",
+        "يُحِبُّهَا حُبِّي لَهَا"
+      ],
+      [
+        "٣",
+        "بَنِي الْحِمَى وَالْوَطَنِ",
+        "مَنْ مِنْكُمْ يُحِبُّهَا مِثْلِي أَنَا"
+      ],
+      [
+        "٤",
+        "نُحِبُّهَا مِنْ رُوحِنَا",
+        "وَنَفْتَدِيهَا بِالْعَزِيزِ الْأَكْرَمِ"
+      ],
+      [
+        "٥",
+        "مِنْ عُمْرِنَا وَجُهْدِنَا",
+        "مِنْ قُوتِنَا وَرِزْقِنَا"
+      ],
+      [
+        "٦",
+        "عِيشُوا كِرَامًا تَحْتَ ظِلِّ الْعَلَمِ",
+        "تَحْيَا لَنَا عَزِيزَةً فِي الْأُمَمِ"
+      ],
+      [
+        "٧",
+        "لَا تَبْخَلُوا بِمَائِهَا عَلَى ظَمِي",
+        "وَأَطْعِمُوا مِنْ خَيْرِهَا كُلَّ فَمِ"
+      ],
+      [
+        "٨",
+        "أُحِبُّهَا لِلْمَوْقِفِ الْجَلِيلِ",
+        "مِنْ شَعْبِهَا وَجَيْشِهَا النَّبِيلِ"
+      ],
+      [
+        "٩",
+        "يَا مِصْرُ يَا مَهْدَ الرَّجَاءِ",
+        "يَا مَنْزِلَ الرُّوحِ الْأَمِينِ"
+      ],
+      [
+        "١٠",
+        "إِنَّا عَلَى عَهْدِ الْوَفَاءِ",
+        "فِي نُصْرَةِ الْحَقِّ الْمُبِينِ"
+      ]
+    ]
+  },
+  "kadd": {
+    "title": "نص «الكدّ سبيل المعالي»",
+    "poet": "الإمام الشافعي",
+    "verses": [
+      [
+        "١",
+        "بِقَدْرِ الْكَدِّ تُكْتَسَبُ الْمَعَالِي",
+        "وَمَنْ طَلَبَ الْعُلَا سَهِرَ اللَّيَالِي"
+      ],
+      [
+        "٢",
+        "وَمَنْ رَامَ الْعُلَا مِنْ غَيْرِ كَدٍّ",
+        "أَضَاعَ الْعُمْرَ فِي طَلَبِ الْمُحَالِ"
+      ],
+      [
+        "٣",
+        "تَرُومُ الْعِزَّ ثُمَّ تَنَامُ لَيْلًا",
+        "يَغُوصُ الْبَحْرَ مَنْ طَلَبَ اللَّآلِي"
+      ],
+      [
+        "٤",
+        "عُلُوُّ الْقَدْرِ بِالْهِمَمِ الْعَوَالِي",
+        "وَعِزُّ الْمَرْءِ فِي سَهَرِ اللَّيَالِي"
+      ],
+      [
+        "٥",
+        "تَرَكْتُ النَّوْمَ رَبِّي فِي اللَّيَالِي",
+        "لِأَجْلِ رِضَاكَ يَا مَوْلَى الْمَوَالِي"
+      ],
+      [
+        "٦",
+        "فَوَفِّقْنِي إِلَى تَحْصِيلِ عِلْمٍ",
+        "وَبَلِّغْنِي إِلَى أَقْصَى الْمَعَالِي"
+      ]
+    ]
+  }
+};
+    const ALL_QUESTIONS = [
+  {
+    "id": 1,
+    "poem": "misr",
+    "section": "مصر في خاطري: لغويات",
+    "vIdx": [
+      0
+    ],
+    "verse": "مصر التي في خاطري وفي فمي  ***  أحبها من كل روحي ودمي",
+    "q": "(كتاب المدرسة والتقييمات) ما معنى كلمة «خاطري» في البيت الأول؟ وما جمعها؟",
+    "options": [
+      "سمعي • ج: أخطار",
+      "قلبي وفكري • ج: خواطر",
+      "بصري • ج: مخاطر",
+      "حياتي • ج: خطرات"
+    ],
+    "answer": 1,
+    "explain": "«خاطري» معناها قلبي وفكري، وجمع «خاطر»: «خواطر»."
+  },
+  {
+    "id": 2,
+    "poem": "misr",
+    "section": "مصر في خاطري: لغويات",
+    "vIdx": [
+      1
+    ],
+    "verse": "يا ليت كل مؤمن بعزها  ***  يحبها حبي لها",
+    "q": "(كتاب التقييمات) ما مضاد كلمة «عزّها» في البيت الثاني؟",
+    "options": [
+      "ذلّها وهوانها",
+      "مجدها ورفعتها",
+      "سموّها وشرفها",
+      "تفانيها وبقائها"
+    ],
+    "answer": 0,
+    "explain": "«العز» هو المجد والرفعة والشرف، وبالتالي مضاده «الذل والهوان والانحطاط»."
+  },
+  {
+    "id": 3,
+    "poem": "misr",
+    "section": "مصر في خاطري: لغويات",
+    "vIdx": [
+      2,
+      3
+    ],
+    "verse": "بني الحمى والوطن  ***  ونفتديها بالعزيز الأكرم",
+    "q": "ما المراد بـ «الحمى»؟ وما معنى «نفتديها»؟",
+    "options": [
+      "المنزل • نعظمها",
+      "الجيش • نحميها فقط",
+      "الوطن • نضحّي من أجلها",
+      "الشعب • نمدحها"
+    ],
+    "answer": 2,
+    "explain": "المراد بـ «الحمى»: الوطن، ومعنى «نفتديها»: نضحّي بأغلى ما نملك من أجلها."
+  },
+  {
+    "id": 4,
+    "poem": "misr",
+    "section": "مصر في خاطري: لغويات",
+    "vIdx": [
+      4
+    ],
+    "verse": "من عمرنا وجهدنا  ***  من قوتنا ورزقنا",
+    "q": "ما المراد بكلمة «قوتنا»؟ وما جمع كلمة «قوت»؟",
+    "options": [
+      "قوتنا الجسدية • ج: قوات",
+      "شرابنا • ج: توقيتات",
+      "أحلامنا • ج: أوقات",
+      "طعامنا • ج: أقوات"
+    ],
+    "answer": 3,
+    "explain": "«القوت» هو الطعام الذي يقيم البدن، ويُجمع على «أقوات»."
+  },
+  {
+    "id": 5,
+    "poem": "misr",
+    "section": "مصر في خاطري: لغويات",
+    "vIdx": [
+      5
+    ],
+    "verse": "عيشوا كرامًا تحت ظل العلم  ***  تحيا لنا عزيزة في الأمم",
+    "q": "(كتاب المدرسة) ما معنى كلمة «كرامًا»؟ وما مضادها؟",
+    "options": [
+      "شرفاء وأعزاء × لئامًا",
+      "سعداء × حزانى",
+      "رحماء × قساة",
+      "طلقاء × مقيدين"
+    ],
+    "answer": 0,
+    "explain": "«كرامًا» معناها شرفاء وأعزاء (مفردها كريمًا)، ومضادها «لئامًا»."
+  },
+  {
+    "id": 6,
+    "poem": "misr",
+    "section": "مصر في خاطري: لغويات",
+    "vIdx": [
+      6
+    ],
+    "verse": "لا تبخلوا بمائها على ظمي  ***  وأطعموا من خيرها كل فم",
+    "q": "(كتاب التقييمات) ما معنى كلمة «ظمي»؟ وما مضادها؟",
+    "options": [
+      "جوعان × شبعان",
+      "عطشان × مرتوٍ",
+      "خائف × مطمئن",
+      "فقير × غني"
+    ],
+    "answer": 1,
+    "explain": "«ظمي» معناها عطشان، ومضادها «مرتوٍ / ريّان»، وجمعها «ظماء وظمئون»."
+  },
+  {
+    "id": 7,
+    "poem": "misr",
+    "section": "مصر في خاطري: لغويات",
+    "vIdx": [
+      7
+    ],
+    "verse": "أحبها للموقف الجليل  ***  من شعبها وجيشها النبيل",
+    "q": "(كتاب المدرسة والتقييمات) ما معنى «الجليل»؟ وما جمع «نبيل»؟",
+    "options": [
+      "المحبوب • ج: أنبال",
+      "الشائع • ج: نبائل",
+      "العظيم • ج: نبلاء",
+      "المذكور • ج: نُبُل"
+    ],
+    "answer": 2,
+    "explain": "«الجليل» معناه العظيم (مضاده الحقير والوضيع وجمعه أجلاء وأجلة)، وجمع «نبيل»: «نبلاء»."
+  },
+  {
+    "id": 8,
+    "poem": "misr",
+    "section": "مصر في خاطري: لغويات",
+    "vIdx": [
+      8
+    ],
+    "verse": "يا مصر يا مهد الرجاء  ***  يا منزل الروح الأمين",
+    "q": "(كتاب المدرسة والتقييمات) ما المراد بـ «مهد» في البيت التاسع؟ وما جمعها؟",
+    "options": [
+      "سبب • ج: تمهيدات",
+      "رغبة • ج: أمهاد",
+      "غاية • ج: مواهد",
+      "مكان ومنبع • ج: مهود"
+    ],
+    "answer": 3,
+    "explain": "«المهد» في الأصل فراش الرضيع، والمراد به هنا مكان ومنبع (الأمل)، ويُجمع على «مهود»."
+  },
+  {
+    "id": 9,
+    "poem": "misr",
+    "section": "مصر في خاطري: لغويات",
+    "vIdx": [
+      8
+    ],
+    "verse": "يا مصر يا مهد الرجاء  ***  يا منزل الروح الأمين",
+    "q": "ما المراد بـ «الروح الأمين» في قول الشاعر «يا منزل الروح الأمين»؟",
+    "options": [
+      "سيدنا جبريل عليه السلام",
+      "الهواء العليل النقي",
+      "جنود مصر البواسل",
+      "العلماء والمصلحون"
+    ],
+    "answer": 0,
+    "explain": "«الروح الأمين» هو سيدنا جبريل عليه السلام، وفي ذلك إشارة إلى قداسة مصر وأنها أرض الرسالات والبركة."
+  },
+  {
+    "id": 10,
+    "poem": "misr",
+    "section": "مصر في خاطري: لغويات",
+    "vIdx": [
+      9
+    ],
+    "verse": "إنا على عهد الوفاء  ***  في نصرة الحق المبين",
+    "q": "(كتاب المدرسة) ما معنى «نصرة»؟ وما مضاد كلمة «المبين»؟",
+    "options": [
+      "خذلان • الواضح",
+      "تأييد وعون • الخفي",
+      "مواجهة • الظاهر",
+      "تضحية • السهل"
+    ],
+    "answer": 1,
+    "explain": "«نصرة» معناها تأييد وعون (مضادها خذلان)، و«المبين» معناه الواضح والظاهر ومضاده «الخفي»."
+  },
+  {
+    "id": 11,
+    "poem": "misr",
+    "section": "مصر في خاطري: فهم ومناقشة",
+    "vIdx": [
+      0,
+      1
+    ],
+    "verse": "مصر التي في خاطري وفي فمي  ***  يا ليت كل مؤمن بعزها يحبها حبي لها",
+    "q": "مَن قائل نص «مصر التي في خاطري»؟ وما الأمنية التي يتمناها في البيت الثاني؟",
+    "options": [
+      "محمود غنيم — يتمنى زيادة المساحات الخضراء في الريف",
+      "أحمد شوقي — يتمنى أن يسافر إلى بلاد العالم",
+      "أحمد رامي — يتمنى أن يحب كل مؤمن بعزة مصر وطنه مثل حبه لها",
+      "الإمام الشافعي — يتمنى تحصيل العلم وبلوغ المعالي"
+    ],
+    "answer": 2,
+    "explain": "قائل النص هو الشاعر «أحمد رامي»، وقد تمنى في البيت الثاني أن يحب كل مؤمن بعزة مصر وطنه بنفس مقدار حبه العظيم لها."
+  },
+  {
+    "id": 12,
+    "poem": "misr",
+    "section": "مصر في خاطري: فهم ومناقشة",
+    "vIdx": [
+      2,
+      3,
+      4
+    ],
+    "verse": "من منكم يحبها مثلي أنا  ***  نحبها من روحنا ونفتديها بالعزيز الأكرم",
+    "q": "ما السؤال الذي طرحه الشاعر على أبناء وطنه؟ وبمَ أجابوه في البيتين الرابع والخامس؟",
+    "options": [
+      "سألهم عن تاريخ مصر، فأجابوه بسرد أمجاد الفراعنة",
+      "سألهم عمّن يحب مصر مثله، فأجابوه أنهم يحبونها من أرواحهم ويفتدونها بأعمارهم وجهودهم وأقواتهم وأرزاقهم",
+      "سألهم عن أسماء أنهار مصر، فأجابوه بذكر نهر النيل",
+      "سألهم عن حدود مصر، فأجابوه بذكر المحافظات"
+    ],
+    "answer": 1,
+    "explain": "سألهم الشاعر «من منكم يحبها مثلي أنا؟» فأجاب أبناء مصر بأنهم جميعًا يحبونها ويفدونها بأعمارهم وجهودهم وأقواتهم وأرزاقهم."
+  },
+  {
+    "id": 13,
+    "poem": "misr",
+    "section": "مصر في خاطري: فهم ومناقشة",
+    "vIdx": [
+      5,
+      6
+    ],
+    "verse": "عيشوا كرامًا تحت ظل العلم  ***  لا تبخلوا بمائها على ظمي",
+    "q": "(كتاب التقييمات) بمَ يدعو الشاعر أبناء وطنه في البيتين السادس والسابع؟ وعمّ ينهاهم؟",
+    "options": [
+      "يدعوهم للعيش كرامًا تحت علم الوطن وإطعام الجميع من خيرها، وينهاهم عن البخل بمائها على العطشان",
+      "يدعوهم للادخار فقط، وينهاهم عن السفر خارج البلاد",
+      "يدعوهم للتنافس في التجارة، وينهاهم عن الزراعة",
+      "يدعوهم للراحة والهدوء، وينهاهم عن السهر"
+    ],
+    "answer": 0,
+    "explain": "أمرهم بأن يعيشوا شرفاء أعزاء تحت راية مصر ويكرموا الجميع من خيرها، ونهاهم عن البخل بمائها على أي عطشان."
+  },
+  {
+    "id": 14,
+    "poem": "misr",
+    "section": "مصر في خاطري: فهم ومناقشة",
+    "vIdx": [
+      7
+    ],
+    "verse": "أحبها للموقف الجليل  ***  من شعبها وجيشها النبيل",
+    "q": "ما أسباب حب الشاعر لمصر كما ورد في البيت الثامن؟",
+    "options": [
+      "جمال مناخها المعتدل في فصل الشتاء فقط",
+      "كثرة الأسواق والمباني الحديثة فيها",
+      "المواقف العظيمة المشرفة لشعب مصر وجيشها النبيل على مر العصور",
+      "وقوعها على البحر المتوسط والبحر الأحمر"
+    ],
+    "answer": 2,
+    "explain": "يحب الشاعر مصر لما يراه من مواقف عظيمة مشرفة من شعبها الكريم وجيشها الشريف النبيل."
+  },
+  {
+    "id": 15,
+    "poem": "misr",
+    "section": "مصر في خاطري: فهم ومناقشة",
+    "vIdx": [
+      8
+    ],
+    "verse": "يا مصر يا مهد الرجاء  ***  يا منزل الروح الأمين",
+    "q": "بمَ وصف الشاعر مصر في البيت التاسع؟",
+    "options": [
+      "بأنها أكبر دولة صناعية في العالم الحديث",
+      "بأنها أرض الصحاري والجبال الشاهقة",
+      "بأنها مركز الفنون والمسارح فقط",
+      "بأنها منبع الأمل لأبنائها، وأرض الرسالات ومنزل الوحي مما أكسبها طابعًا قدسيًا"
+    ],
+    "answer": 3,
+    "explain": "وصفها بـ «مهد الرجاء» أي مصدر الأمل، وبـ «منزل الروح الأمين» أي أرض الرسالات ومهبط الوحي والبركة."
+  },
+  {
+    "id": 16,
+    "poem": "misr",
+    "section": "مصر في خاطري: فهم ومناقشة",
+    "vIdx": [
+      9
+    ],
+    "verse": "إنا على عهد الوفاء  ***  في نصرة الحق المبين",
+    "q": "(امتحان كفر الدوار) ما العهد الذي قطعه المصريون على أنفسهم في البيت العاشر؟",
+    "options": [
+      "أن يظلوا أوفياء لمصر دائمًا، ثابتين في نصرة الحق والخير مهما كانت التضحيات",
+      "أن يكتفوا بالتغني بتاريخ مصر القديم دون عمل",
+      "أن يهاجروا للبحث عن الثروة في الخارج",
+      "أن يحافظوا على الأشجار والحدائق فقط"
+    ],
+    "answer": 0,
+    "explain": "تعهّد المصريون بالبقاء على عهد الوفاء لوطنهم والوقوف دائمًا في صف الحق الواضح ونصرته."
+  },
+  {
+    "id": 17,
+    "poem": "misr",
+    "section": "مصر في خاطري: فهم ومناقشة",
+    "vIdx": [
+      0,
+      5,
+      9
+    ],
+    "verse": "نص «مصر التي في خاطري» كاملًا (الأبيات ١ – ١٠)",
+    "q": "(امتحان أبشواي) ما العاطفة المسيطرة على الشاعر من خلال الأبيات كلها؟",
+    "options": [
+      "الحزن والأسى على فراق الأصدقاء",
+      "الحب والفخر بمصر والتضحية من أجلها، الممزوجان بالإصرار على الوفاء في نصرة الحق",
+      "الخوف والتردد من مواجهة الصعوبات",
+      "العتاب الشديد على إهمال العلم"
+    ],
+    "answer": 1,
+    "explain": "تسيطر على أحمد رامي عاطفة وطنية صادقة تجمع بين الحب والفخر بمصر والاستعداد لفدائها والوفاء لها في نصرة الحق."
+  },
+  {
+    "id": 18,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      0
+    ],
+    "verse": "مصر التي في خاطري وفي فمي  ***  أحبها من كل روحي ودمي",
+    "q": "(كتاب التقييمات) ما المعنى الضمني في قول الشاعر «مصر التي في خاطري وفي فمي»؟",
+    "options": [
+      "دائمًا مصر في فكري واسمها على لساني (معنى مباشر)",
+      "كثرة حديث الناس عن السفر والسياحة",
+      "شدة حب الوطن والارتباط الدائم به وعدم نسيانه أبدًا",
+      "تذكّر اسم مصر في المناسبات فقط"
+    ],
+    "answer": 2,
+    "explain": "المعنى المباشر هو أن مصر في فكره وعلى لسانه، أما المعنى الضمني (الدلالة المستنتجة) فهو شدة حب الوطن والارتباط الدائم به."
+  },
+  {
+    "id": 19,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      0
+    ],
+    "verse": "مصر التي في خاطري وفي فمي  ***  أحبها من كل روحي ودمي",
+    "q": "ما العلاقة الصوتية بين «فمي» و«دمي»؟ وما فائدة إضافة ياء المتكلم في (خاطري – فمي – روحي – دمي)؟",
+    "options": [
+      "تضاد يبرز المعنى • الياء للعموم والشمول",
+      "تجانس لفظي يُحدث نغمة موسيقية • الياء للتخصيص وإظهار شدة الحب",
+      "ترادف يؤكد المعنى • الياء للتحقير",
+      "تعليل لما قبله • الياء للعتاب"
+    ],
+    "answer": 1,
+    "explain": "بين «فمي» و«دمي» تجانس لفظي يطرب الأذن، وإضافة ياء المتكلم تفيد التخصيص والاعتزاز وشدة التعلق بمصر."
+  },
+  {
+    "id": 20,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      2
+    ],
+    "verse": "بني الحمى والوطن  ***  من منكم يحبها مثلي أنا",
+    "q": "(كتاب المدرسة والتقييمات) ما نوع الأسلوب وغرضه في «من منكم يحبها مثلي أنا»؟",
+    "options": [
+      "أسلوب إنشائي استفهام غرضه النفي والإنكار (والتباهي بحب الوطن)",
+      "أسلوب إنشائي نهي غرضه التحذير",
+      "أسلوب خبري مؤكد بإنّ",
+      "أسلوب إنشائي تمنٍ غرضه الدعاء"
+    ],
+    "answer": 0,
+    "explain": "«من منكم يحبها مثلي أنا؟» أسلوب إنشائي استفهام غرضه النفي والإنكار، ويدل ضمنيًا على التباهي بحب الوطن وتحفيز الآخرين."
+  },
+  {
+    "id": 21,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      3,
+      4
+    ],
+    "verse": "ونفتديها بالعزيز الأكرم  ***  من عمرنا وجهدنا من قوتنا ورزقنا",
+    "q": "(كتاب المدرسة) ما علاقة «من عمرنا وجهدنا * من قوتنا ورزقنا» بما قبلها؟ وما العلاقة بين «قوتنا» و«رزقنا»؟",
+    "options": [
+      "تعليل لما قبلها • وبينهما تضاد",
+      "نتيجة لما قبلها • وبينهما تجانس",
+      "توضيح فقط • وبينهما استدراك",
+      "تفصيل بعد إجمال • وبينهما ترادف يؤكد المعنى"
+    ],
+    "answer": 3,
+    "explain": "قوله «من عمرنا وجهدنا / من قوتنا ورزقنا» تفصيل بعد إجمال (بعد قوله «بالعزيز الأكرم»)، وبين «قوتنا ورزقنا» ترادف."
+  },
+  {
+    "id": 22,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      5
+    ],
+    "verse": "عيشوا كرامًا تحت ظل العلم  ***  تحيا لنا عزيزة في الأمم",
+    "q": "(كتاب المدرسة والتقييمات) ما الجمال في «تحت ظل العلم»؟ وما علاقة «تحيا لنا عزيزة في الأمم» بما قبلها؟",
+    "options": [
+      "صوّر العلم بشجرة لها ظلال • وعلاقة «تحيا...» بما قبلها «نتيجة»",
+      "صوّر العلم ببحر واسع • وعلاقة «تحيا...» بما قبلها «تعليل»",
+      "صوّر العلم بطائر يطير • وعلاقة «تحيا...» بما قبلها «تفصيل»",
+      "أسلوب نفي • وعلاقة «تحيا...» بما قبلها «ترادف»"
+    ],
+    "answer": 0,
+    "explain": "صوّر الشاعر العلم بشجرة عظيمة لها ظلال، و«تحيا لنا عزيزة في الأمم» نتيجة مترتبة على عيش أبنائها كرامًا."
+  },
+  {
+    "id": 23,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      6
+    ],
+    "verse": "لا تبخلوا بمائها على ظمي  ***  وأطعموا من خيرها كل فم",
+    "q": "ما المعنى الضمني لقوله «وأطعموا من خيرها كل فم»؟ وما دلالة «ظمي» و«كل»؟",
+    "options": [
+      "قلة موارد مصر • ويدلان على التقليل",
+      "وفرة خيرات مصر والإشادة بكرم شعبها • ويفيدان العموم والشمول",
+      "الدعوة للزراعة فقط • ويدلان على التخصيص",
+      "نقد الإسراف في الطعام • ويدلان على النفي"
+    ],
+    "answer": 1,
+    "explain": "المعنى الضمني إبراز وفرة خيرات مصر وكرم شعبها الأصيل، وتنكير «ظمي» واستخدام «كل» يفيدان العموم والشمول."
+  },
+  {
+    "id": 24,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      7,
+      8
+    ],
+    "verse": "أحبها للموقف الجليل  ***  يا مصر يا مهد الرجاء يا منزل الروح الأمين",
+    "q": "(كتاب المدرسة) ما علاقة «للموقف الجليل» بما قبلها؟ وعلامَ يدل التعبير «يا منزل الروح الأمين»؟",
+    "options": [
+      "نتيجة لما قبلها • ويدل على اتساع مساحة مصر",
+      "تفصيل بعد إجمال • ويدل على غنى مصر بالمعادن",
+      "تعليل لما قبلها • ويدل على أن مصر أرض مقدسة ومباركة",
+      "ترادف • ويدل على قوة الجيوش فقط"
+    ],
+    "answer": 2,
+    "explain": "«للموقف الجليل» تعليل لسبب حبه لمصر، و«يا منزل الروح الأمين» يدل على قداسة مصر ومكانتها الدينية المباركة."
+  },
+  {
+    "id": 25,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      0,
+      5,
+      6
+    ],
+    "verse": "في فمي  ***  دمي  ***  تحت ظل العلم  ***  بمائها",
+    "q": "أيّ التعبيرات الآتية يُمثّل صورة حسية «سمعية» في نص «مصر التي في خاطري»؟",
+    "options": [
+      "تحت ظل العلم",
+      "بمائها",
+      "دمي",
+      "في فمي"
+    ],
+    "answer": 3,
+    "explain": "«في فمي» (المراد على لساني أنطق بحبها) صورة حسية سمعية، بينما «دمي، العلم، قوتنا، مائها» صور حسية بصرية."
+  },
+  {
+    "id": 26,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      0,
+      2
+    ],
+    "verse": "مصر التي في خاطري  ***  من منكم يحبها مثلي أنا",
+    "q": "(تطبيق نحوي) ما نوع كل من الاسمين المبنيين «التي» و«أنا» في البيتين الأول والثالث؟",
+    "options": [
+      "«التي» اسم موصول، و«أنا» ضمير منفصل للمتكلم",
+      "«التي» اسم إشارة، و«أنا» ظرف مبني",
+      "«التي» اسم شرط، و«أنا» ضمير متصل",
+      "كلاهما اسمان معربان بعلامة أصلية"
+    ],
+    "answer": 0,
+    "explain": "«التي» اسم موصول مبني على السكون، و«أنا» ضمير منفصل مبني في محل رفع (من الأسماء المبنية)."
+  },
+  {
+    "id": 27,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      5,
+      6
+    ],
+    "verse": "عيشوا كرامًا  ***  لا تبخلوا بمائها  ***  وأطعموا من خيرها",
+    "q": "(تطبيق نحوي) ما علامة بناء فعل الأمر «عيشوا / أطعموا»؟ وما إعراب الفعل «تبخلوا» بعد «لا الناهية»؟",
+    "options": [
+      "مبني على الضم • ومرفوع بثبوت النون",
+      "مبني على السكون • ومنصوب بالفتحة",
+      "مبني على حذف النون • وفعل مضارع مجزوم وعلامة جزمه حذف النون",
+      "مبني على حذف حرف العلة • ومجزوم بالسكون"
+    ],
+    "answer": 2,
+    "explain": "فعل الأمر إذا اتصلت به واو الجماعة يُبنى على حذف النون، و«تبخلوا» بعد «لا الناهية» مضارع مجزوم بحذف النون لأنه من الأفعال الخمسة."
+  },
+  {
+    "id": 28,
+    "poem": "misr",
+    "section": "مصر في خاطري: جماليات ونحو",
+    "vIdx": [
+      9
+    ],
+    "verse": "إنا على عهد الوفاء  ***  في نصرة الحق المبين",
+    "q": "(تطبيق نحوي) ما المحل الإعرابي لضمير «نا» المتصل بـ «إنّ» في قوله «إنّا على عهد الوفاء»؟",
+    "options": [
+      "في محل رفع فاعل",
+      "في محل جر مضاف إليه",
+      "في محل رفع مبتدأ",
+      "في محل نصب اسم إنّ"
+    ],
+    "answer": 3,
+    "explain": "أصلها «إنّنا»؛ فالضمير «نا» متصل بالحرف الناسخ «إنّ»، فيُعرب ضميرًا متصلًا مبنيًا في محل نصب اسم إنّ."
+  },
+  {
+    "id": 29,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      0
+    ],
+    "verse": "بقدر الكدّ تُكتسب المعالي  ***  ومن طلب العلا سهر الليالي",
+    "q": "(كتاب المدرسة) ما معنى كلمة «الكدّ»؟ وما مضادها؟",
+    "options": [
+      "السعي والاجتهاد × الكسل والتواني",
+      "الاتحاد × التفرق",
+      "الاهتمام × النسيان",
+      "الرغبة × الخوف"
+    ],
+    "answer": 0,
+    "explain": "«الكدّ» معناه السعي والاجتهاد والتعب، ومضاده «الكسل والتواني»."
+  },
+  {
+    "id": 30,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      0
+    ],
+    "verse": "بقدر الكدّ تُكتسب المعالي  ***  ومن طلب العلا سهر الليالي",
+    "q": "ما مفرد كلمة «المعالي»؟ وما مفرد كلمة «العلا» على الترتيب؟",
+    "options": [
+      "العالي • العالية",
+      "المعلاة • العليا",
+      "المُعلي • العلوّ",
+      "العُليّة • المعالي"
+    ],
+    "answer": 1,
+    "explain": "مفرد «المعالي»: «المعلاة» (أعلى منازل الشرف والمجد)، ومفرد «العلا»: «العليا»."
+  },
+  {
+    "id": 31,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      1
+    ],
+    "verse": "ومن رام العلا من غير كدّ  ***  أضاع العمر في طلب المحال",
+    "q": "ما معنى «رام»؟ وما مضاد كلمة «المحال» في البيت الثاني؟",
+    "options": [
+      "زهد وأعرض • المستحيل",
+      "هجم وغامر • الثابت",
+      "طلب وتمنى • الممكن",
+      "حفظ وصان • المتغير"
+    ],
+    "answer": 2,
+    "explain": "«رام» معناها طلب وتمنى (ومضادها زهد وأعرض)، و«المحال» معناه المستحيل ومضاده «الممكن»."
+  },
+  {
+    "id": 32,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      2
+    ],
+    "verse": "تروم العزّ ثم تنام ليلاً  ***  يغوص البحر من طلب اللآلي",
+    "q": "(كتاب المدرسة) ما معنى «تروم»؟ وما معنى «عزّ»؟ وما معنى «اللآلي»؟",
+    "options": [
+      "تفقد • أمان • الذهب",
+      "تحقق • غنى • الفضة",
+      "تنتظر • سعادة • الكنز",
+      "تطلب • مجد ورفعة • الدرر الثمينة"
+    ],
+    "answer": 3,
+    "explain": "«تروم»: تطلب، و«العز»: المجد والرفعة (مضاده الذل والهوان)، و«اللآلي»: الدرر الثمينة ومفردها لؤلؤ/لؤلؤة."
+  },
+  {
+    "id": 33,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      3
+    ],
+    "verse": "علوّ القدر بالهمم العوالي  ***  وعزّ المرء في سهر الليالي",
+    "q": "ما معنى «القدر» و«الهمم»؟ وما جمع كلمة «المرء» (من غير لفظها)؟",
+    "options": [
+      "المكانة والشأن • العزائم • ج المرء: الرجال",
+      "المهانة • القمم • ج المرء: مرايات",
+      "النصيب فقط • الصبر • ج المرء: مروءات",
+      "القضاء • الأوقات • ج المرء: أمراء"
+    ],
+    "answer": 0,
+    "explain": "«القدر»: المكانة والشأن (ج: الأقدار)، و«الهمم»: العزائم (م: الهمة)، و«المرء»: الرجل وجمعه من غير لفظه «الرجال»."
+  },
+  {
+    "id": 34,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      4,
+      5
+    ],
+    "verse": "لأجل رضاك يا مولى الموالي  ***  فوفقني إلى تحصيل علم وبلغني إلى أقصى المعالي",
+    "q": "(كتاب المدرسة) ما المراد بـ «مولى»؟ وما معنى «بلغني»؟ وما مضاد «أقصى»؟",
+    "options": [
+      "المجتهد • ادفعني • أعلى",
+      "الله سبحانه وتعالى • أوصلني ووفقني • أدنى",
+      "الوالد • ألزمني • أبعد",
+      "العالم • حبّبني • أوسط"
+    ],
+    "answer": 1,
+    "explain": "«مولى»: سيّد والمراد الله سبحانه (ج: موالٍ)، و«بلّغني»: أوصلني ووفقني (مضادها أبعدني)، و«أقصى»: أبعد ومضادها «أدنى»."
+  },
+  {
+    "id": 35,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      0
+    ],
+    "verse": "بقدر الكدّ تُكتسب المعالي  ***  ومن طلب العلا سهر الليالي",
+    "q": "(كتاب التقييمات) مَن قائل نص «الكدّ سبيل المعالي»؟ وما الطريق لبلوغ المعالي في البيت الأول؟",
+    "options": [
+      "أحمد رامي — حب الطبيعة والجمال الفطري",
+      "محمود غنيم — العمل في الريف المصري فقط",
+      "الإمام الشافعي — الجد والاجتهاد والمثابرة وسهر الليالي في طلب العلم",
+      "حافظ إبراهيم — التغني بأمجاد الماضي"
+    ],
+    "answer": 2,
+    "explain": "الأبيات للإمام محمد بن إدريس الشافعي، ويؤكد فيها أن بلوغ المعالي والرفعة يكون بالجد والاجتهاد والمثابرة وسهر الليالي."
+  },
+  {
+    "id": 36,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      1
+    ],
+    "verse": "ومن رام العلا من غير كدّ  ***  أضاع العمر في طلب المحال",
+    "q": "(كتاب التقييمات) ما النتيجة التي ذكرها الشاعر لمن يسعى للعلا بدون جهد؟",
+    "options": [
+      "يصل إلى المجد بسرعة وسهولة",
+      "ينال احترام الناس وتقديرهم",
+      "يكتسب خبرات عظيمة في الحياة",
+      "يضيع عمره هباءً دون فائدة في طلب المستحيل"
+    ],
+    "answer": 3,
+    "explain": "من يطلب المجد والرفعة دون سعي وتعب يضيع عمره سدى في طلب أمر مستحيل؛ فالأماني وحدها لا تكفي."
+  },
+  {
+    "id": 37,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      2
+    ],
+    "verse": "تروم العزّ ثم تنام ليلاً  ***  يغوص البحر من طلب اللآلي",
+    "q": "لماذا يوبّخ الإمام الشافعي بعض الناس في البيت الثالث؟ وما المثال الحي الذي قدّمه؟",
+    "options": [
+      "لأنهم يطلبون المجد وهم مستسلمون للنوم والكسل؛ وضرب مثلًا بمن يغوص البحر طلبًا للّآلئ",
+      "لأنهم يسهرون كثيرًا؛ وضرب مثلًا بالمسافر في الصحراء",
+      "لأنهم يتركون التجارة؛ وضرب مثلًا بالتاجر الغني",
+      "لأنهم ينسون أصدقاءهم؛ وضرب مثلًا بالطيور المهاجرة"
+    ],
+    "answer": 0,
+    "explain": "يستنكر الشافعي حال من يريد المجد وهو نائم كسول، وشبّه طالب المعالي بالغواص الذي يخوض أعماق البحر بحثًا عن اللؤلؤ."
+  },
+  {
+    "id": 38,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      3
+    ],
+    "verse": "علوّ القدر بالهمم العوالي  ***  وعزّ المرء في سهر الليالي",
+    "q": "فيمَ تكمن قيمة الإنسان وعلوّ قدره كما تفهم من البيت الرابع؟",
+    "options": [
+      "في كثرة الأموال والقصور الفخمة",
+      "في طموحه وعلوّ همته وإرادته واجتهاده وسهره لتحقيق أهدافه",
+      "في الراحة الدائمة وتجنب المصاعب",
+      "في الاعتماد على الآخرين دون بذل جهد"
+    ],
+    "answer": 1,
+    "explain": "ترتفع مكانة الإنسان بعلوّ همته وطموحه وإرادته القوية، ويُبنى عزه وشرفه بسهر الليالي والاجتهاد."
+  },
+  {
+    "id": 39,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      4,
+      5
+    ],
+    "verse": "تركت النوم ربي في الليالي  ***  فوفقني إلى تحصيل علم وبلغني إلى أقصى المعالي",
+    "q": "(امتحان رأس سدر) لماذا هجر الإمام الشافعي النوم ليلاً؟ وبمَ دعا ربه؟",
+    "options": [
+      "للسمر مع الأصدقاء — ودعا ربه بالغنى والثروة",
+      "للخوف من الليل — ودعا ربه بطول العمر فقط",
+      "إخلاصًا لله ورغبةً في رضاه — ودعا ربه بالتوفيق في تحصيل العلم وبلوغ أقصى المعالي",
+      "للسفر الطويل — ودعا ربه بالعودة لوطنه"
+    ],
+    "answer": 2,
+    "explain": "ترك الشافعي النوم ابتغاء مرضاة الله وطلبًا للعلم، وناجى ربه راجيًا التوفيق في تحصيل العلم وبلوغ أعلى المراتب."
+  },
+  {
+    "id": 40,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: لغويات وفهم",
+    "vIdx": [
+      0,
+      1,
+      2
+    ],
+    "verse": "بقدر الكدّ تُكتسب المعالي  ***  ومن رام العلا من غير كدّ أضاع العمر في طلب المحال",
+    "q": "(كتاب المدرسة) اشتملت الأبيات (١ – ٢) على «شرط» و«تحذير»، فما التحذير الوارد فيها؟",
+    "options": [
+      "التحذير من السهر الطويل في طلب العلم",
+      "التحذير من الغوص في البحار العميقة",
+      "التحذير من السفر طلبًا للرزق",
+      "التحذير من طلب العلا بغير كدّ واجتهاد؛ لأن ذلك يُضيع العمر في المستحيل"
+    ],
+    "answer": 3,
+    "explain": "يحذّرنا الإمام الشافعي في البيت الثاني من التراخي والكسل وطلب المجد بلا تعب؛ لأن نتيجته ضياع العمر هباءً."
+  },
+  {
+    "id": 41,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: جماليات ونحو",
+    "vIdx": [
+      0,
+      1
+    ],
+    "verse": "بقدر الكدّ تُكتسب المعالي  ***  أضاع العمر في طلب المحال",
+    "q": "ما التصوير البلاغي في قوله «تُكتسب المعالي» و«أضاع العمر»؟",
+    "options": [
+      "تصوير للمعالي وللعمر بشيئين ماديين؛ الأول يُكتسب والثاني يضيع",
+      "أسلوبان إنشائيان غرضهما الدعاء",
+      "صورتان حسيتان سمعيتان",
+      "تضاد بين المعالي والعمر"
+    ],
+    "answer": 0,
+    "explain": "جسّد الشاعر المعنويات (المعالي والعمر) في صورة أشياء مادية تُكتسب بالجهد أو تضيع بالكسل؛ لتقريب المعنى وتقويته."
+  },
+  {
+    "id": 42,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: جماليات ونحو",
+    "vIdx": [
+      2
+    ],
+    "verse": "تروم العزّ ثم تنام ليلاً  ***  يغوص البحر من طلب اللآلي",
+    "q": "ما نوع الأسلوب وغرضه في «تروم العزّ ثم تنام ليلاً»؟ وما نوع الصورة الحسية في الشطر الثاني؟",
+    "options": [
+      "أسلوب أمر للنصح • صورة سمعية",
+      "أسلوب استفهام (حُذفت أداته) غرضه العتاب والاستنكار • وصورة حسية بصرية (يغوص البحر / اللآلي)",
+      "أسلوب نداء للتعظيم • صورة شمية",
+      "أسلوب نهي للتحذير • صورة تذوقية"
+    ],
+    "answer": 1,
+    "explain": "«تروم العز ثم تنام ليلاً؟» استفهام غرضه العتاب والتوبيخ للكسول، وفي «يغوص البحر / اللآلي» صورة حسية بصرية رائعة."
+  },
+  {
+    "id": 43,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: جماليات ونحو",
+    "vIdx": [
+      3
+    ],
+    "verse": "علوّ القدر بالهمم العوالي  ***  وعزّ المرء في سهر الليالي",
+    "q": "ما الجمال في قول الشاعر «علوّ القدر بالهمم العوالي»؟",
+    "options": [
+      "صوّر الليالي ببحر عميق",
+      "أسلوب استفهام غرضه النفي",
+      "صوّر الهمة العالية بسُلّم يصعد به الإنسان إلى المنزلة الرفيعة",
+      "تضاد بين القدر والهمم"
+    ],
+    "answer": 2,
+    "explain": "تشبيه بديع يصوّر الهمة العالية بالسلم الذي يرتقي به المرء إلى علو القدر والمكانة السامية."
+  },
+  {
+    "id": 44,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: جماليات ونحو",
+    "vIdx": [
+      0,
+      1
+    ],
+    "verse": "ومن طلب العلا سهر الليالي  ***  ومن رام العلا من غير كدّ أضاع العمر في طلب المحال",
+    "q": "(كتاب المدرسة) ما علاقة «سهر الليالي» و«أضاع العمر في طلب المحال» بما قبلهما؟",
+    "options": [
+      "تعليل لما قبلهما",
+      "توضيح لما قبلهما",
+      "تفصيل بعد إجمال",
+      "نتيجة لما قبلهما"
+    ],
+    "answer": 3,
+    "explain": "كلاهما جواب شرط مترتب على فعل الشرط قبله؛ لذلك فعلاقتهما بما قبلهما «نتيجة»."
+  },
+  {
+    "id": 45,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: جماليات ونحو",
+    "vIdx": [
+      4,
+      5
+    ],
+    "verse": "تركت النوم ربي في الليالي  ***  لأجل رضاك يا مولى الموالي",
+    "q": "(كتاب المدرسة) ما علاقة «لأجل رضاك يا مولى الموالي» بما قبلها؟",
+    "options": [
+      "تعليل لما قبلها",
+      "نتيجة لما قبلها",
+      "تضاد مع ما قبلها",
+      "تفصيل بعد إجمال"
+    ],
+    "answer": 0,
+    "explain": "«لأجل رضاك» تبيّن السبب في تركه النوم ليلاً؛ فعلاقتها بما قبلها «تعليل»."
+  },
+  {
+    "id": 46,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: جماليات ونحو",
+    "vIdx": [
+      4,
+      5
+    ],
+    "verse": "تركت النوم ربي... يا مولى الموالي  ***  فوفقني إلى تحصيل علم وبلغني إلى أقصى المعالي",
+    "q": "(كتاب التقييمات) ما غرض النداء في «يا مولى الموالي»؟ وما غرض الأمر في «وفقني / بلّغني»؟",
+    "options": [
+      "التنبيه • النصح والإرشاد",
+      "التعظيم والتضرع لله • الدعاء",
+      "العتاب • الالتماس",
+      "التعجب • التمني"
+    ],
+    "answer": 1,
+    "explain": "النداء موجّه لله سبحانه فغرضه التعظيم والتضرع، والأمر موجّه لله تعالى في «وفقني وبلغني» فغرضه «الدعاء»."
+  },
+  {
+    "id": 47,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: جماليات ونحو",
+    "vIdx": [
+      0,
+      3,
+      4
+    ],
+    "verse": "المعالي / الليالي  ***  العوالي / الليالي  ***  الليالي / الموالي",
+    "q": "(كتاب المدرسة) ما المحسّن الصوتي بين «المعالي والليالي» و«الليالي والموالي»؟ وما أثره؟",
+    "options": [
+      "تضاد يوضح المعنى ويؤكده",
+      "ترادف يقوي اللفظ",
+      "تجانس لفظي يعطي نغمة موسيقية تطرب لها الأذن",
+      "أسلوب قصر للتخصيص"
+    ],
+    "answer": 2,
+    "explain": "بين هذه الكلمات «تجانس لفظي» (اتفاق في معظم الحروف مع اختلاف المعنى) يضفي جرسًا موسيقيًا جميلًا."
+  },
+  {
+    "id": 48,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: جماليات ونحو",
+    "vIdx": [
+      0,
+      1
+    ],
+    "verse": "ومن طلب العلا سهر الليالي  ***  ومن رام العلا من غير كدّ أضاع العمر",
+    "q": "(تطبيق نحوي) ما نوع «مَن» في البيتين الأول والثاني؟ ولو حوّلنا فعلي البيت الثاني للمضارع تصبح الجملة:",
+    "options": [
+      "استفهامية • ومن يروم العلا يضيع العمر",
+      "موصولة • ومن يرام العلا يضاع العمر",
+      "حرف جر • ومن يرمُ العلا يضيعُ العمر",
+      "شرطية جازمة • ومن يَرُمْ العلا من غير كدّ يُضِعْ العمر"
+    ],
+    "answer": 3,
+    "explain": "«مَن» هنا أداة شرط جازمة لفعلين؛ وعند تحويل (رام / أضاع) للمضارع يُجزمان بالسكون ويُحذف حرف العلة قبل الآخر منعًا لالتقاء ساكنين: «يَرُمْ / يُضِعْ»."
+  },
+  {
+    "id": 49,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: جماليات ونحو",
+    "vIdx": [
+      4
+    ],
+    "verse": "تركتُ النوم ربي في الليالي",
+    "q": "(تطبيق نحوي) ما علامة بناء الفعل «تركتُ»؟ وما المحل الإعرابي للتاء المتصلة به؟",
+    "options": [
+      "مبني على السكون، والتاء ضمير متصل مبني في محل رفع فاعل",
+      "مبني على الفتح، والتاء تاء التأنيث لا محل لها من الإعراب",
+      "مبني على الضم، والتاء في محل نصب مفعول به",
+      "فعل معرب مجزوم بالسكون"
+    ],
+    "answer": 0,
+    "explain": "الفعل الماضي يُبنى على السكون عند اتصاله بتاء الفاعل، وتاء الفاعل ضمير متصل مبني في محل رفع فاعل."
+  },
+  {
+    "id": 50,
+    "poem": "kadd",
+    "section": "الكدّ سبيل المعالي: جماليات ونحو",
+    "vIdx": [
+      5
+    ],
+    "verse": "فوفقني إلى تحصيل علم  ***  وبلغني إلى أقصى المعالي",
+    "q": "(تطبيق نحوي) ما علامة بناء فعلي الأمر «وفّقْني» و«بلّغْني»؟ وما المحل الإعرابي لياء المتكلم فيهما؟",
+    "options": [
+      "مبنيان على حذف النون • والياء في محل رفع فاعل",
+      "مبنيان على السكون • والياء ضمير متصل مبني في محل نصب مفعول به",
+      "مبنيان على حذف حرف العلة • والياء في محل جر مضاف إليه",
+      "فعلان معربان مرفوعان بالضمة • والياء في محل نصب اسم إنّ"
+    ],
+    "answer": 1,
+    "explain": "فعل الأمر صحيح الآخر يُبنى على السكون (وفّقْ / بلّغْ)، وياء المتكلم المتصلة بالفعل (من ضمائر كهينا) في محل نصب مفعول به، والنون للوقاية."
+  }
+];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+
+    const state = {
+      activeFilter: "الكل",
+      visibleIndices: ALL_QUESTIONS.map((_, i) => i),
+      pos: 0,
+      answers: {},
+      soundOn: true,
+      modalPoemKey: "misr"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = isCorrect ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(isCorrect ? 587 : 240, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(isCorrect ? 880 : 170, audioCtx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.22);
+      } catch (e) {}
+    }
+
+    function renderPoemModal(key) {
+      state.modalPoemKey = key;
+      const pm = POEMS[key];
+      $("tabMisrBtn").className = "ptab" + (key === "misr" ? " active-misr" : "");
+      $("tabKaddBtn").className = "ptab" + (key === "kadd" ? " active-kadd" : "");
+      $("poemModalTitle").textContent = `📖 ${pm.title} — ${pm.poet}`;
+      $("poemModalBody").innerHTML = pm.verses.map(([num, h1, h2]) => `
+        <div class="poem-line${key === "kadd" ? " kadd-line" : ""}">
+          <span class="poem-num">${num}</span>
+          <span>${h1}</span>
+          <span class="hem2">${h2}</span>
+        </div>
+      `).join("");
+    }
+
+    function buildFilters() {
+      const sections = ["الكل", ...new Set(ALL_QUESTIONS.map(q => q.section))];
+      const row = $("filterRow");
+      row.innerHTML = "";
+      sections.forEach(sec => {
+        const cnt = sec === "الكل" ? ALL_QUESTIONS.length : ALL_QUESTIONS.filter(q => q.section === sec).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "filter-chip";
+        if (sec.includes("مصر")) cls += " misr-chip";
+        else if (sec.includes("الكد")) cls += " kadd-chip";
+        if (state.activeFilter === sec) cls += " active";
+        btn.className = cls;
+        btn.textContent = `${sec} (${cnt})`;
+        btn.addEventListener("click", () => {
+          state.activeFilter = sec;
+          state.visibleIndices = sec === "الكل"
+            ? ALL_QUESTIONS.map((_, i) => i)
+            : ALL_QUESTIONS.map((q, i) => q.section === sec ? i : -1).filter(i => i !== -1);
+          state.pos = 0;
+          $("resultSection").classList.add("hidden");
+          $("quizSection").classList.remove("hidden");
+          buildFilters();
+          renderQuestion();
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function updateStats() {
+      const total = ALL_QUESTIONS.length;
+      let answered = 0, correct = 0, wrong = 0;
+      ALL_QUESTIONS.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      $("answeredStat").textContent = `تم حل: ${answered} / ${total}`;
+      $("correctStat").textContent = `صح: ${correct}`;
+      $("wrongStat").textContent = `خطأ: ${wrong}`;
+      $("progressFill").style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function renderMap() {
+      const grid = $("qMapGrid");
+      grid.innerHTML = "";
+      state.visibleIndices.forEach((qIdx, vPos) => {
+        const q = ALL_QUESTIONS[qIdx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "map-dot";
+        if (vPos === state.pos) cls += " current";
+        if (state.answers[q.id] !== undefined) {
+          cls += (state.answers[q.id] === q.answer) ? " ok" : " err";
+        }
+        btn.className = cls;
+        btn.textContent = q.id;
+        btn.addEventListener("click", () => {
+          state.pos = vPos;
+          renderQuestion();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (state.visibleIndices.length === 0) return;
+      const qIdx = state.visibleIndices[state.pos];
+      const q = ALL_QUESTIONS[qIdx];
+      const chosen = state.answers[q.id];
+      const isAnswered = chosen !== undefined;
+
+      $("qCard").className = "q-card" + (q.poem === "kadd" ? " kadd-mode" : "");
+      $("qNumBadge").textContent = `السؤال ${q.id} من ${ALL_QUESTIONS.length}`;
+      $("qSecBadge").textContent = q.section;
+      $("qVerseRef").textContent = q.verse;
+      $("qText").textContent = q.q;
+
+      const grid = $("optionsGrid");
+      grid.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "opt-btn";
+        if (isAnswered) {
+          if (idx === q.answer) cls += " correct";
+          else if (idx === chosen) cls += " wrong";
+        }
+        btn.className = cls;
+        btn.disabled = isAnswered;
+        btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = idx;
+          playTone(idx === q.answer);
+          renderQuestion();
+          updateStats();
+        });
+        grid.appendChild(btn);
+      });
+
+      const expBox = $("explainBox");
+      if (isAnswered) {
+        const ok = chosen === q.answer;
+        expBox.className = "explain-box" + (ok ? "" : " is-wrong");
+        expBox.innerHTML = `<span class="explain-title">${ok ? "✓ أحسنت! إجابة صحيحة" : `✕ إجابة غير صحيحة — الصواب: (${LETTERS[q.answer]}) ${q.options[q.answer]}`}</span>${q.explain}`;
+        expBox.classList.remove("hidden");
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.pos === 0;
+      $("nextBtn").textContent = (state.pos === state.visibleIndices.length - 1) ? "🏆 إنهاء وعرض النتيجة" : "السؤال التالي ←";
+
+      updateStats();
+      renderMap();
+    }
+
+    function showResult() {
+      let correct = 0, wrong = 0;
+      const bySec = {};
+      ALL_QUESTIONS.forEach(q => {
+        if (!bySec[q.section]) bySec[q.section] = { total: 0, ok: 0 };
+        bySec[q.section].total++;
+        if (state.answers[q.id] === q.answer) {
+          correct++;
+          bySec[q.section].ok++;
+        } else if (state.answers[q.id] !== undefined) {
+          wrong++;
+        }
+      });
+      const total = ALL_QUESTIONS.length;
+      const pct = Math.round((correct / total) * 100);
+      const name = $("studentName").value.trim();
+
+      $("resScore").textContent = `${correct} / ${total}`;
+      $("resPct").textContent = `${pct}%`;
+
+      let gradeMsg = "أداء يحتاج لمراجعة الأبيات والتعليل مرة أخرى — أنت قادر على التفوق!";
+      let titleText = "انتهى الاختبار";
+      if (pct >= 90) { titleText = "🏆 ممتاز — من أوائل الأستاذ محمود مطر!"; gradeMsg = "إتقان رائع لنصي «مصر التي في خاطري» و«الكدّ سبيل المعالي»!"; }
+      else if (pct >= 75) { titleText = "⭐ جيد جدًا — مستوى مميز!"; gradeMsg = "مستوى قوي جدًا، راجع الأخطاء القليلة لتصل للدرجة النهائية."; }
+      else if (pct >= 60) { titleText = "👍 جيد — بداية طيبة!"; gradeMsg = "راجع مواطن الجمال والمعاني الضمنية وأعد المحاولة لتتفوق."; }
+
+      $("resTitle").textContent = name ? `${titleText} — يا ${name}` : titleText;
+      $("resMsg").textContent = gradeMsg;
+
+      $("secBreakdown").innerHTML = Object.entries(bySec).map(([sec, d]) => `
+        <div class="sec-box">
+          <strong>${sec}</strong>
+          <span>${d.ok} / ${d.total}</span>
+        </div>
+      `).join("");
+
+      $("reviewWrongBtn").style.display = wrong > 0 ? "inline-flex" : "none";
+      $("quizSection").classList.add("hidden");
+      $("resultSection").classList.remove("hidden");
+      $("resultSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    $("prevBtn").addEventListener("click", () => { if (state.pos > 0) { state.pos--; renderQuestion(); } });
+    $("nextBtn").addEventListener("click", () => {
+      if (state.pos < state.visibleIndices.length - 1) { state.pos++; renderQuestion(); }
+      else showResult();
+    });
+    $("finishNowBtn").addEventListener("click", showResult);
+    $("restartBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.activeFilter = "الكل";
+      state.visibleIndices = ALL_QUESTIONS.map((_, i) => i);
+      state.pos = 0;
+      $("resultSection").classList.add("hidden");
+      $("quizSection").classList.remove("hidden");
+      buildFilters();
+      renderQuestion();
+    });
+    $("reviewWrongBtn").addEventListener("click", () => {
+      const wrongIndices = ALL_QUESTIONS.map((q, i) => (state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer) ? i : -1).filter(i => i !== -1);
+      if (wrongIndices.length === 0) return;
+      state.visibleIndices = wrongIndices;
+      state.pos = 0;
+      $("resultSection").classList.add("hidden");
+      $("quizSection").classList.remove("hidden");
+      renderQuestion();
+    });
+    $("soundToggleBtn").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggleBtn").textContent = state.soundOn ? "🔊 الصوت: يعمل" : "🔇 الصوت: صامت";
+    });
+
+    const openCurrentPoem = () => {
+      const curQ = ALL_QUESTIONS[state.visibleIndices[state.pos] || 0];
+      renderPoemModal(curQ ? curQ.poem : "misr");
+      $("poemModal").classList.remove("hidden");
+    };
+    $("openPoemBtn").addEventListener("click", openCurrentPoem);
+    $("openPoemBtn2").addEventListener("click", openCurrentPoem);
+    $("tabMisrBtn").addEventListener("click", () => renderPoemModal("misr"));
+    $("tabKaddBtn").addEventListener("click", () => renderPoemModal("kadd"));
+    $("closePoemBtn").addEventListener("click", () => $("poemModal").classList.add("hidden"));
+    $("poemModal").addEventListener("click", (e) => { if (e.target === $("poemModal")) $("poemModal").classList.add("hidden"); });
+
+    renderPoemModal("misr");
+    buildFilters();
+    renderQuestion();
+  </script>
+</body>
+</html>
