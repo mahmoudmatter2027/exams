@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار درس رحمة تداوي وعلم يضيء (ابن النفيس) (40 سؤالاً) | الأستاذ محمود مطر</title>
+  <style>
+    :root {
+      --navy: #0D223D;
+      --navy-mid: #15345B;
+      --navy-deep: #081629;
+      --gold: #D4A137;
+      --gold-bright: #F0C45C;
+      --gold-light: #FDF6E4;
+      --accent: #0F766E;
+      --accent-soft: #E6F6F4;
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #DCE4EE;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --err: #B91C1C;
+      --err-bg: #FEE2E2;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(13, 34, 61, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Segoe UI", "Cairo", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-mid) 100%);
+      color: #fff;
+      border-bottom: 4px solid var(--gold);
+      padding: 18px 16px 20px;
+      box-shadow: 0 6px 24px rgba(8, 22, 41, 0.22);
+    }
+    .topbar-inner { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 11px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .series-pill {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--navy-deep);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+    .topbar h1 { font-size: clamp(1.25rem, 3vw, 1.95rem); font-weight: 900; line-height: 1.35; }
+    .topbar h1 span { color: var(--gold-bright); }
+    .topbar-sub { color: #DBEAFE; font-size: 0.9rem; font-weight: 600; }
+    .top-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tool-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 11px;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff; font-family: inherit; font-size: 0.85rem; font-weight: 800;
+      cursor: pointer; text-decoration: none; transition: transform 0.14s, background 0.14s;
+    }
+    .tool-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .tool-btn.platform-back { background: linear-gradient(135deg, #16A34A, #0F766E); border-color: rgba(134, 239, 172, 0.55); }
+    .tool-btn.gold-btn { background: rgba(212, 161, 55, 0.22); border-color: var(--gold-bright); color: #FEF08A; }
+
+    .wrap { max-width: 940px; width: 100%; margin: 20px auto 34px; padding: 0 14px; flex: 1; }
+
+    .meta-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px;
+      box-shadow: var(--shadow); display: grid; gap: 12px;
+    }
+    .student-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .name-input {
+      flex: 1 1 220px; padding: 9px 14px; border-radius: 11px;
+      border: 1.5px solid var(--border); font-family: inherit; font-size: 0.94rem;
+      font-weight: 700; background: #F8FAFC; color: var(--text);
+    }
+    .name-input:focus { outline: none; border-color: var(--navy); background: #fff; }
+    .stats-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat-pill {
+      padding: 6px 13px; border-radius: 10px; font-size: 0.85rem; font-weight: 900;
+      background: #EFF6FF; color: var(--navy); border: 1px solid #BFDBFE;
+    }
+    .stat-pill.ok { background: var(--ok-bg); color: var(--ok); border-color: #86EFAC; }
+    .stat-pill.err { background: var(--err-bg); color: var(--err); border-color: #FCA5A5; }
+
+    .progress-track { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px; transition: width 0.3s ease; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-chip {
+      padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: #F8FAFC; color: var(--navy); font-family: inherit; font-size: 0.8rem;
+      font-weight: 800; cursor: pointer; transition: all 0.15s;
+    }
+    .filter-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .q-card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-top: 5px solid var(--accent); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .q-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .q-num-badge { background: var(--navy); color: var(--gold-bright); padding: 4px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 900; }
+    .q-sec-badge { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); padding: 4px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
+
+    .passage-box {
+      background: var(--gold-light); border: 1.5px solid #E8CF8E;
+      border-right: 5px solid var(--gold); border-radius: 13px;
+      padding: 12px 15px; margin-bottom: 15px;
+    }
+    .passage-label {
+      font-size: 0.82rem; font-weight: 900; color: var(--accent);
+      margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .passage-text { font-size: 0.96rem; font-weight: 700; color: var(--navy-deep); line-height: 1.8; text-align: justify; }
+
+    .q-text { font-size: clamp(1.06rem, 2.3vw, 1.3rem); font-weight: 900; color: var(--navy-deep); margin-bottom: 15px; line-height: 1.65; }
+    .options-grid { display: grid; gap: 10px; }
+    .opt-btn {
+      width: 100%; text-align: right; display: flex; align-items: center; gap: 12px;
+      padding: 13px 15px; border-radius: 14px; border: 2px solid var(--border);
+      background: #FAFCFF; color: var(--text); font-family: inherit; font-size: 1rem;
+      font-weight: 800; cursor: pointer; transition: all 0.16s ease; line-height: 1.55;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--navy); background: #EFF6FF; transform: translateX(-3px); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--navy); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; font-weight: 900; flex-shrink: 0;
+    }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532D; }
+    .opt-btn.correct .opt-letter { background: var(--ok); }
+    .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: #7F1D1D; }
+    .opt-btn.wrong .opt-letter { background: var(--err); }
+
+    .explain-box {
+      margin-top: 15px; padding: 13px 15px; border-radius: 13px;
+      background: #F0FDF4; border: 1.5px solid #86EFAC; color: #14532D;
+      font-size: 0.94rem; font-weight: 700; line-height: 1.7;
+    }
+    .explain-box.is-wrong { background: #FFF7ED; border-color: #FDBA74; color: #7C2D12; }
+    .explain-title { font-weight: 900; margin-bottom: 4px; display: block; }
+
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .nav-btn {
+      padding: 11px 20px; border-radius: 12px; border: none; font-family: inherit;
+      font-size: 0.95rem; font-weight: 900; cursor: pointer; display: inline-flex;
+      align-items: center; gap: 7px; text-decoration: none; transition: filter 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #0D6E67, #14968B); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--navy-deep); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+
+    .q-map-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+    .q-map-title { font-size: 0.9rem; font-weight: 900; color: var(--navy); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .q-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+    .map-dot { height: 36px; border-radius: 9px; border: 1.5px solid var(--border); background: #F8FAFC; color: var(--navy); font-family: inherit; font-size: 0.82rem; font-weight: 900; cursor: pointer; }
+    .map-dot.current { border-color: var(--navy); box-shadow: 0 0 0 2.5px rgba(13,34,61,0.22); background: #EFF6FF; }
+    .map-dot.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .map-dot.err { background: var(--err); color: #fff; border-color: var(--err); }
+
+    .result-card { background: var(--surface); border: 2.5px solid var(--gold); border-radius: 22px; padding: 26px 20px; text-align: center; box-shadow: var(--shadow); }
+    .score-ring {
+      width: 142px; height: 142px; border-radius: 50%; margin: 0 auto 14px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+      border: 5px solid var(--gold); color: #fff; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(13, 34, 61, 0.25);
+    }
+    .score-big { font-size: 2.1rem; font-weight: 900; color: var(--gold-bright); line-height: 1.1; }
+    .score-pct { font-size: 0.92rem; font-weight: 800; color: #DBEAFE; }
+    .res-title { font-size: 1.45rem; font-weight: 900; color: var(--navy-deep); margin-bottom: 6px; }
+    .res-msg { color: var(--muted); font-weight: 700; margin-bottom: 18px; }
+    .sec-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 20px; text-align: right; }
+    .sec-box { background: #F8FAFC; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .sec-box strong { display: block; color: var(--navy); font-size: 0.82rem; }
+    .sec-box span { color: var(--accent); font-weight: 900; font-size: 0.98rem; }
+    .res-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(8, 22, 41, 0.78); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-box { background: #fff; border-radius: 20px; max-width: 820px; width: 100%; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 22px 55px rgba(0,0,0,0.35); }
+    .modal-head { background: var(--navy); color: #fff; padding: 14px 18px; border-bottom: 4px solid var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-body { padding: 16px 18px 20px; overflow-y: auto; display: grid; gap: 12px; }
+    .full-para { background: #FAFCFF; border: 1.5px solid var(--border); border-right: 5px solid var(--accent); border-radius: 13px; padding: 12px 15px; }
+    .full-para strong { display: block; color: var(--accent); font-size: 0.92rem; margin-bottom: 4px; }
+    .full-para p { font-size: 0.96rem; font-weight: 700; color: var(--navy-deep); line-height: 1.8; text-align: justify; }
+
+    .footer { background: #fff; border-top: 1.5px solid var(--border); text-align: center; padding: 14px; font-size: 0.86rem; color: var(--muted); font-weight: 700; }
+    .footer strong { color: var(--navy); }
+
+    @media (max-width: 640px) {
+      .q-card { padding: 15px 13px; }
+      .opt-btn { padding: 11px 12px; font-size: 0.94rem; }
+      .passage-text { font-size: 0.9rem; }
+      .nav-btn { flex: 1 1 44%; justify-content: center; padding: 10px 12px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <span class="series-pill">سلسلة التفوق • الصف الأول الإعدادي</span>
+        <span style="font-size:0.86rem; color:#FDE68A; font-weight:800;">إعداد الأستاذ محمود مطر • 01224418718</span>
+      </div>
+      <h1>اختبار درس <span>«رحمة تداوي وعلم يضيء (ابن النفيس)»</span> التفاعلي الشامل (40 سؤالاً)</h1>
+      <p class="topbar-sub">قراءة الصف الأول الإعدادي • لغويات • فهم ومناقشة • لمحات بلاغية وعلاقات • تطبيقات نحوية • تصحيح فوري بالتعليل</p>
+      <div class="top-controls">
+        <a class="tool-btn platform-back" href="index.html">🏠 العودة للمنصة الرئيسية</a>
+        <button type="button" class="tool-btn gold-btn" id="openTextBtn">📖 عرض الدرس كاملًا</button>
+        <button type="button" class="tool-btn" id="soundToggleBtn">🔊 الصوت: يعمل</button>
+        <button type="button" class="tool-btn" id="finishNowBtn">🏆 عرض النتيجة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="meta-card">
+      <div class="student-row">
+        <input type="text" id="studentName" class="name-input" placeholder="اكتب اسمك هنا ليظهر في شهادة النتيجة (اختياري)...">
+        <div class="stats-badges">
+          <span class="stat-pill" id="answeredStat">تم حل: 0 / 40</span>
+          <span class="stat-pill ok" id="correctStat">صح: 0</span>
+          <span class="stat-pill err" id="wrongStat">خطأ: 0</span>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="filter-row" id="filterRow"></div>
+    </section>
+
+    <section id="quizSection">
+      <div class="q-card">
+        <div class="q-head">
+          <span class="q-num-badge" id="qNumBadge">السؤال 1 من 40</span>
+          <span class="q-sec-badge" id="qSecBadge">المفردات واللغويات</span>
+        </div>
+        <div class="passage-box">
+          <div class="passage-label"><span id="qParaTitle">الفقرة المرتبطة بالسؤال</span><span>اقرأ الفقرة ثم أجب</span></div>
+          <div class="passage-text" id="qParaText"></div>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="explain-box hidden" id="explainBox"></div>
+      </div>
+
+      <div class="nav-bar">
+        <button type="button" class="nav-btn btn-outline" id="prevBtn">→ السؤال السابق</button>
+        <button type="button" class="nav-btn btn-gold" id="openTextBtn2">📖 راجع الدرس كاملًا</button>
+        <button type="button" class="nav-btn btn-primary" id="nextBtn">السؤال التالي ←</button>
+      </div>
+
+      <div class="q-map-card">
+        <div class="q-map-title">
+          <span>خريطة الأسئلة السريعة (اضغط على أي رقم للانتقال إليه)</span>
+          <span style="font-size:0.78rem; color:var(--muted);">الأخضر: صح • الأحمر: خطأ</span>
+        </div>
+        <div class="q-map-grid" id="qMapGrid"></div>
+      </div>
+    </section>
+
+    <section class="result-card hidden" id="resultSection">
+      <div class="score-ring">
+        <div class="score-big" id="resScore">0 / 40</div>
+        <div class="score-pct" id="resPct">0%</div>
+      </div>
+      <h2 class="res-title" id="resTitle">نتيجة الاختبار</h2>
+      <p class="res-msg" id="resMsg"></p>
+      <div class="sec-breakdown" id="secBreakdown"></div>
+      <div class="res-actions">
+        <button type="button" class="nav-btn btn-emerald" id="reviewWrongBtn">🔍 مراجعة الأخطاء فقط</button>
+        <button type="button" class="nav-btn btn-gold" id="restartBtn">🔄 إعادة الاختبار من جديد</button>
+        <a class="nav-btn btn-primary" href="https://wa.me/201224418718" target="_blank" rel="noopener">📲 تواصل واتساب مع الأستاذ محمود مطر</a>
+        <a class="nav-btn btn-outline" href="index.html">🏠 العودة للمنصة الرئيسية</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg hidden" id="textModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong style="font-size:1.05rem;">📖 درس «رحمة تداوي وعلم يضيء (ابن النفيس)» كاملًا — الصف الأول الإعدادي</strong>
+        <button type="button" class="tool-btn" id="closeTextBtn" style="padding:5px 12px;">إغلاق ✕</button>
+      </div>
+      <div class="modal-body" id="textModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • سلسلة التفوق في اللغة العربية • هاتف وواتساب: <span dir="ltr">01224418718</span>
+  </footer>
+
+  <script>
+    const PARAGRAPHS = [
+  {
+    "num": "١",
+    "title": "الفقرة الأولى: نشأة ابن النفيس ومكانته",
+    "text": "بين أفلاك الحضارة العربية الإسلامية، بزغ نجم من دمشق، لم يشفِ الأجساد فقط، بل داوى الأرواح، وأغنى العلم بالرحمة والإنسانية؛ إنه ابن النفيس، الطبيب الذي لم يكن مشرطه أداة جراح، بل ريشة فنان يرسم بها السعادة على شفاه المرضى. وُلد ابن النفيس في بيئة تشهد للعلماء وتحتفي بالمعرفة، لا باعتبارها وسيلة للتميّز، بل سبيلاً لرفع البلاء عن الناس."
+  },
+  {
+    "num": "٢",
+    "title": "الفقرة الثانية: إنجازه العلمي وعقليته الناقدة",
+    "text": "وقد تدرّج في دراسة الطب حتى أصبح أحد أعلامه؛ فهو أول من وصف الدورة الدموية الصغرى وصفًا دقيقًا قبل أن يعرفها الغرب بقرون؛ فقد خالف ما قال جالينوس، وقال إن الدم ينتقل من القلب إلى الرئتين ليتنقّى ثم يعود إلى القلب، وهو ما اعتُبر حينها ثورة في علم التشريح. لم يكن ابن النفيس طبيبًا يتسم بالجمود، بل كان باحثًا ناقدًا لا يقبل أي فكرة دون تمحيص. جمع بين الطب والفلسفة والفقه، وكان يرى أن الطبيب يجب أن يجمع بين العقل والعلم والرحمة."
+  },
+  {
+    "num": "٣",
+    "title": "الفقرة الثالثة: إنسانيته في البيمارستان الناصري ووصيته",
+    "text": "عمل ابن النفيس في البيمارستان الناصري في القاهرة، وكان رئيسًا لأطبائه. والبيمارستانات في العصر الإسلامي كانت أكثر من مجرد مستشفيات، بل مؤسسات تُعنى براحة المريض جسديًا ونفسيًا، وكان فيها أماكن للراحة وحدائق وأقسام لعلاج الفقراء مجانًا. لم يكن ابن النفيس طبيب قصر أو أبهة، بل كان يعالج الناس جميعًا، لا يفرّق بين غني وفقير، وكان يشرف بنفسه على الحالات الصعبة، ويستقبل الطلاب ويعلمهم، ويحرص على تربيتهم على الرحمة قبل المهارة. وقد تجلّت إنسانيته حين اشتد عليه المرض، فأوصى بأن تُوهَب كتبه ومكتبته الضخمة إلى مستشفى المنصوري؛ ليكون علمه في خدمة المرضى من بعده."
+  },
+  {
+    "num": "٤",
+    "title": "الفقرة الرابعة: سيرة خالدة نعيد قراءتها اليوم",
+    "text": "إن سيرة ابن النفيس ليست فقط دربًا في العلم، بل جسرًا بين العقل والرحمة، بين الإنجاز والعطاء. وفي عالم اليوم الذي تزدحم فيه الآلات وتخفت فيه المشاعر، نحتاج أن نعيد قراءة تلك السيرة، لا لنفتخر بها، بل لنستلهم منها الطريق؛ طريق الطبيب الإنسان والعالم الرحيم، والذي يرى أن علاج المريض وجه من وجوه الأمانة والرحمة والإنسانية."
+  }
+];
+    const ALL_QUESTIONS = [
+  {
+    "id": 1,
+    "section": "المفردات واللغويات",
+    "pIdx": 0,
+    "q": "(كتاب التقييمات) ما معنى كلمة «بزغ» في قوله «بزغ نجم من دمشق»؟ وما مضادها؟",
+    "options": [
+      "اختفى × ظهر",
+      "ظهر × اختفى",
+      "ثبت × تحرك",
+      "ارتفع × انخفض"
+    ],
+    "answer": 1,
+    "explain": "«بزغ» معناها ظهر وتألق، ومضادها «اختفى»."
+  },
+  {
+    "id": 2,
+    "section": "المفردات واللغويات",
+    "pIdx": 0,
+    "q": "(كتاب المدرسة والتقييمات) ما معنى كلمة «تحتفي» في قوله «وتحتفي بالمعرفة»؟",
+    "options": [
+      "تهتم وتُكرّم",
+      "تهمل وتترك",
+      "تتنافس فقط",
+      "تتردد وتخاف"
+    ],
+    "answer": 0,
+    "explain": "«تحتفي» معناها تهتم وتعتني وتُكرّم، ومضادها «تهمل»."
+  },
+  {
+    "id": 3,
+    "section": "المفردات واللغويات",
+    "pIdx": 0,
+    "q": "(كتاب التقييمات) ما معنى «رفع» و«البلاء» في قوله «سبيلاً لرفع البلاء عن الناس»؟",
+    "options": [
+      "إعلاء • الرخاء",
+      "تثبيت • النعمة",
+      "إزالة • الشدة والمحنة",
+      "انتقاء • السفر"
+    ],
+    "answer": 2,
+    "explain": "«رفع» معناها إزالة، و«البلاء» هو الشدة والمحنة والمصيبة، ومضاده «الرخاء»."
+  },
+  {
+    "id": 4,
+    "section": "المفردات واللغويات",
+    "pIdx": 0,
+    "q": "(كتاب التقييمات) ما مفرد كلمة «أفلاك»؟ وما مفرد «أعلامه»؟ وما جمع «سبيل»؟",
+    "options": [
+      "فلك • عالم • سنبلات",
+      "فلكة • علم • أسبال",
+      "مفلوك • عليم • سبائل",
+      "فَلَك • عَلَم • سُبُل وأسبلة"
+    ],
+    "answer": 3,
+    "explain": "مفرد «أفلاك»: «فلك» (عوالم وميادين)، ومفرد «أعلامه»: «عَلَم» (شخصية بارزة)، وجمع «سبيل»: «سُبُل وأسبلة»."
+  },
+  {
+    "id": 5,
+    "section": "المفردات واللغويات",
+    "pIdx": 1,
+    "q": "(كتاب المدرسة) ما معنى كلمة «تمحيص» في قوله «لا يقبل أي فكرة دون تمحيص»؟",
+    "options": [
+      "تعديل",
+      "تدقيق وفحص",
+      "تعليق",
+      "تغيير"
+    ],
+    "answer": 1,
+    "explain": "«تمحيص» معناها تدقيق وفحص وتحقيق للحقائق قبل قبولها."
+  },
+  {
+    "id": 6,
+    "section": "المفردات واللغويات",
+    "pIdx": 1,
+    "q": "(كتاب المدرسة) ما مضاد كلمة «الجمود» في قوله «لم يكن ابن النفيس طبيبًا يتسم بالجمود»؟",
+    "options": [
+      "المرونة",
+      "اليأس",
+      "القوة",
+      "المثابرة"
+    ],
+    "answer": 0,
+    "explain": "«الجمود» هو الثبات والانغلاق دون تفكير أو تجديد، ومضاده «المرونة»."
+  },
+  {
+    "id": 7,
+    "section": "المفردات واللغويات",
+    "pIdx": 1,
+    "q": "ما المراد بكلمة «قرن»؟ وما معنى «تدرّج» في قوله «تدرّج في دراسة الطب»؟",
+    "options": [
+      "10 أعوام • نزل",
+      "1000 عام • توقف",
+      "100 عام • ترقّى وصعد",
+      "50 عامًا • عاد"
+    ],
+    "answer": 2,
+    "explain": "«القرن» هو مئة عام (100 عام)، و«تدرّج» معناها ترقّى وصعد درجة بعد درجة."
+  },
+  {
+    "id": 8,
+    "section": "المفردات واللغويات",
+    "pIdx": 2,
+    "q": "ما معنى كلمة «البيمارستان»؟ وما جمعها؟",
+    "options": [
+      "القصر • القصور",
+      "المدرسة • المدارس",
+      "المسجد • المساجد",
+      "كلمة فارسية بمعنى المستشفى • ج: البيمارستانات"
+    ],
+    "answer": 3,
+    "explain": "«البيمارستان» كلمة فارسية الأصل بمعنى المستشفى، وتُجمع على «البيمارستانات»."
+  },
+  {
+    "id": 9,
+    "section": "المفردات واللغويات",
+    "pIdx": 2,
+    "q": "(كتاب المدرسة ونموذج 5) ما معنى «تُعنى»؟ وما مرادف «أبهة»؟",
+    "options": [
+      "تهمل • زهد وتواضع",
+      "تهتم • تفاخر وعظمة وفخامة",
+      "تعاني • شجاعة وقوة",
+      "تتعلم • علم ومعرفة"
+    ],
+    "answer": 1,
+    "explain": "«تُعنى» معناها تهتم، و«أبهة» معناها عظمة وفخامة وتفاخر."
+  },
+  {
+    "id": 10,
+    "section": "المفردات واللغويات",
+    "pIdx": 2,
+    "q": "ما معنى «تجلّت»؟ وما مضاد «توهَب» في قوله «تُوهَب كتبه ومكتبته»؟",
+    "options": [
+      "اتضحت وظهرت • تُمنع وتُسلب",
+      "اختفت • تُعطى وتُمنح",
+      "توقفت • تُجمع",
+      "تراجعت • تُنشر"
+    ],
+    "answer": 0,
+    "explain": "«تجلّت» معناها اتضحت وظهرت (مضادها اختفت)، و«توهب» معناها تُعطى وتُمنح ومضادها «تُمنع»."
+  },
+  {
+    "id": 11,
+    "section": "المفردات واللغويات",
+    "pIdx": 3,
+    "q": "ما معنى «دربًا» وما جمعها؟ وما معنى «تخفت» في قوله «وتخفت فيه المشاعر»؟",
+    "options": [
+      "قلعة (دربات) • تقوى وتشتد",
+      "فندقًا (أدربة) • تظهر وتعلو",
+      "طريقًا (دروب) • تضعف وتفتر",
+      "منزلاً (دراب) • تزداد"
+    ],
+    "answer": 2,
+    "explain": "«دربًا» معناها طريقًا وجمعها «دروب»، و«تخفت» معناها تضعف وتفتر وتهدأ."
+  },
+  {
+    "id": 12,
+    "section": "المفردات واللغويات",
+    "pIdx": 3,
+    "q": "(كتاب المدرسة) ما معنى «نعيد» في قوله «نحتاج أن نعيد قراءة تلك السيرة»؟ وما معنى «سيرة»؟",
+    "options": [
+      "نتجاوز • الموت",
+      "نبدأ فقط • الرحلة",
+      "ننسى • المرض",
+      "نكرر • قصة الحياة"
+    ],
+    "answer": 3,
+    "explain": "«نعيد» معناها نكرر، و«السيرة» هي قصة حياة الإنسان ومسيرته."
+  },
+  {
+    "id": 13,
+    "section": "الفهم والمناقشة",
+    "pIdx": 0,
+    "q": "من أين بزغ نجم ابن النفيس؟ وبمَ اتسمت البيئة التي وُلد فيها؟",
+    "options": [
+      "من بغداد — بيئة تعتمد على التجارة فقط",
+      "من دمشق — بيئة تشهد للعلماء وتحتفي بالمعرفة سبيلاً لرفع البلاء عن الناس",
+      "من الأندلس — بيئة تقتصر على الشعر والأدب",
+      "من القاهرة — بيئة ترى المعرفة وسيلة للتميّز والتفاخر"
+    ],
+    "answer": 1,
+    "explain": "بزغ نجم ابن النفيس من دمشق، ووُلد في بيئة تقدر العلماء وتحتفي بالمعرفة كوسيلة لرفع البلاء عن الناس لا للتميّز."
+  },
+  {
+    "id": 14,
+    "section": "الفهم والمناقشة",
+    "pIdx": 0,
+    "q": "(كتاب المدرسة) ضع حكمًا صحيحًا: «نظرت بيئة ابن النفيس للمعرفة على أنها وسيلة للتميّز فقط».",
+    "options": [
+      "عبارة خطأ؛ بل نظرت إليها باعتبارها سبيلاً لرفع البلاء عن الناس",
+      "عبارة صواب؛ لأنها كانت للتفاخر بين العلماء",
+      "عبارة صواب؛ لأنها اقتصرت على الأغنياء",
+      "عبارة خطأ؛ لأنها لم تهتم بالمعرفة أصلاً"
+    ],
+    "answer": 0,
+    "explain": "بيئة ابن النفيس احتفت بالمعرفة لا باعتبارها وسيلة للتميّز والتفاخر، بل سبيلاً لرفع البلاء وتخفيف الآلام عن الناس."
+  },
+  {
+    "id": 15,
+    "section": "الفهم والمناقشة",
+    "pIdx": 1,
+    "q": "(كتاب المدرسة) ما أعظم إنجازات ابن النفيس العلمية الذي اعتُبر ثورة في علم التشريح؟",
+    "options": [
+      "اكتشاف البنسلين والمضادات الحيوية",
+      "تأليف أول قاموس في اللغة العربية",
+      "أول من وصف الدورة الدموية الصغرى وصفًا دقيقًا قبل الغرب بقرون",
+      "اختراع المجهر الإلكتروني الحديث"
+    ],
+    "answer": 2,
+    "explain": "أعظم إنجازات ابن النفيس أنه أول من وصف الدورة الدموية الصغرى بدقة قبل أن يعرفها الغرب بقرون."
+  },
+  {
+    "id": 16,
+    "section": "الفهم والمناقشة",
+    "pIdx": 1,
+    "q": "كيف خالف ابن النفيس الطبيب اليوناني «جالينوس»؟ وكيف وصف الدورة الدموية الصغرى؟",
+    "options": [
+      "وافقه في أن الدم لا يتحرك أبدًا",
+      "قال إن الدم ينتقل من المعدة إلى الرأس مباشرة",
+      "رفض دراسة علم التشريح تمامًا",
+      "خالفه وقال إن الدم ينتقل من القلب إلى الرئتين ليتنقّى ثم يعود إلى القلب"
+    ],
+    "answer": 3,
+    "explain": "لم يقلّد جالينوس بل فحص ودقّق، وأثبت أن الدم ينتقل من القلب إلى الرئتين ليتنقّى ثم يعود إلى القلب."
+  },
+  {
+    "id": 17,
+    "section": "الفهم والمناقشة",
+    "pIdx": 1,
+    "q": "لماذا يُعد ابن النفيس «عالمًا موسوعيًا»؟ وما العناصر الثلاثة التي رأى أن الطبيب يجب أن يجمع بينها؟",
+    "options": [
+      "لأنه جمع بين الطب والفلسفة والفقه — ورأى أن الطبيب يجمع بين العقل والعلم والرحمة",
+      "لأنه سافر إلى جميع قارات العالم — ورأى أن الطبيب يجمع بين المال والشهرة والقوة",
+      "لأنه برع في الهندسة والفلك — ورأى أن الطبيب يجمع بين السرعة والصرامة فقط",
+      "لأنه حفظ كتب جالينوس دون نقد — ورأى أن الطبيب يجمع بين الحفظ والتقليد"
+    ],
+    "answer": 0,
+    "explain": "كان عالمًا موسوعيًا لجمعه بين الطب والفلسفة والفقه، وكان يؤمن بأن الطبيب الحق يجمع بين العقل والعلم والرحمة."
+  },
+  {
+    "id": 18,
+    "section": "الفهم والمناقشة",
+    "pIdx": 2,
+    "q": "أين عمل ابن النفيس طبيبًا في مصر؟ وما المنصب الذي تولّاه هناك؟",
+    "options": [
+      "في مستشفى الإسكندرية وكان طالبًا متدربًا",
+      "في البيمارستان الناصري بالقاهرة، وكان رئيسًا لأطبائه",
+      "في قصر السلطان فقط لعلاج الأمراء",
+      "في دمشق طوال حياته ولم يزر القاهرة"
+    ],
+    "answer": 1,
+    "explain": "عمل ابن النفيس في «البيمارستان الناصري» في القاهرة وتولى منصب رئيس أطبائه."
+  },
+  {
+    "id": 19,
+    "section": "الفهم والمناقشة",
+    "pIdx": 2,
+    "q": "(كتاب المدرسة ونموذج 5) فيمَ تميّزت البيمارستانات في العصر الإسلامي؟",
+    "options": [
+      "كانت تقتصر على تقديم العلاج الجسدي العابر فقط",
+      "كانت مخصصة للأغنياء وأصحاب القصور",
+      "كانت مؤسسات تُعنى براحة المريض جسديًا ونفسيًا، وفيها حدائق وأماكن للراحة وأقسام لعلاج الفقراء مجانًا",
+      "كانت مجرد مكتبات لحفظ الكتب الطبية"
+    ],
+    "answer": 2,
+    "explain": "اهتمت البيمارستانات براحة المريض جسديًا ونفسيًا، فضمّت حدائق وأماكن راحة وأقسامًا لعلاج الفقراء مجانًا."
+  },
+  {
+    "id": 20,
+    "section": "الفهم والمناقشة",
+    "pIdx": 2,
+    "q": "(كتاب المدرسة) كيف تجلّت إنسانية ابن النفيس في تعامله مع المرضى والطلاب؟",
+    "options": [
+      "كان يكتفي بإلقاء المحاضرات النظرية فقط",
+      "كان يخصّ الأغنياء بالرعاية المميزة",
+      "كان يترك الحالات الصعبة لمساعديه",
+      "عالج الجميع دون تفرقة بين غني وفقير، وأشرف على الحالات الصعبة، وربّى طلابه على الرحمة قبل المهارة"
+    ],
+    "answer": 3,
+    "explain": "لم يكن طبيب قصر أو أبهة، بل ساوى بين الغني والفقير، وأشرف على الحالات الصعبة، وربّى طلابه على الرحمة قبل المهارة."
+  },
+  {
+    "id": 21,
+    "section": "الفهم والمناقشة",
+    "pIdx": 2,
+    "q": "بمَ أوصى ابن النفيس حين اشتدّ عليه المرض؟ ولماذا؟",
+    "options": [
+      "أوصى بأن تُوهَب كتبه ومكتبته الضخمة إلى مستشفى المنصوري؛ ليكون علمه في خدمة المرضى من بعده",
+      "أوصى ببيع مكتبته وتوزيع ثمنها على التجار",
+      "أوصى بحفظ كتبه في خزانة مغلقة لا يطلع عليها أحد",
+      "أوصى بإرسال كتبه خارج البلاد"
+    ],
+    "answer": 0,
+    "explain": "تجلت قمة إنسانيته في وصيته بوقف كتبه ومكتبته الضخمة لمستشفى المنصوري لتستمر في خدمة المرضى بعد وفاته."
+  },
+  {
+    "id": 22,
+    "section": "الفهم والمناقشة",
+    "pIdx": 2,
+    "q": "(نموذج استرشادي 2) الفعل «تجلّت» في قوله «وقد تجلّت إنسانيته حين اشتد عليه المرض» يدل على أن إنسانيته كانت:",
+    "options": [
+      "غائبة كليًا واستحدثت بسبب المرض",
+      "متكلفة لاستعطاف القائمين على المستشفى",
+      "كامنة وظهرت بإحسان غير مسبوق في أوقات المحن",
+      "مقتصرة على كتابة الوصايا فقط"
+    ],
+    "answer": 2,
+    "explain": "إنسانية ابن النفيس كانت أصيلة وراسخة طوال حياته، وتجلّت بأسمى صورها حتى في شدة مرضه."
+  },
+  {
+    "id": 23,
+    "section": "الفهم والمناقشة",
+    "pIdx": 3,
+    "q": "(كتاب المدرسة) لماذا نحتاج أن نعيد قراءة سيرة ابن النفيس في عالم اليوم؟",
+    "options": [
+      "لنفتخر بالماضي فقط دون عمل",
+      "لنستلهم منها طريق الطبيب الإنسان والعالم الرحيم في عالم تزدحم فيه الآلات وتخفت فيه المشاعر",
+      "لنستبدل الطب الحديث بالطرق البدائية",
+      "لنعرف تاريخ بناء مدينة دمشق"
+    ],
+    "answer": 1,
+    "explain": "نعيد قراءة سيرته لا لمجرد الفخر، بل لنستلهم طريق الطبيب الإنسان الذي يرى علاج المريض أمانة ورحمة وإنسانية."
+  },
+  {
+    "id": 24,
+    "section": "الفهم والمناقشة",
+    "pIdx": 3,
+    "q": "(نموذج استرشادي 2) ما الفكرة الرئيسة للفقرة الأخيرة من درس «رحمة تداوي وعلم يضيء»؟",
+    "options": [
+      "تفوق العلاج بالآلات الحديثة على المشاعر الإنسانية",
+      "كيفية وقف المكتبات الخاصة للمستشفيات",
+      "ضرورة بناء المستشفيات الضخمة فقط",
+      "سيرة ابن النفيس نموذج للاقتران الخالد بين العلم النافع والرحمة والعطاء الممتد"
+    ],
+    "answer": 3,
+    "explain": "تؤكد الفقرة الختامية أن سيرة ابن النفيس جسر خالد يجمع بين العلم والعقل من جهة، والرحمة والعطاء الإنساني من جهة أخرى."
+  },
+  {
+    "id": 25,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 0,
+    "q": "ما الجمال في قول الكاتب «بزغ نجم من دمشق» و«لم يكن مشرطه أداة جراح بل ريشة فنان»؟",
+    "options": [
+      "صوّر ابن النفيس بنجم يضيء، وصوّر مشرطه بريشة فنان يرسم السعادة",
+      "صوّر دمشق بسفينة تبحر في السماء",
+      "أسلوبان إنشائيان غرضهما النهي",
+      "تضاد بين النجم والمشرط"
+    ],
+    "answer": 0,
+    "explain": "شبه الكاتب ابن النفيس بالنجم المضيء لرفعته، وشبه مشرطه بريشة فنان لبيان رقته وإنسانيته في تخفيف آلام المرضى."
+  },
+  {
+    "id": 26,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 0,
+    "q": "علامَ تدل عبارة «لم يشفِ الأجساد فقط، بل داوى الأرواح»؟ وما العلاقة بين «يشفي» و«يداوي»؟",
+    "options": [
+      "تدل على كثرة أسفاره • وبينهما تضاد",
+      "تدل على الجانب الإنساني والنفسي في شخصيته • وبينهما ترادف يؤكد المعنى",
+      "تدل على غناه المادي • وبينهما تعليل",
+      "تدل على جموده الفكري • وبينهما نتيجة"
+    ],
+    "answer": 1,
+    "explain": "تبرز العبارة عنايته بالجانب النفسي والروحي للمرضى، وبين «يشفي» و«يداوي» ترادف يؤكد المعنى."
+  },
+  {
+    "id": 27,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 1,
+    "q": "(كتاب المدرسة والتقييمات) ما علاقة جملة «حتى أصبح أحد أعلامه» بما قبلها في «تدرج في دراسة الطب حتى أصبح أحد أعلامه»؟",
+    "options": [
+      "تعليل",
+      "تفصيل بعد إجمال",
+      "نتيجة",
+      "تأكيد"
+    ],
+    "answer": 2,
+    "explain": "«حتى» + فعل ماضٍ («أصبح») تفيد النتيجة المترتبة على تدرّجه واجتهاده في دراسة الطب."
+  },
+  {
+    "id": 28,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 1,
+    "q": "ما علاقة كلمة «ليتنقّى» بما قبلها في «ينتقل من القلب إلى الرئتين ليتنقّى»؟",
+    "options": [
+      "نتيجة",
+      "توضيح",
+      "تفصيل",
+      "تعليل"
+    ],
+    "answer": 3,
+    "explain": "اللام في «ليتنقّى» لام التعليل، وتبيّن السبب في انتقال الدم من القلب إلى الرئتين."
+  },
+  {
+    "id": 29,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 1,
+    "q": "(كتاب المدرسة) ما علاقة جملة «لا يقبل أي فكرة دون تمحيص» بما قبلها «كان باحثًا ناقدًا»؟",
+    "options": [
+      "توضيح لما قبلها",
+      "نتيجة لما قبلها",
+      "تعليل لما قبلها",
+      "استدراك"
+    ],
+    "answer": 0,
+    "explain": "توضّح الجملة وتشرح المقصود بكون ابن النفيس «باحثًا ناقدًا» (علاقة توضيح)."
+  },
+  {
+    "id": 30,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 2,
+    "q": "(نموذج استرشادي 5) ما علاقة «وكان فيها أماكن للراحة وحدائق وأقسام لعلاج الفقراء مجانًا» بما قبلها «مؤسسات تعنى براحة المريض»؟",
+    "options": [
+      "تعليل",
+      "تفصيل بعد إجمال",
+      "نتيجة",
+      "تضاد"
+    ],
+    "answer": 1,
+    "explain": "ذكرت الجملة الأولى راحة المريض بشكل مجمل، ثم فصّلت الجملة الثانية أجزاءها ومظاهرها (تفصيل بعد إجمال)."
+  },
+  {
+    "id": 31,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 2,
+    "q": "(كتاب المدرسة) ما علاقة جملة «بل كان يعالج الناس جميعًا» بما قبلها؟ وما العلاقة بين «غني وفقير»؟",
+    "options": [
+      "تعليل • ترادف",
+      "نتيجة • تجانس",
+      "استدراك (بـ «بل») • تضاد يبرز المعنى ويؤكد المساواة",
+      "تفصيل • توضيح"
+    ],
+    "answer": 2,
+    "explain": "«بل» تفيد الاستدراك لدفع توهم أنه طبيب قصور، وبين «غني × فقير» تضاد يبرز عدله ومساواته بين المرضى."
+  },
+  {
+    "id": 32,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 2,
+    "q": "(نموذج 2 وكتاب المدرسة) ما علاقة «ليكون علمه في خدمة المرضى من بعده» بما قبلها؟",
+    "options": [
+      "نتيجة",
+      "تأكيد",
+      "توضيح",
+      "تعليل"
+    ],
+    "answer": 3,
+    "explain": "تبيّن الجملة الغاية والسبب من وصيته بوقف مكتبته لمستشفى المنصوري؛ فعلاقتها «تعليل»."
+  },
+  {
+    "id": 33,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 2,
+    "q": "(نموذج 5) في قوله «وكان فيها أماكن للراحة وحدائق» صورة حسية نوعها:",
+    "options": [
+      "بصرية تُشعر بالهدوء والسكينة والجمال",
+      "سمعية تُشعر بالضجيج",
+      "تذوقية تُشعر بالطعم",
+      "لمسية فقط"
+    ],
+    "answer": 0,
+    "explain": "أماكن الراحة والحدائق تحفّز حاسة البصر فتمنح القارئ إحساسًا بالراحة النفسية والجمال والهدوء."
+  },
+  {
+    "id": 34,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 3,
+    "q": "ما التصوير البلاغي في قوله «إن سيرة ابن النفيس... جسرًا بين العقل والرحمة»؟",
+    "options": [
+      "صوّر الرحمة بحائط مرتفع",
+      "صوّر سيرة ابن النفيس بجسر يربط بين العقل والرحمة (وأسلوب مؤكد بإنّ)",
+      "صوّر العقل بآلة حديثة",
+      "أسلوب استفهام غرضه النفي"
+    ],
+    "answer": 1,
+    "explain": "شبه الكاتب سيرة ابن النفيس بالجسر الذي يجمع ويصل بين العقل (العلم) والرحمة، وأكّده بـ «إنّ»."
+  },
+  {
+    "id": 35,
+    "section": "البلاغة والعلاقات والصور",
+    "pIdx": 3,
+    "q": "(نموذج استرشادي 2) ما نوع الأسلوب وغرضه في «نحتاج أن نعيد قراءة تلك السيرة... بل لنستلهم منها الطريق»؟",
+    "options": [
+      "أسلوب إنشائي غرضه النهي",
+      "أسلوب إنشائي غرضه التعجب",
+      "أسلوب خبري غرضه الحث والتوجيه لاستلهام القدوة وصناعة أثر إنساني",
+      "أسلوب خبري غرضه الشك والتردد"
+    ],
+    "answer": 2,
+    "explain": "هو أسلوب خبري (يحتمل الصدق والكذب) وغرضه البلاغي الحث والتوجيه للاقتداء بسيرة ابن النفيس."
+  },
+  {
+    "id": 36,
+    "section": "تطبيقات نحوية من النص",
+    "pIdx": 0,
+    "q": "(نحو أولى إعدادي) ما إعراب كلمة «السعادة» في «يرسم بها السعادة»؟ وما نوع الفعل «يرسم» من حيث اللزوم والتعدي؟",
+    "options": [
+      "مفعول به منصوب بالفتحة • وفعل متعدٍ لمفعول واحد",
+      "فاعل مرفوع بالضمة • وفعل لازم",
+      "مضاف إليه مجرور • وفعل ناقص",
+      "خبر مرفوع • وفعل متعدٍ لمفعولين"
+    ],
+    "answer": 0,
+    "explain": "«يرسم» (الفاعل مستتر تقديره هو) «السعادة»: مفعول به منصوب بالفتحة، ولوجود مفعول به فالفعل «متعدٍ»."
+  },
+  {
+    "id": 37,
+    "section": "تطبيقات نحوية من النص",
+    "pIdx": 1,
+    "q": "(نحو أولى إعدادي) ما نوع كل من الفعلين «وصفَ» و«قالَ» من حيث الصحة والاعتلال على الترتيب؟",
+    "options": [
+      "صحيح سالم • معتل ناقص",
+      "معتل مثال (أوله واو) • معتل أجوف (أوسطه ألف)",
+      "صحيح مهموز • صحيح مضعف",
+      "معتل ناقص • معتل مثال"
+    ],
+    "answer": 1,
+    "explain": "«وصف» أوله حرف علة فهو «معتل مثال»، و«قال» وسطه حرف علة فهو «معتل أجوف»."
+  },
+  {
+    "id": 38,
+    "section": "تطبيقات نحوية من النص",
+    "pIdx": 1,
+    "q": "(نحو أولى إعدادي) ما نوع الفعل «تدرّجَ» في «تدرّج في دراسة الطب» من حيث التجرد والزيادة؟",
+    "options": [
+      "مجرد ثلاثي",
+      "ثلاثي مزيد بحرف واحد",
+      "ثلاثي مزيد بحرفين (التاء والتضعيف) وأصله «درج»",
+      "ثلاثي مزيد بثلاثة أحرف"
+    ],
+    "answer": 2,
+    "explain": "أصل الفعل «درج» (ثلاثي)، وزيد عليه حرفان هما التاء والتضعيف (تـدرّج)؛ فهو ثلاثي مزيد بحرفين."
+  },
+  {
+    "id": 39,
+    "section": "تطبيقات نحوية من النص",
+    "pIdx": 2,
+    "q": "(نحو أولى إعدادي) ما نوع الفعل «يستقبل» في «يستقبل الطلاب» من حيث التجرد والزيادة؟",
+    "options": [
+      "مجرد رباعي",
+      "ثلاثي مزيد بحرف (الهمزة)",
+      "ثلاثي مزيد بحرفين",
+      "ثلاثي مزيد بثلاثة أحرف (الألف والسين والتاء) وماضيه «استقبل»"
+    ],
+    "answer": 3,
+    "explain": "نرد المضارع للماضي «استقبل» وأصله المجرد «قَبَلَ»، فحروف الزيادة الثلاثة هي (ا، س، ت)."
+  },
+  {
+    "id": 40,
+    "section": "تطبيقات نحوية من النص",
+    "pIdx": 2,
+    "q": "(نحو أولى إعدادي) ما نوع الفعل «يشتدّ» (اشتدّ) من حيث الصحة والاعتلال؟ وما نوع الفعل «كان» من حيث اللزوم والتعدي؟",
+    "options": [
+      "صحيح مضعف ثلاثي (أصله شدّ) • و«كان» فعل ناسخ لا يوصف بلزوم ولا تعدٍ",
+      "معتل مثال • و«كان» فعل لازم",
+      "صحيح مهموز • و«كان» فعل متعدٍ لمفعولين",
+      "معتل أجوف • و«كان» فعل متعدٍ لمفعول واحد"
+    ],
+    "answer": 0,
+    "explain": "«اشتدّ» أصله المجرد «شدّ» فهو صحيح مضعف ثلاثي، أما «كان» وأخواتها فأفعال ناقصة ناسخة ليست لازمة ولا متعدية."
+  }
+];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+
+    const state = {
+      activeFilter: "الكل",
+      visibleIndices: ALL_QUESTIONS.map((_, i) => i),
+      pos: 0,
+      answers: {},
+      soundOn: true
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.type = isCorrect ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(isCorrect ? 587 : 240, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(isCorrect ? 880 : 170, audioCtx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.22);
+      } catch (e) {}
+    }
+
+    $("textModalBody").innerHTML = PARAGRAPHS.map(p => `
+      <div class="full-para">
+        <strong>${p.title}</strong>
+        <p>${p.text}</p>
+      </div>
+    `).join("");
+
+    function buildFilters() {
+      const sections = ["الكل", ...new Set(ALL_QUESTIONS.map(q => q.section))];
+      const row = $("filterRow");
+      row.innerHTML = "";
+      sections.forEach(sec => {
+        const cnt = sec === "الكل" ? ALL_QUESTIONS.length : ALL_QUESTIONS.filter(q => q.section === sec).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-chip" + (state.activeFilter === sec ? " active" : "");
+        btn.textContent = `${sec} (${cnt})`;
+        btn.addEventListener("click", () => {
+          state.activeFilter = sec;
+          state.visibleIndices = sec === "الكل"
+            ? ALL_QUESTIONS.map((_, i) => i)
+            : ALL_QUESTIONS.map((q, i) => q.section === sec ? i : -1).filter(i => i !== -1);
+          state.pos = 0;
+          $("resultSection").classList.add("hidden");
+          $("quizSection").classList.remove("hidden");
+          buildFilters();
+          renderQuestion();
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function updateStats() {
+      const total = ALL_QUESTIONS.length;
+      let answered = 0, correct = 0, wrong = 0;
+      ALL_QUESTIONS.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      $("answeredStat").textContent = `تم حل: ${answered} / ${total}`;
+      $("correctStat").textContent = `صح: ${correct}`;
+      $("wrongStat").textContent = `خطأ: ${wrong}`;
+      $("progressFill").style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function renderMap() {
+      const grid = $("qMapGrid");
+      grid.innerHTML = "";
+      state.visibleIndices.forEach((qIdx, vPos) => {
+        const q = ALL_QUESTIONS[qIdx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "map-dot";
+        if (vPos === state.pos) cls += " current";
+        if (state.answers[q.id] !== undefined) cls += (state.answers[q.id] === q.answer) ? " ok" : " err";
+        btn.className = cls;
+        btn.textContent = q.id;
+        btn.addEventListener("click", () => { state.pos = vPos; renderQuestion(); });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      if (state.visibleIndices.length === 0) return;
+      const q = ALL_QUESTIONS[state.visibleIndices[state.pos]];
+      const para = PARAGRAPHS[q.pIdx];
+      const chosen = state.answers[q.id];
+      const isAnswered = chosen !== undefined;
+
+      $("qNumBadge").textContent = `السؤال ${q.id} من ${ALL_QUESTIONS.length}`;
+      $("qSecBadge").textContent = q.section;
+      $("qParaTitle").textContent = para.title;
+      $("qParaText").textContent = para.text;
+      $("qText").textContent = q.q;
+
+      const grid = $("optionsGrid");
+      grid.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "opt-btn";
+        if (isAnswered) {
+          if (idx === q.answer) cls += " correct";
+          else if (idx === chosen) cls += " wrong";
+        }
+        btn.className = cls;
+        btn.disabled = isAnswered;
+        btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = idx;
+          playTone(idx === q.answer);
+          renderQuestion();
+          updateStats();
+        });
+        grid.appendChild(btn);
+      });
+
+      const expBox = $("explainBox");
+      if (isAnswered) {
+        const ok = chosen === q.answer;
+        expBox.className = "explain-box" + (ok ? "" : " is-wrong");
+        expBox.innerHTML = `<span class="explain-title">${ok ? "✓ أحسنت! إجابة صحيحة" : `✕ إجابة غير صحيحة — الصواب: (${LETTERS[q.answer]}) ${q.options[q.answer]}`}</span>${q.explain}`;
+        expBox.classList.remove("hidden");
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.pos === 0;
+      $("nextBtn").textContent = (state.pos === state.visibleIndices.length - 1) ? "🏆 إنهاء وعرض النتيجة" : "السؤال التالي ←";
+      updateStats();
+      renderMap();
+    }
+
+    function showResult() {
+      let correct = 0, wrong = 0;
+      const bySec = {};
+      ALL_QUESTIONS.forEach(q => {
+        if (!bySec[q.section]) bySec[q.section] = { total: 0, ok: 0 };
+        bySec[q.section].total++;
+        if (state.answers[q.id] === q.answer) { correct++; bySec[q.section].ok++; }
+        else if (state.answers[q.id] !== undefined) wrong++;
+      });
+      const total = ALL_QUESTIONS.length;
+      const pct = Math.round((correct / total) * 100);
+      const name = $("studentName").value.trim();
+
+      $("resScore").textContent = `${correct} / ${total}`;
+      $("resPct").textContent = `${pct}%`;
+      let titleText = "انتهى الاختبار";
+      let gradeMsg = "راجع الفقرات والتعليل وأعد المحاولة — أنت قادر على التفوق!";
+      if (pct >= 90) { titleText = "🏆 ممتاز — من أوائل الأستاذ محمود مطر!"; gradeMsg = "إتقان رائع للدرس بكل مفرداته وأسئلته البلاغية والنحوية!"; }
+      else if (pct >= 75) { titleText = "⭐ جيد جدًا — مستوى مميز!"; gradeMsg = "مستوى قوي جدًا، راجع الأخطاء القليلة لتصل للدرجة النهائية."; }
+      else if (pct >= 60) { titleText = "👍 جيد — بداية طيبة!"; gradeMsg = "راجع العلاقات بين الجمل والمفردات وحاول مرة أخرى لتتفوق."; }
+
+      $("resTitle").textContent = name ? `${titleText} — يا ${name}` : titleText;
+      $("resMsg").textContent = gradeMsg;
+      $("secBreakdown").innerHTML = Object.entries(bySec).map(([sec, d]) => `
+        <div class="sec-box"><strong>${sec}</strong><span>${d.ok} / ${d.total}</span></div>
+      `).join("");
+
+      $("reviewWrongBtn").style.display = wrong > 0 ? "inline-flex" : "none";
+      $("quizSection").classList.add("hidden");
+      $("resultSection").classList.remove("hidden");
+      $("resultSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    $("prevBtn").addEventListener("click", () => { if (state.pos > 0) { state.pos--; renderQuestion(); } });
+    $("nextBtn").addEventListener("click", () => {
+      if (state.pos < state.visibleIndices.length - 1) { state.pos++; renderQuestion(); }
+      else showResult();
+    });
+    $("finishNowBtn").addEventListener("click", showResult);
+    $("restartBtn").addEventListener("click", () => {
+      state.answers = {}; state.activeFilter = "الكل";
+      state.visibleIndices = ALL_QUESTIONS.map((_, i) => i); state.pos = 0;
+      $("resultSection").classList.add("hidden"); $("quizSection").classList.remove("hidden");
+      buildFilters(); renderQuestion();
+    });
+    $("reviewWrongBtn").addEventListener("click", () => {
+      const wrongIdx = ALL_QUESTIONS.map((q, i) => (state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer) ? i : -1).filter(i => i !== -1);
+      if (!wrongIdx.length) return;
+      state.visibleIndices = wrongIdx; state.pos = 0;
+      $("resultSection").classList.add("hidden"); $("quizSection").classList.remove("hidden");
+      renderQuestion();
+    });
+    $("soundToggleBtn").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      $("soundToggleBtn").textContent = state.soundOn ? "🔊 الصوت: يعمل" : "🔇 الصوت: صامت";
+    });
+    const openT = () => $("textModal").classList.remove("hidden");
+    const closeT = () => $("textModal").classList.add("hidden");
+    $("openTextBtn").addEventListener("click", openT);
+    $("openTextBtn2").addEventListener("click", openT);
+    $("closeTextBtn").addEventListener("click", closeT);
+    $("textModal").addEventListener("click", (e) => { if (e.target === $("textModal")) closeT(); });
+
+    buildFilters();
+    renderQuestion();
+  </script>
+</body>
+</html>
