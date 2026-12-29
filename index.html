@@ -1165,6 +1165,269 @@
       .drop-zone { padding: 15px 12px; }
       .drop-title { font-size: 0.9rem; }
     }
+  
+    /* ===== Upgraded Navigation, Global Search, Branch Tabs & Islamic Section ===== */
+    .global-search-wrap {
+      max-width: 720px;
+      margin: 0 auto 22px;
+      position: relative;
+    }
+    .global-search-input {
+      width: 100%;
+      padding: 13px 46px 13px 46px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .global-search-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 4px rgba(13, 34, 61, 0.08);
+    }
+    .global-search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--navy);
+      pointer-events: none;
+    }
+    .global-search-clear {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #E2E8F0;
+      color: var(--navy);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .global-search-clear:hover { background: #CBD5E1; }
+
+    .global-results-panel {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 18px 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .global-results-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #EEF2F7;
+    }
+
+    /* Quick Grade Switcher Strip inside Exams Panel */
+    .quick-grade-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid #EEF2F7;
+      scrollbar-width: thin;
+    }
+    .qg-btn {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .qg-btn:hover { background: #EFF6FF; border-color: var(--navy); }
+    .qg-btn.active {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      box-shadow: 0 3px 10px rgba(13, 34, 61, 0.2);
+    }
+    .qg-cnt {
+      background: rgba(15, 23, 42, 0.1);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+    .qg-btn.active .qg-cnt { background: rgba(212, 161, 55, 0.28); color: #FDE68A; }
+
+    /* Branch / Section Tabs Bar (including Islamic Education) */
+    .branch-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 12px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+    }
+    .branch-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .branch-tab:hover { border-color: var(--navy); transform: translateY(-1px); }
+    .branch-tab.empty-branch { opacity: 0.62; }
+    .branch-tab.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(13, 34, 61, 0.2);
+    }
+    .branch-tab.b-islamic { border-color: #A7F3D0; background: #ECFDF5; color: #065F46; }
+    .branch-tab.b-islamic.active {
+      background: linear-gradient(135deg, #047857 0%, #059669 100%);
+      color: #FFFFFF;
+      border-color: #047857;
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.28);
+    }
+    .branch-tab.b-reading.active { background: #0F766E; border-color: #0F766E; }
+    .branch-tab.b-texts.active { background: #9F1239; border-color: #9F1239; }
+    .branch-tab.b-listening.active { background: #B45309; border-color: #B45309; }
+    .branch-tab.b-grammar.active { background: #1D4ED8; border-color: #1D4ED8; }
+    .branch-tab.b-comprehensive.active { background: #6D28D9; border-color: #6D28D9; }
+    .branch-tab.b-files.active { background: #B91C1C; border-color: #B91C1C; }
+
+    .b-cnt {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+    .branch-tab.active .b-cnt { background: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
+
+    .panel-stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .panel-stat-chip {
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      color: var(--navy);
+    }
+
+    /* Branch-Colored Card Accents & Badges */
+    .exam-card.br-reading { border-right-color: #0F766E; }
+    .exam-card.br-texts { border-right-color: #9F1239; }
+    .exam-card.br-listening { border-right-color: #B45309; }
+    .exam-card.br-grammar { border-right-color: #1D4ED8; }
+    .exam-card.br-islamic { border-right-color: #047857; background: #FAFFFD; }
+    .exam-card.br-comprehensive { border-right-color: #6D28D9; }
+    .exam-card.br-files { border-right-color: #B91C1C; }
+
+    .e-badge-br-reading { background: #CCFBF1; color: #0F766E; }
+    .e-badge-br-texts { background: #FFE4E6; color: #9F1239; }
+    .e-badge-br-listening { background: #FEF3C7; color: #B45309; }
+    .e-badge-br-grammar { background: #DBEAFE; color: #1D4ED8; }
+    .e-badge-br-islamic { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+    .e-badge-br-comprehensive { background: #EDE9FE; color: #6D28D9; }
+    .e-badge-br-files { background: #FEE2E2; color: #B91C1C; }
+    .e-badge-opened { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }
+
+    /* Admin Filter & Action Buttons */
+    .admin-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .admin-filter-select {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--navy);
+      background: #fff;
+    }
+    .admin-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .btn-mini {
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-mini:hover { background: #E2E8F0; }
+    .btn-mini.edit-btn { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+    .btn-mini.edit-btn:hover { background: #DBEAFE; }
+
+    @media (max-width: 600px) {
+      .global-search-wrap { margin-bottom: 14px; }
+      .global-search-input { padding: 10px 38px 10px 38px; font-size: 0.88rem; border-radius: 13px; }
+      .branch-tabs-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 8px;
+        gap: 6px;
+        margin-bottom: 14px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .branch-tab { padding: 6px 11px; font-size: 0.8rem; flex: 0 0 auto; }
+      .qg-btn { padding: 6px 11px; font-size: 0.78rem; }
+      .admin-item { flex-direction: column; align-items: stretch; gap: 8px; }
+      .admin-item-actions { justify-content: flex-end; }
+    }
+
   </style>
 </head>
 <body>
@@ -1205,10 +1468,28 @@
 
   <main class="container">
 
+    <!-- ===== Global Quick Search across All Grades ===== -->
+    <div class="global-search-wrap">
+      <svg class="global-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="globalSearchInput" class="global-search-input" placeholder="ابحث سريعاً عن أي درس أو اختبار أو تربية إسلامية في كل الصفوف..." value="">
+      <button type="button" id="globalSearchClear" class="global-search-clear hidden" title="مسح البحث">✕</button>
+    </div>
+
+    <section class="global-results-panel hidden" id="globalResultsPanel">
+      <div class="global-results-head">
+        <strong style="color:var(--navy-deep); font-size:1.05rem;" id="globalResultsTitle">نتائج البحث</strong>
+        <button type="button" class="show-all-btn" id="closeGlobalResultsBtn">✕ إغلاق نتائج البحث</button>
+      </div>
+      <div class="exams-grid" id="globalResultsGrid"></div>
+    </section>
+
     <!-- ===== 5 Framed Grade Cards ===== -->
     <div class="section-heading">
       <h2>اختر الصف الدراسي لبدء الاختبارات</h2>
-      <p>اضغط على إطار صفك الدراسي لاستعراض جميع الاختبارات والمراجعات التفاعلية الخاصة به</p>
+      <p>اضغط على إطار صفك الدراسي لاستعراض الدروس مقسّمة حسب الفروع والتربية الإسلامية والملازم</p>
     </div>
 
     <div class="grades-row-top" id="gradesRowTop"></div>
@@ -1216,19 +1497,24 @@
 
     <!-- ===== Selected Grade Exams List ===== -->
     <section class="exams-panel hidden" id="examsPanel">
+      <div class="quick-grade-bar" id="quickGradeBar"></div>
       <div class="exams-panel-head">
-        <div class="panel-title-wrap">
-          <h3 class="panel-title" id="panelTitle">اختبارات الصف الدراسي</h3>
-          <button class="show-all-btn" id="showAllGradesBtn">✕ إغلاق القائمة</button>
+        <div>
+          <div class="panel-title-wrap">
+            <h3 class="panel-title" id="panelTitle">اختبارات الصف الدراسي</h3>
+            <button class="show-all-btn" id="showAllGradesBtn">✕ إغلاق القائمة</button>
+          </div>
+          <div class="panel-stats-strip" id="panelStatsStrip"></div>
         </div>
         <div class="search-box">
-          <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم الاختبار أو الدرس..." value="">
+          <input type="text" id="searchInput" class="search-input" placeholder="ابحث داخل هذا الصف..." value="">
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
         </div>
       </div>
+      <div class="branch-tabs-bar" id="branchTabsBar"></div>
       <div class="exams-grid" id="examsGrid"></div>
     </section>
 
@@ -1297,6 +1583,19 @@
             </select>
           </div>
           <div class="form-field">
+            <label for="fBranch">الفرع / القسم الدراسي</label>
+            <select id="fBranch">
+              <option value="auto" selected="">تلقائي حسب العنوان والملف</option>
+              <option value="القراءة">📖 القراءة</option>
+              <option value="النصوص">✍️ النصوص</option>
+              <option value="الاستماع">🎧 الاستماع</option>
+              <option value="النحو">📐 النحو</option>
+              <option value="التربية الإسلامية">🕌 التربية الإسلامية</option>
+              <option value="امتحانات شاملة">📝 امتحانات شاملة</option>
+              <option value="ملازم وملفات">📄 ملازم وملفات</option>
+            </select>
+          </div>
+          <div class="form-field">
             <label for="fType">نوع المحتوى</label>
             <select id="fType">
               <option value="auto" selected="">تلقائي حسب الملف أو الرابط</option>
@@ -1337,7 +1636,7 @@
 
         <div class="status-banner hidden" id="adminStatus"></div>
 
-        <!-- 4. Current Content List with Direct Delete -->
+        <!-- 4. Current Content List with Filter, Edit, Reorder & Delete -->
         <div>
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
             <strong style="color:var(--navy);">الاختبارات والملفات المسجلة حالياً على المنصة:</strong>
@@ -1345,6 +1644,18 @@
               <input type="checkbox" id="deleteFileFromGh" checked="">
               حذف الملف من GitHub أيضاً عند الحذف (للملفات المرفوعة فقط)
             </label>
+          </div>
+          <div class="admin-filter-row">
+            <label for="adminGradeFilter" style="font-size:0.82rem; font-weight:800; color:var(--muted);">تصفية القائمة:</label>
+            <select id="adminGradeFilter" class="admin-filter-select">
+              <option value="all">جميع الصفوف</option>
+              <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+              <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+              <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+              <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+              <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+            </select>
+            <span id="adminTotalBadge" style="font-size:0.8rem; font-weight:800; color:var(--teal);"></span>
           </div>
           <div class="admin-list" id="adminList"></div>
         </div>
@@ -1693,38 +2004,6 @@ let EXAMS = [
     "topics": [],
     "file": "تقييمات_دين_1ث.pdf",
     "type": "pdf"
-  },
-  {
-    "title": "اختبار نص «ريفنا المصري» التفاعلي الشامل (50 سؤالاً)",
-    "grade": "الصف الثاني الإعدادي",
-    "count": "50 سؤالاً",
-    "desc": "",
-    "topics": [],
-    "file": "ReefnaAlMasry_Prep2_50Q_Platform_(1).html"
-  },
-  {
-    "title": "مصر التي في خاطري والكدّ سبيل المعالي",
-    "grade": "الصف الثاني الإعدادي",
-    "count": "50 سؤالاً",
-    "desc": "",
-    "topics": [],
-    "file": "Misr_WalKadd_Platform_50Q.html"
-  },
-  {
-    "title": "درس رحمة تداوي وعلم يضيء (ابن النفيس)",
-    "grade": "الصف الأول الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "",
-    "topics": [],
-    "file": "RahmaTudawi_Prep1_Platform_v2.html"
-  },
-  {
-    "title": "درس إنسان في عصر التكنولوجيا",
-    "grade": "الصف الأول الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "",
-    "topics": [],
-    "file": "InsanTechnology_Prep1_Platform_v2.html"
   }
 ];
 /*EXAMS_END*/
@@ -1777,9 +2056,60 @@ let EXAMS = [
       }
     ];
 
+    const OPENED_KEY = "mm_opened_items_v1";
+    function getOpenedSet() {
+      try {
+        const raw = localStorage.getItem(OPENED_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) { return new Set(); }
+    }
+    function markItemOpened(fileKey) {
+      if (!fileKey) return;
+      try {
+        const s = getOpenedSet();
+        s.add(fileKey);
+        localStorage.setItem(OPENED_KEY, JSON.stringify([...s]));
+      } catch (e) {}
+    }
+
+    const BRANCHES = [
+      { id: "الكل",             label: "الكل",             icon: "📚", cls: "b-all",           cardCls: "",                 badgeCls: "" },
+      { id: "القراءة",          label: "القراءة",          icon: "📖", cls: "b-reading",       cardCls: "br-reading",       badgeCls: "e-badge-br-reading" },
+      { id: "النصوص",           label: "النصوص",           icon: "✍️", cls: "b-texts",         cardCls: "br-texts",         badgeCls: "e-badge-br-texts" },
+      { id: "الاستماع",         label: "الاستماع",         icon: "🎧", cls: "b-listening",     cardCls: "br-listening",     badgeCls: "e-badge-br-listening" },
+      { id: "النحو",            label: "النحو",            icon: "📐", cls: "b-grammar",       cardCls: "br-grammar",       badgeCls: "e-badge-br-grammar" },
+      { id: "التربية الإسلامية", label: "التربية الإسلامية", icon: "🕌", cls: "b-islamic",       cardCls: "br-islamic",       badgeCls: "e-badge-br-islamic" },
+      { id: "امتحانات شاملة",   label: "امتحانات شاملة",   icon: "📝", cls: "b-comprehensive", cardCls: "br-comprehensive", badgeCls: "e-badge-br-comprehensive" },
+      { id: "ملازم وملفات",     label: "ملازم وملفات",     icon: "📄", cls: "b-files",         cardCls: "br-files",         badgeCls: "e-badge-br-files" }
+    ];
+
+    const BRANCH_MAP = Object.fromEntries(BRANCHES.map(b => [b.id, b]));
+
+    function detectBranch(item) {
+      if (item && item.branch && item.branch !== "auto" && BRANCH_MAP[item.branch]) {
+        return item.branch;
+      }
+      const txt = `${(item && item.title) || ""} ${(item && item.file) || ""} ${((item && item.topics) || []).join(" ")} ${(item && item.desc) || ""}`.toLowerCase();
+      if (/(دين|إسلام|اسلام|deen|قرآن|حديث|سيرة نبوية|عقيدة|فقه|توحيد)/.test(txt)) return "التربية الإسلامية";
+      if (/(نحو|nahw|إعراب|اعراب|لازم|متعد|مجرد|مزيد|معتل|ظن|ممنوع|كان وأخواتها|كاد|المشتقات)/.test(txt)) return "النحو";
+      if (/(نص |نصوص|قصيدة|شعر|خاطري|المعالي|ريفنا|وجه الوطن|صناع الغد|دعاء شاعرة|خير جليس|kheirgalees|misr_walkadd|reefna)/.test(txt)) return "النصوص";
+      if (/(استماع|مهد العلم|المتحف|دروس من الحياة|زويل)/.test(txt)) return "الاستماع";
+      if (/(شامل|شاملة|نماذج|نموذج استرشادي|مراجعة نهائية عامة)/.test(txt) && detectContentType(item) === "exam") return "امتحانات شاملة";
+      if (detectContentType(item) !== "exam") return "ملازم وملفات";
+      return "القراءة";
+    }
+
+    function matchesBranchTab(exam, branchTab) {
+      if (!branchTab || branchTab === "الكل") return true;
+      if (branchTab === "ملازم وملفات") return detectContentType(exam) !== "exam";
+      return detectBranch(exam) === branchTab;
+    }
+
     const state = {
       selectedGrade: null,
+      selectedBranch: "الكل",
       query: "",
+      globalQuery: "",
       pendingFileName: "",
       pendingFileText: "",
       pendingFileBase64: "",
@@ -1949,6 +2279,87 @@ let EXAMS = [
       file:  { badge: "📎 ملف للتحميل", badgeClass: "e-badge-doc",  btn: "📥 تحميل الملف الآن ←",       newTab: false, download: true,  defaultCount: "ملف تعليمي" }
     };
 
+    function buildExamCardEl(exam, showGradeBadge = false) {
+      const cType = detectContentType(exam);
+      const meta = TYPE_META[cType] || TYPE_META.exam;
+      const brId = detectBranch(exam);
+      const brMeta = BRANCH_MAP[brId] || BRANCH_MAP["القراءة"];
+      const openedSet = getOpenedSet();
+      const isOpened = openedSet.has(exam.file);
+
+      const topicsHtml = (exam.topics || []).map(t => `<span class="exam-topic">${t}</span>`).join("");
+      const typeBadgeHtml = meta.badge ? `<span class="e-badge ${meta.badgeClass}">${meta.badge}</span>` : "";
+      const branchBadgeHtml = `<span class="e-badge ${brMeta.badgeCls}">${brMeta.icon} ${brMeta.label}</span>`;
+      const openedBadgeHtml = isOpened ? `<span class="e-badge e-badge-opened">✓ تم الفتح</span>` : "";
+      const gradeBadgeHtml = showGradeBadge ? `<span class="e-badge e-badge-grade">${exam.grade}</span>` : "";
+      const safeHref = encodeFilePath(exam.file);
+
+      const card = document.createElement("article");
+      card.className = `exam-card ${brMeta.cardCls}`;
+
+      let actionsHtml = "";
+      if (cType === "pdf") {
+        const pdfUrls = getPdfUrls(exam.file);
+        const dlAttrs = pdfUrls.isExternal ? 'target="_blank" rel="noopener"' : `download="${String(exam.file || "file.pdf").split("/").pop()}"`;
+        actionsHtml = `
+          <div class="exam-actions-row">
+            <button type="button" class="exam-start-link pdf-view-btn">👁️ عرض مباشر</button>
+            <a class="exam-start-link pdf-dl-btn" href="${pdfUrls.downloadUrl}" ${dlAttrs}>⬇ تحميل PDF</a>
+          </div>
+        `;
+      } else {
+        const linkAttrs = [];
+        if (meta.newTab || isExternalUrl(exam.file)) linkAttrs.push('target="_blank" rel="noopener"');
+        if (meta.download && !isExternalUrl(exam.file)) linkAttrs.push('download');
+        actionsHtml = `<a class="exam-start-link" href="${safeHref}" ${linkAttrs.join(" ")}>${meta.btn}</a>`;
+      }
+
+      card.innerHTML = `
+        <div class="exam-badges">
+          ${gradeBadgeHtml}
+          ${branchBadgeHtml}
+          ${typeBadgeHtml}
+          <span class="e-badge e-badge-count">${exam.count || meta.defaultCount}</span>
+          ${openedBadgeHtml}
+        </div>
+        <h4 class="exam-title">${exam.title}</h4>
+        ${exam.desc ? `<p class="exam-desc">${exam.desc}</p>` : ""}
+        ${topicsHtml ? `<div class="exam-topics">${topicsHtml}</div>` : ""}
+        ${actionsHtml}
+      `;
+
+      if (cType === "pdf") {
+        const viewBtn = card.querySelector(".pdf-view-btn");
+        if (viewBtn) viewBtn.addEventListener("click", () => {
+          markItemOpened(exam.file);
+          openPdfViewer(exam.title, exam.file);
+        });
+        const dlLink = card.querySelector(".pdf-dl-btn");
+        if (dlLink) dlLink.addEventListener("click", (ev) => {
+          markItemOpened(exam.file);
+          triggerSmartDownload(exam.file, ev);
+        });
+      } else {
+        const mainLink = card.querySelector(".exam-start-link");
+        if (mainLink) mainLink.addEventListener("click", () => markItemOpened(exam.file));
+      }
+      return card;
+    }
+
+    function selectGrade(gradeId, shouldScroll = true) {
+      if (state.selectedGrade !== gradeId) {
+        state.query = "";
+        state.selectedBranch = "الكل";
+        $("searchInput").value = "";
+      }
+      state.selectedGrade = gradeId;
+      renderGrades();
+      renderExams();
+      if (shouldScroll) {
+        $("examsPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
     function renderGrades() {
       const topEl = $("gradesRowTop");
       const botEl = $("gradesRowBottom");
@@ -1958,12 +2369,14 @@ let EXAMS = [
       GRADES.forEach(g => {
         const items = EXAMS.filter(e => e.grade === g.id);
         const cnt = items.length;
-        const hasNonExam = items.some(e => detectContentType(e) !== "exam");
+        const examCnt = items.filter(e => detectContentType(e) === "exam").length;
+        const fileCnt = cnt - examCnt;
         let countLabel = "قريباً إضافة الاختبارات";
-        if (cnt === 1) {
-          countLabel = hasNonExam ? "ملف واحد متاح الآن" : "اختبار واحد متاح الآن";
-        } else if (cnt > 1) {
-          countLabel = hasNonExam ? `${cnt} اختبارات ومذكرات متاحة` : `${cnt} اختبارات متاحة`;
+        if (cnt > 0) {
+          const parts = [];
+          if (examCnt > 0) parts.push(examCnt === 1 ? "اختبار واحد" : `${examCnt} اختبارات`);
+          if (fileCnt > 0) parts.push(fileCnt === 1 ? "ملزمة واحدة" : `${fileCnt} ملازم وملفات`);
+          countLabel = parts.join(" • ");
         }
         const tagsHtml = g.tags.map(t => `<span class="grade-tag">${t}</span>`).join("");
 
@@ -1982,19 +2395,44 @@ let EXAMS = [
             <button type="button" class="grade-enter-btn">دخول الاختبارات ←</button>
           </div>
         `;
-        card.addEventListener("click", () => {
-          if (state.selectedGrade !== g.id) {
-            state.query = "";
-            $("searchInput").value = "";
-          }
-          state.selectedGrade = g.id;
-          renderGrades();
-          renderExams();
-          $("examsPanel").scrollIntoView({ behavior: "smooth", block: "start" });
-        });
+        card.addEventListener("click", () => selectGrade(g.id, true));
 
         if (g.row === "top") topEl.appendChild(card);
         else botEl.appendChild(card);
+      });
+    }
+
+    function renderQuickGradeBar() {
+      const bar = $("quickGradeBar");
+      bar.innerHTML = "";
+      GRADES.forEach(g => {
+        const cnt = EXAMS.filter(e => e.grade === g.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "qg-btn" + (state.selectedGrade === g.id ? " active" : "");
+        btn.innerHTML = `<span>${g.id}</span><span class="qg-cnt">${cnt}</span>`;
+        btn.addEventListener("click", () => selectGrade(g.id, false));
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderBranchTabs(gradeItems) {
+      const bar = $("branchTabsBar");
+      bar.innerHTML = "";
+      BRANCHES.forEach(br => {
+        const cnt = gradeItems.filter(e => matchesBranchTab(e, br.id)).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = `branch-tab ${br.cls}`;
+        if (state.selectedBranch === br.id) cls += " active";
+        if (cnt === 0 && br.id !== "الكل") cls += " empty-branch";
+        btn.className = cls;
+        btn.innerHTML = `<span>${br.icon} ${br.label}</span><span class="b-cnt">${cnt}</span>`;
+        btn.addEventListener("click", () => {
+          state.selectedBranch = br.id;
+          renderExams();
+        });
+        bar.appendChild(btn);
       });
     }
 
@@ -2007,91 +2445,99 @@ let EXAMS = [
         return;
       }
       panel.classList.remove("hidden");
+      renderQuickGradeBar();
 
       const gradeItems = EXAMS.filter(e => e.grade === state.selectedGrade);
+      renderBranchTabs(gradeItems);
+
+      const examCnt = gradeItems.filter(e => detectContentType(e) === "exam").length;
+      const fileCnt = gradeItems.length - examCnt;
+      const islamicCnt = gradeItems.filter(e => detectBranch(e) === "التربية الإسلامية").length;
+      $("panelStatsStrip").innerHTML = `
+        <span class="panel-stat-chip">الإجمالي: ${gradeItems.length}</span>
+        <span class="panel-stat-chip">اختبارات تفاعلية: ${examCnt}</span>
+        ${islamicCnt > 0 ? `<span class="panel-stat-chip" style="background:#ECFDF5; color:#065F46; border-color:#A7F3D0;">🕌 تربية إسلامية: ${islamicCnt}</span>` : ""}
+        ${fileCnt > 0 ? `<span class="panel-stat-chip">📄 ملازم وملفات: ${fileCnt}</span>` : ""}
+      `;
+
       const q = state.query.trim().toLowerCase();
       const filtered = gradeItems.filter(e => {
+        if (!matchesBranchTab(e, state.selectedBranch)) return false;
         if (q) {
-          const blob = `${e.title} ${e.grade} ${e.desc || ""} ${(e.topics || []).join(" ")}`.toLowerCase();
+          const blob = `${e.title} ${e.grade} ${detectBranch(e)} ${e.desc || ""} ${(e.topics || []).join(" ")}`.toLowerCase();
           if (!blob.includes(q)) return false;
         }
         return true;
       });
 
-      const hasNonExamInGrade = gradeItems.some(e => detectContentType(e) !== "exam");
-      $("panelTitle").textContent = hasNonExamInGrade
-        ? `اختبارات ومذكرات ${state.selectedGrade}`
-        : `اختبارات ${state.selectedGrade}`;
+      $("panelTitle").textContent = state.selectedBranch === "الكل"
+        ? `دروس واختبارات ${state.selectedGrade}`
+        : `${state.selectedBranch} — ${state.selectedGrade}`;
 
       grid.innerHTML = "";
 
       if (filtered.length === 0) {
         const emptyHeading = q
           ? `لا توجد نتائج مطابقة للبحث في ${state.selectedGrade}`
-          : `لا توجد اختبارات مرفوعة لـ ${state.selectedGrade} حتى الآن`;
+          : state.selectedBranch !== "الكل"
+            ? `لا توجد دروس مضافة في قسم «${state.selectedBranch}» لهذا الصف حتى الآن`
+            : `لا توجد اختبارات مرفوعة لـ ${state.selectedGrade} حتى الآن`;
         grid.innerHTML = `
           <div class="empty-box">
             <h3>${emptyHeading}</h3>
-            <p>جارٍ تجهيز وإضافة الاختبارات التفاعلية لهذا الصف قريباً — يمكنك اختيار صف آخر أو التواصل عبر واتساب 01224418718.</p>
+            <p>جارٍ تجهيز وإضافة الاختبارات والمراجعات تباعاً — يمكنك اختيار فرع آخر بالأعلى أو التواصل عبر واتساب 01224418718.</p>
           </div>
         `;
         return;
       }
 
-      filtered.forEach(exam => {
-        const cType = detectContentType(exam);
-        const meta = TYPE_META[cType] || TYPE_META.exam;
-        const topicsHtml = (exam.topics || []).map(t => `<span class="exam-topic">${t}</span>`).join("");
-        const typeBadgeHtml = meta.badge ? `<span class="e-badge ${meta.badgeClass}">${meta.badge}</span>` : "";
-        const safeHref = encodeFilePath(exam.file);
-        const card = document.createElement("article");
-        card.className = "exam-card";
-
-        let actionsHtml = "";
-        if (cType === "pdf") {
-          const pdfUrls = getPdfUrls(exam.file);
-          const dlAttrs = pdfUrls.isExternal ? 'target="_blank" rel="noopener"' : `download="${String(exam.file || "file.pdf").split("/").pop()}"`;
-          actionsHtml = `
-            <div class="exam-actions-row">
-              <button type="button" class="exam-start-link pdf-view-btn">👁️ عرض مباشر</button>
-              <a class="exam-start-link pdf-dl-btn" href="${pdfUrls.downloadUrl}" ${dlAttrs}>⬇ تحميل PDF</a>
-            </div>
-          `;
-        } else {
-          const linkAttrs = [];
-          if (meta.newTab || isExternalUrl(exam.file)) {
-            linkAttrs.push('target="_blank" rel="noopener"');
-          }
-          if (meta.download && !isExternalUrl(exam.file)) {
-            linkAttrs.push('download');
-          }
-          actionsHtml = `<a class="exam-start-link" href="${safeHref}" ${linkAttrs.join(" ")}>${meta.btn}</a>`;
-        }
-
-        card.innerHTML = `
-          <div class="exam-badges">
-            <span class="e-badge e-badge-grade">${exam.grade}</span>
-            ${typeBadgeHtml}
-            <span class="e-badge e-badge-count">${exam.count || meta.defaultCount}</span>
-          </div>
-          <h4 class="exam-title">${exam.title}</h4>
-          ${exam.desc ? `<p class="exam-desc">${exam.desc}</p>` : ""}
-          ${topicsHtml ? `<div class="exam-topics">${topicsHtml}</div>` : ""}
-          ${actionsHtml}
-        `;
-
-        if (cType === "pdf") {
-          const viewBtn = card.querySelector(".pdf-view-btn");
-          if (viewBtn) viewBtn.addEventListener("click", () => openPdfViewer(exam.title, exam.file));
-          const dlLink = card.querySelector(".pdf-dl-btn");
-          if (dlLink) dlLink.addEventListener("click", (ev) => triggerSmartDownload(exam.file, ev));
-        }
-        grid.appendChild(card);
-      });
+      filtered.forEach(exam => grid.appendChild(buildExamCardEl(exam, false)));
     }
+
+    function renderGlobalSearch() {
+      const q = state.globalQuery.trim().toLowerCase();
+      const panel = $("globalResultsPanel");
+      const grid = $("globalResultsGrid");
+      $("globalSearchClear").classList.toggle("hidden", !q);
+      if (!q) {
+        panel.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+      const matches = EXAMS.filter(e => {
+        const blob = `${e.title} ${e.grade} ${detectBranch(e)} ${e.desc || ""} ${(e.topics || []).join(" ")}`.toLowerCase();
+        return blob.includes(q);
+      });
+      $("globalResultsTitle").textContent = `نتائج البحث الشامل عن «${state.globalQuery.trim()}» (${matches.length})`;
+      grid.innerHTML = "";
+      if (matches.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-box">
+            <h3>لا توجد دروس مطابقة لكلمة «${state.globalQuery.trim()}»</h3>
+            <p>جرّب البحث بكلمة أقصر مثل: نحو، قراءة، دين، الصداقة، أو اختر صفك الدراسي بالأسفل.</p>
+          </div>
+        `;
+      } else {
+        matches.forEach(exam => grid.appendChild(buildExamCardEl(exam, true)));
+      }
+      panel.classList.remove("hidden");
+    }
+
+    $("globalSearchInput").addEventListener("input", (e) => {
+      state.globalQuery = e.target.value;
+      renderGlobalSearch();
+    });
+    const clearGlobalSearch = () => {
+      state.globalQuery = "";
+      $("globalSearchInput").value = "";
+      renderGlobalSearch();
+    };
+    $("globalSearchClear").addEventListener("click", clearGlobalSearch);
+    $("closeGlobalResultsBtn").addEventListener("click", clearGlobalSearch);
 
     $("showAllGradesBtn").addEventListener("click", () => {
       state.selectedGrade = null;
+      state.selectedBranch = "الكل";
       state.query = "";
       $("searchInput").value = "";
       renderGrades();
@@ -2240,11 +2686,11 @@ let EXAMS = [
 
     function buildCleanLocalIndexHtml() {
       const clone = document.documentElement.cloneNode(true);
-      ["gradesRowTop", "gradesRowBottom", "examsGrid", "adminList"].forEach(id => {
+      ["gradesRowTop", "gradesRowBottom", "quickGradeBar", "branchTabsBar", "panelStatsStrip", "examsGrid", "globalResultsGrid", "adminList"].forEach(id => {
         const el = clone.querySelector("#" + id);
         if (el) el.innerHTML = "";
       });
-      ["examsPanel", "adminModal", "pdfModal", "adminStatus", "selectedFileChip", "ghDisconnectBtn"].forEach(id => {
+      ["examsPanel", "globalResultsPanel", "globalSearchClear", "adminModal", "pdfModal", "adminStatus", "selectedFileChip", "ghDisconnectBtn"].forEach(id => {
         const el = clone.querySelector("#" + id);
         if (el) el.classList.add("hidden");
       });
@@ -2254,6 +2700,8 @@ let EXAMS = [
       if (ghSetup) ghSetup.classList.remove("hidden");
       const sInput = clone.querySelector("#searchInput");
       if (sInput) sInput.setAttribute("value", "");
+      const gInput = clone.querySelector("#globalSearchInput");
+      if (gInput) gInput.setAttribute("value", "");
       const tInput = clone.querySelector("#ghTokenInput");
       if (tInput) tInput.setAttribute("value", "");
       const avatarEl = clone.querySelector("#teacherAvatar");
@@ -2408,6 +2856,9 @@ let EXAMS = [
           $("fTitle").value = autoTitle;
         }
         autoDetectGradeFromText((autoTitle || "") + " " + safeName);
+        if ($("fBranch")) {
+          $("fBranch").value = detectBranch({ title: autoTitle || "", file: safeName, type: detectedType });
+        }
         setStatus(`تمت قراءة الملف ${safeName} (${sizeStr}) — راجع البيانات واضغط زر النشر.`, "ok");
       };
 
@@ -2501,24 +2952,83 @@ let EXAMS = [
     // ===== Render Admin List & Direct Delete =====
     function renderAdminList() {
       const list = $("adminList");
+      const filterGrade = $("adminGradeFilter") ? $("adminGradeFilter").value : "all";
       list.innerHTML = "";
-      if (EXAMS.length === 0) {
-        list.innerHTML = '<div style="color:var(--muted); font-size:0.9rem;">لا توجد اختبارات أو ملفات مسجلة بعد.</div>';
+      const visiblePairs = EXAMS.map((ex, idx) => ({ ex, idx }))
+        .filter(({ ex }) => filterGrade === "all" || ex.grade === filterGrade);
+
+      if ($("adminTotalBadge")) {
+        $("adminTotalBadge").textContent = `المعروض: ${visiblePairs.length} من ${EXAMS.length}`;
+      }
+      if (visiblePairs.length === 0) {
+        list.innerHTML = '<div style="color:var(--muted); font-size:0.9rem;">لا توجد اختبارات أو ملفات في هذا التصنيف.</div>';
         return;
       }
-      EXAMS.forEach((ex, idx) => {
+
+      const syncOrderChange = async (msg) => {
+        renderAdminList();
+        renderGrades();
+        renderExams();
+        renderGlobalSearch();
+        if (getToken()) {
+          try {
+            setStatus("جاري حفظ الترتيب الجديد على GitHub...");
+            await syncIndexHtmlToGitHub(msg);
+            setStatus("✓ تم تحديث الترتيب على المنصة بنجاح!", "ok");
+          } catch (err) {
+            setStatus("✕ تعذّر حفظ الترتيب على GitHub: " + err.message, "err");
+          }
+        }
+      };
+
+      visiblePairs.forEach(({ ex, idx }, vIdx) => {
         const cType = detectContentType(ex);
         const meta = TYPE_META[cType] || TYPE_META.exam;
+        const brId = detectBranch(ex);
+        const brMeta = BRANCH_MAP[brId] || BRANCH_MAP["القراءة"];
         const typeTag = meta.badge ? ` • ${meta.badge}` : "";
         const row = document.createElement("div");
         row.className = "admin-item";
         row.innerHTML = `
           <div>
-            <div class="admin-item-info">${idx + 1}. ${ex.title} (${ex.grade}${typeTag})</div>
+            <div class="admin-item-info">${idx + 1}. ${ex.title} <span style="color:var(--teal); font-size:0.8rem;">(${ex.grade} • ${brMeta.icon} ${brMeta.label}${typeTag})</span></div>
             <div class="admin-item-file">${ex.file}</div>
           </div>
-          <button type="button" class="btn-del">حذف</button>
+          <div class="admin-item-actions">
+            <button type="button" class="btn-mini up-btn" title="نقل للأعلى" ${vIdx === 0 ? "disabled" : ""}>▲</button>
+            <button type="button" class="btn-mini dn-btn" title="نقل للأسفل" ${vIdx === visiblePairs.length - 1 ? "disabled" : ""}>▼</button>
+            <button type="button" class="btn-mini edit-btn">تعديل</button>
+            <button type="button" class="btn-del">حذف</button>
+          </div>
         `;
+
+        row.querySelector(".up-btn").addEventListener("click", () => {
+          if (vIdx === 0) return;
+          const prevIdx = visiblePairs[vIdx - 1].idx;
+          [EXAMS[prevIdx], EXAMS[idx]] = [EXAMS[idx], EXAMS[prevIdx]];
+          syncOrderChange(`إعادة ترتيب: ${ex.title}`);
+        });
+
+        row.querySelector(".dn-btn").addEventListener("click", () => {
+          if (vIdx >= visiblePairs.length - 1) return;
+          const nextIdx = visiblePairs[vIdx + 1].idx;
+          [EXAMS[nextIdx], EXAMS[idx]] = [EXAMS[idx], EXAMS[nextIdx]];
+          syncOrderChange(`إعادة ترتيب: ${ex.title}`);
+        });
+
+        row.querySelector(".edit-btn").addEventListener("click", () => {
+          $("fTitle").value = ex.title || "";
+          $("fGrade").value = ex.grade || "الصف الأول الإعدادي";
+          if ($("fBranch")) $("fBranch").value = ex.branch || detectBranch(ex);
+          $("fType").value = ex.type || "auto";
+          $("fCount").value = ex.count || "";
+          $("fFile").value = ex.file || "";
+          $("fTopics").value = (ex.topics || []).join("، ");
+          $("fDesc").value = ex.desc || "";
+          setStatus(`جاري تعديل «${ex.title}» — عدّل البيانات بالأعلى ثم اضغط زر النشر لحفظ التعديل.`, "ok");
+          $("fTitle").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
         const delBtn = row.querySelector(".btn-del");
         delBtn.addEventListener("click", async () => {
           if (!confirm(`هل تريد حذف «${ex.title}» من المنصة؟`)) return;
@@ -2526,6 +3036,7 @@ let EXAMS = [
           renderAdminList();
           renderGrades();
           renderExams();
+          renderGlobalSearch();
 
           if (getToken()) {
             delBtn.disabled = true;
@@ -2541,17 +3052,23 @@ let EXAMS = [
               renderAdminList();
               renderGrades();
               renderExams();
+              renderGlobalSearch();
               setStatus("✕ تعذر الحذف على GitHub: " + err.message, "err");
+            } finally {
+              delBtn.disabled = false;
             }
           } else {
-            setStatus("تم الحذف محلياً — اربط مفتاح GitHub للحذف المباشر أو حمّل ملف index.html المحدّث.");
+            setStatus("تم الحذف من المعاينة. اربط مفتاح GitHub للحذف المباشر أو حمّل index.html المحدّث.");
           }
         });
         list.appendChild(row);
       });
     }
 
-    // ===== Add & Direct Publish (HTML, Binary Files, or External Links) =====
+    if ($("adminGradeFilter")) {
+      $("adminGradeFilter").addEventListener("change", renderAdminList);
+    }
+
     $("addExamBtn").addEventListener("click", async () => {
       const title = $("fTitle").value.trim();
       const grade = $("fGrade").value;
@@ -2571,8 +3088,10 @@ let EXAMS = [
         return;
       }
 
+      const chosenBranch = $("fBranch") ? $("fBranch").value : "auto";
       const newEntry = { title, grade, count, desc, topics, file };
       if (finalType !== "exam") newEntry.type = finalType;
+      newEntry.branch = (chosenBranch && chosenBranch !== "auto") ? chosenBranch : detectBranch(newEntry);
 
       const existingIdx = EXAMS.findIndex(e => e.file === file);
       const backup = JSON.parse(JSON.stringify(EXAMS));
@@ -2598,6 +3117,7 @@ let EXAMS = [
           $("fTitle").value = "";
           $("fFile").value = "";
           $("fType").value = "auto";
+          if ($("fBranch")) $("fBranch").value = "auto";
           $("fCount").value = "50 سؤالاً";
           $("fDesc").value = "";
           $("fTopics").value = "";
@@ -2619,6 +3139,7 @@ let EXAMS = [
         $("fTitle").value = "";
         $("fFile").value = "";
         $("fType").value = "auto";
+          if ($("fBranch")) $("fBranch").value = "auto";
         $("fCount").value = "50 سؤالاً";
         $("fDesc").value = "";
         $("fTopics").value = "";
