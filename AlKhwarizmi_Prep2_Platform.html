@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار درس عندما يصبح العلم رسالة (الخوارزمي) (40 سؤالاً) | الصف الثاني الإعدادي — منصة الأستاذ محمود مطر</title>
+  <style>
+    :root {
+      --primary: #0D223D;
+      --primary-dark: #081629;
+      --primary-mid: #15345B;
+      --teal: #0F766E;
+      --teal-light: #E6F4F1;
+      --gold: #D4A137;
+      --gold-light: #FDF6E7;
+      --bg: #F3F6FA;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #DCE4EE;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(13, 34, 61, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Segoe UI", "Cairo", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== Compact Sticky Topbar ===== */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 10px 16px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-badge {
+      background: var(--gold);
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .brand-title { font-size: 0.98rem; font-weight: 800; line-height: 1.3; }
+    .brand-sub { font-size: 0.76rem; color: #CBD5E1; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .back-platform-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #16A34A 0%, #0F766E 100%);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid rgba(134, 239, 172, 0.5);
+      white-space: nowrap;
+    }
+    .back-platform-btn:hover { filter: brightness(1.08); }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pill.timer-warn {
+      background: #DC2626;
+      border-color: #FCA5A5;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+    /* ===== Container ===== */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 18px auto;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-mid); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover:not(:disabled) { background: #0B5E58; }
+    .btn-gold { background: var(--gold); color: var(--primary-dark); }
+    .btn-gold:hover:not(:disabled) { background: #C2912B; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); background: #F8FAFC; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+
+    /* ===== Start Screen ===== */
+    .hero-card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 22px 18px 20px;
+      text-align: center;
+    }
+    .hero-banner h1 { font-size: clamp(1.25rem, 2.8vw, 1.7rem); font-weight: 900; margin-bottom: 5px; }
+    .hero-banner p { color: #CBD5E1; font-size: 0.88rem; }
+    .hero-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .hero-chip {
+      background: rgba(212, 161, 55, 0.2);
+      border: 1px solid rgba(212, 161, 55, 0.55);
+      color: #FDE68A;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .hero-body {
+      padding: 20px 18px;
+      display: grid;
+      gap: 16px;
+    }
+    .field-label {
+      display: block;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .choice-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+    .choice-card:hover { border-color: #94A3B8; background: #F8FAFC; }
+    .choice-card.active {
+      border-color: var(--teal);
+      background: var(--teal-light);
+    }
+    .choice-card-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #8A6110;
+      margin-bottom: 4px;
+    }
+    .choice-card-title { font-weight: 900; color: var(--primary); font-size: 0.94rem; margin-bottom: 2px; }
+    .choice-card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+    .filters-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      background: #F8FAFC;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #F8FAFC;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .toggles-group { display: flex; flex-wrap: wrap; gap: 14px; }
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .toggle-item input { width: 17px; height: 17px; accent-color: var(--teal); }
+    .pool-preview {
+      background: var(--primary);
+      color: #FDE68A;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .start-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .start-actions .btn-start { min-width: 230px; padding: 12px 26px; font-size: 1rem; }
+
+    .signature-strip {
+      text-align: center;
+      padding: 11px;
+      background: var(--gold-light);
+      border-top: 1px solid #F1DFB5;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    /* ===== Exam Layout ===== */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 275px;
+      gap: 16px;
+      align-items: start;
+    }
+    .mobile-map-btn { display: none; }
+
+    .progress-wrap {
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 9px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #14B8A6);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .progress-text { font-size: 0.82rem; font-weight: 800; color: var(--primary); white-space: nowrap; }
+
+    .question-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      padding: 18px;
+    }
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .badge-primary { background: var(--primary); color: #fff; }
+    .badge-teal { background: var(--teal-light); color: var(--teal); }
+    .badge-gold { background: var(--gold-light); color: #8A6110; }
+
+    .flag-btn {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .flag-btn.flagged { background: var(--warn-bg); border-color: #F59E0B; color: var(--warn); }
+
+    /* Reading Passage Box (Used in Alsadaqa) */
+    .passage-box {
+      background: #FFFDF7;
+      border: 1.5px solid #E5CFA0;
+      border-right: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .passage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .passage-label { font-size: 0.8rem; font-weight: 800; color: #8A6110; }
+    .passage-toggle {
+      background: none;
+      border: none;
+      color: var(--teal);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .passage-text {
+      font-size: 0.94rem;
+      line-height: 1.82;
+      color: #1E293B;
+      text-align: justify;
+    }
+
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      line-height: 1.68;
+    }
+
+    .options-list { display: grid; gap: 9px; }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      background: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .option-item:hover { border-color: #94A3B8; background: #F8FAFC; }
+    .option-item.selected { border-color: var(--primary); background: #EFF6FF; color: var(--primary-dark); }
+    .option-item.correct { border-color: var(--success); background: var(--success-bg); color: #14532D; }
+    .option-item.wrong { border-color: var(--danger); background: var(--danger-bg); color: #7F1D1D; }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: #fff;
+      color: var(--muted);
+    }
+    .option-item.selected .option-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .option-item.correct .option-letter { background: var(--success); border-color: var(--success); color: #fff; }
+    .option-item.wrong .option-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .instant-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border-right: 4px solid var(--teal);
+      background: #F8FAFC;
+    }
+    .instant-feedback.is-correct { background: var(--success-bg); border-right-color: var(--success); }
+    .instant-feedback.is-wrong { background: var(--danger-bg); border-right-color: var(--danger); }
+    .instant-feedback-title { font-weight: 900; margin-bottom: 4px; font-size: 0.92rem; }
+    .instant-feedback-reason { font-size: 0.88rem; color: #1E293B; line-height: 1.6; }
+
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== Navigator Sidebar / Mobile Modal ===== */
+    .nav-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      padding: 15px;
+      position: sticky;
+      top: 76px;
+    }
+    .nav-title {
+      font-weight: 900;
+      color: var(--primary);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-close-mobile { display: none; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-dot {
+      height: 35px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-dot.current { border: 2.5px solid var(--primary); background: #EFF6FF; }
+    .nav-dot.answered { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .nav-dot.practice-correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .nav-dot.practice-wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .nav-dot.flagged::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 1px solid #fff;
+    }
+    .nav-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* ===== Results Dashboard ===== */
+    .results-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .score-ring {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: conic-gradient(var(--gold) 0deg, var(--gold) var(--deg, 0deg), rgba(255,255,255,0.16) var(--deg, 0deg));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px;
+    }
+    .score-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--primary-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-pct { font-size: 1.7rem; font-weight: 900; color: #fff; line-height: 1.1; }
+    .score-sub { font-size: 0.78rem; color: var(--gold); font-weight: 800; margin-top: 2px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .kpi-box {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+    .kpi-val { font-size: 1.1rem; font-weight: 900; }
+    .kpi-lbl { font-size: 0.74rem; color: #CBD5E1; }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .panel-title { font-size: 1rem; font-weight: 900; color: var(--primary); margin-bottom: 12px; }
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .bar-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .bar-bg { height: 9px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .filter-tab {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .review-list { display: grid; gap: 12px; }
+    .review-card {
+      border: 1.5px solid var(--border);
+      border-right-width: 5px;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+    }
+    .review-card.status-correct { border-right-color: var(--success); }
+    .review-card.status-wrong { border-right-color: var(--danger); }
+    .review-card.status-skipped { border-right-color: #F59E0B; }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .status-pill { padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+    .status-pill.correct { background: var(--success-bg); color: var(--success); }
+    .status-pill.wrong { background: var(--danger-bg); color: var(--danger); }
+    .status-pill.skipped { background: var(--warn-bg); color: var(--warn); }
+
+    .review-passage {
+      font-size: 0.82rem;
+      color: #475569;
+      background: #FFFDF7;
+      border-right: 3px solid var(--gold);
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .review-q { font-size: 0.96rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 8px; }
+    .review-answers { display: grid; gap: 5px; margin-bottom: 8px; font-size: 0.86rem; }
+    .ans-line { padding: 6px 10px; border-radius: 8px; font-weight: 700; }
+    .ans-line.user-wrong { background: var(--danger-bg); color: #7F1D1D; }
+    .ans-line.user-correct { background: var(--success-bg); color: #14532D; }
+    .ans-line.right-ans { background: #ECFDF5; color: #065F46; border: 1px dashed #6EE7B7; }
+    .review-reason {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+    .review-reason strong { color: var(--primary); }
+
+    .footer {
+      text-align: center;
+      padding: 13px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      margin-top: auto;
+    }
+    .footer strong { color: var(--primary); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 41, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 250;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.12rem; }
+    .modal-box p { color: var(--muted); margin-bottom: 18px; font-size: 0.9rem; }
+    .modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    /* ===== Mobile Optimizations (Phones <= 860px) ===== */
+    @media (max-width: 860px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .mobile-map-btn { display: inline-flex; }
+      .nav-card {
+        display: none;
+        position: fixed;
+        inset: 0;
+        top: 0;
+        z-index: 220;
+        border-radius: 0;
+        border: none;
+        padding: 18px 16px;
+        overflow-y: auto;
+      }
+      .nav-card.mobile-open { display: block; }
+      .nav-close-mobile { display: inline-flex; }
+      .nav-grid { max-height: none; grid-template-columns: repeat(6, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 8px 12px; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 0.88rem; }
+      .brand-badge { font-size: 0.72rem; padding: 3px 8px; }
+      .back-platform-btn { padding: 5px 10px; font-size: 0.76rem; }
+      .pill { font-size: 0.74rem; padding: 4px 9px; }
+      .container { margin: 12px auto; padding: 0 10px; }
+      .hero-banner { padding: 16px 14px; }
+      .hero-body { padding: 14px 13px; gap: 13px; }
+      .option-grid { grid-template-columns: 1fr; }
+      .question-card { padding: 14px 13px; }
+      .q-text { font-size: 0.98rem; }
+      .option-item { padding: 11px 11px; font-size: 0.88rem; }
+      .results-header { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 16px; }
+      .panel { padding: 14px; }
+      .action-bar .btn { flex: 1 1 46%; font-size: 0.82rem; padding: 9px 10px; }
+    }
+
+    @media print {
+      .topbar, .action-bar, .filter-tabs, .btn, .nav-card { display: none !important; }
+      body { background: #fff; color: #000; }
+      .results-header { background: #fff; color: #000; border: 2px solid #0D223D; box-shadow: none; }
+      .results-header p, .kpi-lbl { color: #334155 !important; }
+      .kpi-box { border: 1px solid #CBD5E1; background: #F8FAFC; }
+      .kpi-val { color: #081629 !important; }
+      .score-ring-inner { background: #fff; border: 2px solid #0D223D; }
+      .score-pct, .score-sub { color: #081629 !important; }
+      .panel, .review-card { box-shadow: none; break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">2 إعدادي</div>
+        <div>
+          <div class="brand-title">اختبار درس الخوارزمي (40 سؤالاً)</div>
+          <div class="brand-sub">منصة الأستاذ محمود مطر التعليمية • نسخة الهاتف والكمبيوتر</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="back-platform-btn" href="index.html">🏠 العودة للمنصة</a>
+        <div class="pill hidden" id="answeredPill">0 / 40</div>
+        <div class="pill hidden" id="timerPill">40:00</div>
+        <button class="btn btn-gold btn-sm hidden" id="topSubmitBtn">تسليم</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="startScreen">
+      <div class="hero-card">
+        <div class="hero-banner">
+          <h1>اختبار تفاعلي — درس عندما يصبح العلم رسالة (الخوارزمي) (الصف الثاني الإعدادي)</h1>
+          <p>إعداد الأستاذ محمود مطر • 4 فقرات كاملة شاملة أسئلة كتاب المدرسة والتقييمات والنماذج الاسترشادية</p>
+          <div class="hero-chips">
+            <span class="hero-chip">40 سؤالاً موضوعياً</span>
+            <span class="hero-chip">4 فقرات كاملة</span>
+            <span class="hero-chip">الفقرة كاملة أمام كل سؤال</span>
+            <span class="hero-chip">تصحيح وتعليل فوري</span>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div>
+            <label class="field-label" for="studentName">اسم الطالب / الطالبة (يظهر في تقرير النتيجة):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="اكتب اسمك هنا..." />
+          </div>
+
+          <div>
+            <span class="field-label">1) اختر نطاق الاختبار:</span>
+            <div class="option-grid" id="scopeSelector">
+              <div class="choice-card active" data-scope="all">
+                <span class="choice-card-tag">الأشمل للمراجعة</span>
+                <div class="choice-card-title">الاختبار الشامل (كل الفقرات)</div>
+                <div class="choice-card-desc">جميع الأسئلة الـ 40 من فقرات الدرس الأربع</div>
+              </div>
+              <div class="choice-card" data-scope="quick20">
+                <span class="choice-card-tag">اختبار سريع</span>
+                <div class="choice-card-title">اختبار متوازن (20 سؤالاً)</div>
+                <div class="choice-card-desc">5 أسئلة عشوائية من كل فقرة من فقرات الدرس</div>
+              </div>
+              <div class="choice-card" data-scope="single">
+                <span class="choice-card-tag">فقرة محددة</span>
+                <div class="choice-card-title">التدرب على فقرة واحدة</div>
+                <div class="choice-card-desc">اختر فقرة محددة من الفقرات الأربع (10 أسئلة لكل فقرة)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filters-box">
+            <div id="modelFilterWrap" class="hidden">
+              <label class="field-label" for="modelFilter">اختر الفقرة:</label>
+              <select id="modelFilter" class="select-input">
+                <option value="1">الفقرة الأولى: نشأة الخوارزمي ودار الحكمة — 10 أسئلة</option>
+                <option value="2">الفقرة الثانية: كتاب الجبر والمقابلة — 10 أسئلة</option>
+                <option value="3">الفقرة الثالثة: الخوارزميات والذكاء الاصطناعي — 10 أسئلة</option>
+                <option value="4">الفقرة الرابعة: العلم والأخلاق (سلاح ذو حدين) — 10 أسئلة</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="typeFilter">نوع الأسئلة:</label>
+              <select id="typeFilter" class="select-input">
+                <option value="all">الكل (اختيار من متعدد + صواب وخطأ)</option>
+                <option value="mcq">اختيار من متعدد فقط (36 سؤالاً)</option>
+                <option value="tf">صواب وخطأ فقط (4 أسئلة)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="skillFilter">المهارة المستهدفة:</label>
+              <select id="skillFilter" class="select-input">
+                <option value="all">جميع المهارات</option>
+                <option value="اللغويات والمفردات">اللغويات والمفردات</option>
+                <option value="الفهم والاستيعاب">الفهم والاستيعاب</option>
+                <option value="التذوق البلاغي والدلالات">التذوق البلاغي والدلالات</option>
+                <option value="التطبيقات النحوية والإملائية">التطبيقات النحوية والإملائية</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">2) اختر نظام الاختبار:</span>
+            <div class="option-grid" id="modeSelector">
+              <div class="choice-card active" data-mode="practice">
+                <span class="choice-card-tag">الأفضل للمذاكرة</span>
+                <div class="choice-card-title">وضع التدريب والتعليل الفوري</div>
+                <div class="choice-card-desc">تظهر الإجابة الصحيحة والتعليل مباشرة فور اختيارك لكل سؤال.</div>
+              </div>
+              <div class="choice-card" data-mode="exam">
+                <span class="choice-card-tag">اختبار تقييمي</span>
+                <div class="choice-card-title">وضع محاكي الامتحان الرسمي</div>
+                <div class="choice-card-desc">تُجيب عن جميع الأسئلة أولاً ثم تظهر الدرجة والتقرير الكامل بعد التسليم.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="toggles-row">
+            <div class="toggles-group">
+              <label class="toggle-item">
+                <input type="checkbox" id="enableTimer" checked />
+                تفعيل المؤقت الزمني
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="shuffleQuestions" />
+                خلط ترتيب الأسئلة عشوائياً
+              </label>
+            </div>
+            <div class="pool-preview" id="poolPreview">جاهز للتشغيل: 40 سؤالاً</div>
+          </div>
+
+          <div class="start-actions">
+            <button class="btn btn-teal btn-start" id="startExamBtn">ابدأ الاختبار الآن ←</button>
+          </div>
+        </div>
+
+        <div class="signature-strip">
+          منصة الأستاذ محمود مطر التعليمية • سلسلة التفوق في اللغة العربية
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EXAM SCREEN ==================== -->
+    <section id="examScreen" class="hidden">
+      <div class="progress-wrap">
+        <span class="progress-text" id="progressLabel">سؤال 1 من 40</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+        <span class="progress-text" id="progressPct">0%</span>
+        <button class="btn btn-outline btn-sm mobile-map-btn" id="openMobileMapBtn">الخريطة</button>
+      </div>
+
+      <div class="exam-layout">
+        <div>
+          <div class="question-card">
+            <div class="q-header">
+              <div class="q-badges">
+                <span class="badge badge-primary" id="qNumBadge">السؤال 1</span>
+                <span class="badge badge-gold" id="qModelBadge">الفقرة (1)</span>
+                <span class="badge badge-teal" id="qSkillBadge">الفهم والاستيعاب</span>
+              </div>
+              <button class="flag-btn" id="flagBtn">⚑ تمييز للمراجعة</button>
+            </div>
+
+            <div class="passage-box">
+              <div class="passage-head">
+                <span class="passage-label">اقرأ الفقرة التالية من درس الخوارزمي ثم أجب:</span>
+                <button class="passage-toggle" id="togglePassageBtn">إخفاء الفقرة</button>
+              </div>
+              <div class="passage-text" id="passageText"></div>
+            </div>
+
+            <div class="q-text" id="qText"></div>
+            <div class="options-list" id="optionsList"></div>
+
+            <div class="instant-feedback hidden" id="instantFeedback">
+              <div class="instant-feedback-title" id="instantFeedbackTitle"></div>
+              <div class="instant-feedback-reason" id="instantFeedbackReason"></div>
+            </div>
+
+            <div class="q-footer">
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" id="prevBtn">→ السابق</button>
+                <button class="btn btn-outline btn-sm" id="clearChoiceBtn">مسح الاختيار</button>
+              </div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="nextBtn">التالي ←</button>
+                <button class="btn btn-gold btn-sm hidden" id="finishBtn">إنهاء وتسليم ✓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="nav-card" id="navCard">
+          <div class="nav-title">
+            <span>خريطة الأسئلة</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="navSummary" style="font-size:0.8rem; color:var(--muted);">0 / 40</span>
+              <button class="btn btn-outline btn-sm nav-close-mobile" id="closeMobileMapBtn">إغلاق ✕</button>
+            </div>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div class="nav-legend">
+            <div class="legend-item"><span class="swatch" style="background:var(--teal);"></span> مُجاب</div>
+            <div class="legend-item"><span class="swatch" style="background:#F8FAFC; border:1px solid #CBD5E1;"></span> غير مُجاب</div>
+            <div class="legend-item"><span class="swatch" style="background:#F59E0B;"></span> مميّز للمراجعة</div>
+            <div class="legend-item"><span class="swatch" style="background:#EFF6FF; border:2px solid var(--primary);"></span> السؤال الحالي</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="resultsScreen" class="hidden">
+      <div class="results-header">
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring-inner">
+            <div class="score-pct" id="resPct">0%</div>
+            <div class="score-sub" id="resGrade">تقدير</div>
+          </div>
+        </div>
+        <div style="width:100%;">
+          <h2 style="font-size:1.3rem; margin-bottom:4px;">تقرير نتيجة اختبار درس الخوارزمي</h2>
+          <p id="resStudentMeta" style="color:#CBD5E1; font-size:0.85rem;"></p>
+          <p id="resMotivation" style="color:#FDE68A; font-size:0.88rem; font-weight:800; margin-top:4px;"></p>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiCorrect" style="color:#4ADE80;">0</div>
+              <div class="kpi-lbl">إجابات صحيحة</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiWrong" style="color:#F87171;">0</div>
+              <div class="kpi-lbl">إجابات خاطئة</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiSkipped" style="color:#FBBF24;">0</div>
+              <div class="kpi-lbl">بدون إجابة</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiScore" style="color:#FDE68A;">0 / 40</div>
+              <div class="kpi-lbl">الدرجة الإجمالية</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiTime">00:00</div>
+              <div class="kpi-lbl">الزمن المستغرق</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn btn-danger hidden" id="retryWrongBtn">التدرب على الأخطاء فقط</button>
+        <button class="btn btn-teal" id="restartSameBtn">إعادة نفس الاختبار</button>
+        <button class="btn btn-primary" id="backHomeBtn">تغيير الإعدادات</button>
+        <a class="btn btn-gold" href="index.html">🏠 العودة للمنصة الرئيسية</a>
+        <button class="btn btn-outline" onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">تحليل الأداء حسب المهارات اللغوية</div>
+        <div class="analytics-grid" id="skillBars"></div>
+      </div>
+
+      <div class="panel" id="modelAnalyticsPanel">
+        <div class="panel-title">تحليل الأداء حسب فقرات الدرس</div>
+        <div class="analytics-grid" id="modelBars"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">التغذية الراجعة التفصيلية والإجابات النموذجية مع التعليل</div>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="wrong">الأخطاء والمتروكة فقط</button>
+          <button class="filter-tab" data-filter="all">جميع الأسئلة</button>
+          <button class="filter-tab" data-filter="correct">الإجابات الصحيحة</button>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • اختبار درس عندما يصبح العلم رسالة (الخوارزمي) — الصف الثاني الإعدادي
+  </footer>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal-box">
+      <h3>تأكيد تسليم الاختبار</h3>
+      <p id="confirmModalText"></p>
+      <div class="modal-actions">
+        <button class="btn btn-teal" id="confirmSubmitYes">نعم، اعرض النتيجة</button>
+        <button class="btn btn-outline" id="confirmSubmitNo">رجوع للمراجعة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASSAGES = {"1": "«أنجبت حضارتنا الإسلامية شخصيات عظيمة، من بينها عالم نسج بعقله الوقّاد أعظم نظريات الرياضيات وأسّس علم الجبر، وكان له في علوم الفلك والحساب أثر لا يزول... إنه الخوارزمي، الرجل الذي علّم العالم كيف يفكر بالأرقام، وكيف تتحول الفكرة إلى علم، والعلم إلى نهضة، والنهضة إلى تاريخ. وُلد الخوارزمي في بيت أحب العلم، وتعلّق بالمعرفة، وانتقلت عائلته إلى بغداد، وهناك أنجز الخوارزمي معظم أبحاثه في دار الحكمة، وقد عيّنه الخليفة المأمون على رأس خزانة كتبه، وعهد إليه بجمع الكتب اليونانية وترجمتها، كما درس الخوارزمي الرياضيات والجغرافيا والفلك والتاريخ، إضافة إلى إحاطته بالمعارف اليونانية والهندية».", "2": "«أبدع الخوارزمي في مجالات متعددة ومتنوعة، لكنه خلّد اسمه في تاريخ العلم بكتابه الشهير (الكتاب المختصر في حساب الجبر والمقابلة) الذي يُعد أول مؤلّف شامل في علم الجبر، وفيه وضع قواعد لحل المعادلات الخطية والتربيعية، واستخرج طرقًا جديدة لحساب المساحات والأطوال».", "3": "«وقد اشتُق من اسمه مصطلح (Algorithm) أي: الخوارزمية، وهي الأساس الذي بُنيت عليه علوم الحاسوب الحديثة؛ وهناك علاقة وثيقة بين الخوارزمي والذكاء الاصطناعي حيث إن الخوارزميات التي طوّرها الخوارزمي تُعد الأساس في بناء أنظمة الذكاء الاصطناعي؛ وذلك لأن الخوارزميات تمكّن الآلات من التعلم واتخاذ القرارات، وتحليل البيانات، وحل المشكلات».", "4": "«فأغمض عينيك لحظة، وتخيّل عالمنا الآن بلا خوارزميات، بلا جبر... كيف كانت ستسير العقول؟! إن العلم لا يثمر ما لم يُغذَّ بالأخلاق، ولا يثمر عقل لم يُروَ بالقيم، فالعلم كالسيف، إن وُضع في يد مصلح رفع به أمة، وإن وُضع في يد مخرّب أهلك به شعوبًا. واليوم، ونحن نعيش في عصر الذكاء الاصطناعي ندرك أن المسار الذي بدأه الخوارزمي قد يصل بنا إلى الخير إن اخترنا درب النور، أو إلى الشر إن اتبعنا درب الطغيان»."};
+    const ALL_QUESTIONS = [{"model": 1, "type": "mcq", "skill": "اللغويات والمفردات", "q": "(ك. التقييمات) معنى «الوقّاد» ومضاده؟ ومعنى «نسج»؟ ومعنى «عهد إليه» ومضاده:", "options": ["المتغير × الثابت • وهب • نسي × تذكر", "الذكي المفكر × البليد • وضع • أوكل وأسند إليه × أعفاه", "الهادئ × السريع • ترك • منع × أعطى", "الصغير × الكبير • سلب • أخذ × ترك"], "ans": 1, "reason": "«الوقاد»: الذكي المفكر (× البليد)، و«نسج»: وضع، و«عهد إليه»: أوكل إليه (× أعفاه).", "id": 1}, {"model": 1, "type": "mcq", "skill": "اللغويات والمفردات", "q": "(ك. التقييمات) مرادف «إحاطته»؟ ومضاد «يزول»؟ ومفرد «نظريات» على الترتيب:", "options": ["ابتعاده • ينتهي • نظير", "جهله • يفنى • ناظر", "نسيانه • يمحى • منظور", "إلمامه • يبقى • نظرية"], "ans": 3, "reason": "«إحاطته»: إلمامه، ومضاد «يزول»: يبقى، ومفرد «نظريات»: نظرية.", "id": 2}, {"model": 1, "type": "mcq", "skill": "الفهم والاستيعاب", "q": "(ك. التقييمات) ما العلم الذي أسّسه الخوارزمي؟ وما المصادر والعلوم التي استقى منها معارفه؟", "options": ["درس الشعر والموسيقى فقط", "اكتفى بدراسة التاريخ فقط", "أسّس علم الجبر، ودرس الرياضيات والجغرافيا والفلك والتاريخ والكتب اليونانية المترجمة والمعارف الهندية", "أسّس علم الطب فقط"], "ans": 2, "reason": "أسس الخوارزمي علم الجبر وأحاط بالرياضيات والجغرافيا والفلك والتاريخ والمعارف اليونانية والهندية.", "id": 3}, {"model": 1, "type": "mcq", "skill": "الفهم والاستيعاب", "q": "ما دور البيئة ونشأة الخوارزمي والخليفة المأمون في مسيرته العلمية؟", "options": ["توقف عن البحث مبكرًا", "منعه الخليفة من الترجمة", "نشأ في أوروبا ولم يزر بغداد", "وُلد في بيت أحب العلم ثم انتقل لبغداد وأنجز أبحاثه في دار الحكمة وعيّنه المأمون على رأس خزانة كتبه وعهد إليه بجمع وترجمة الكتب اليونانية"], "ans": 3, "reason": "نشأ في بيت محب للعلم، وفي دار الحكمة ببغداد ولاّه المأمون خزانة الكتب وجمع وترجمة الكتب اليونانية.", "id": 4}, {"model": 1, "type": "tf", "skill": "الفهم والاستيعاب", "q": "علّم الخوارزمي العالم كيف يفكر بالأرقام وكيف تتحول الفكرة إلى علم والعلم إلى نهضة والنهضة إلى تاريخ.", "options": ["صواب", "خطأ"], "ans": 0, "reason": "العبارة صحيحة؛ كما نصت الفقرة الأولى.", "id": 5}, {"model": 1, "type": "mcq", "skill": "التذوق البلاغي والدلالات", "q": "ما نوع نص «عندما يصبح العلم رسالة (الخوارزمي)»؟ وما الدليل؟", "options": ["مسرحية فكاهية", "قصة أسطورية", "نص غير أدبي (معلوماتي)؛ لأنه ينقل حقائق ومعلومات تاريخية وعلمية بموضوعية ووضوح", "نص شعري خيالي"], "ans": 2, "reason": "كما ورد في المذكرة (س9): نص معلوماتي غير أدبي يعرض الحقائق العلمية بموضوعية.", "id": 6}, {"model": 1, "type": "mcq", "skill": "التذوق البلاغي والدلالات", "q": "ما الجمال في «أنجبت حضارتنا الإسلامية شخصيات عظيمة» و«نسج بعقله الوقّاد»؟", "options": ["تصوير للحضارة بأم تُنجب العظماء، وتصوير للنظريات بنسيج محكم يصنعه العقل", "تضاد", "أسلوب نهي", "أسلوب استفهام"], "ans": 0, "reason": "تشخيص للحضارة بالأم وتجسيد للنظريات العلمية بالنسيج المتقن.", "id": 7}, {"model": 1, "type": "mcq", "skill": "التذوق البلاغي والدلالات", "q": "ما وظيفة أداة الربط «إضافة إلى» و«كما» في الفقرة الأولى؟", "options": ["العطف والجمع وإضافة معارف جديدة", "الشرط", "إعطاء مثال", "التعارض"], "ans": 0, "reason": "«إضافة إلى / كما» من أدوات العطف والجمع.", "id": 8}, {"model": 1, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «أنجبتْ حضارتُنا الإسلاميةُ شخصياتٍ عظيمةً»، ما علامة نصب «شخصياتٍ»؟", "options": ["الفتحة", "الياء", "الكسرة (علامة فرعية لأنه جمع مؤنث سالم)", "الألف"], "ans": 2, "reason": "«شخصياتٍ» مفعول به منصوب وعلامة نصبه الكسرة لأنه جمع مؤنث سالم.", "id": 9}, {"model": 1, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «وهناك أنجزَ الخوارزميُّ معظمَ أبحاثِه»، ما نوع «أنجزَ»؟ وما المحل الإعرابي للهاء في «أبحاثه»؟", "options": ["مجزوم • والهاء خبر", "فعل ماضٍ مبني على الفتح • والهاء في محل جر مضاف إليه", "مضارع مرفوع • والهاء فاعل", "أمر مبني • والهاء مفعول به"], "ans": 1, "reason": "«أنجزَ» ماضٍ مبني على الفتح، والهاء المتصلة بالاسم (أبحاثه) في محل جر مضاف إليه.", "id": 10}, {"model": 2, "type": "mcq", "skill": "اللغويات والمفردات", "q": "معنى «أبدع»؟ ومعنى «خلّد» ومضاده؟ ومفرد «قواعد» على الترتيب:", "options": ["برع • أبقى × أفنى وأزال • قاعدة", "قلّد • أفنى × أبقى • قاعد", "خالف • نسي × تذكر • قعيد", "ترك • هدم × بنى • مقعد"], "ans": 0, "reason": "«أبدع»: برع، و«خلّد»: أبقى (× أفنى وأزال)، ومفرد «قواعد»: «قاعدة».", "id": 11}, {"model": 2, "type": "mcq", "skill": "الفهم والاستيعاب", "q": "(ك. التقييمات) ما اسم كتاب الخوارزمي الشهير؟ وما أهميته ومكانته في تاريخ العلم؟", "options": ["«الكتاب المختصر في حساب الجبر والمقابلة» — وهو أول مؤلّف شامل في علم الجبر وخلّد اسمه عالميًا", "«القانون في الطب» — في علم التشريح", "«الأيام» — سيرة ذاتية", "«المقدمة» — في علم الاجتماع"], "ans": 0, "reason": "«الكتاب المختصر في حساب الجبر والمقابلة» أول مؤلف شامل في علم الجبر.", "id": 12}, {"model": 2, "type": "mcq", "skill": "الفهم والاستيعاب", "q": "(ك. التقييمات) ما القواعد التي وضعها الخوارزمي في كتابه؟ وما الطرق الجديدة التي استخرجها؟", "options": ["وضع خرائط للقمر فقط", "وضع قواعد للنحو العربي فقط", "وضع قواعد لحل المعادلات الخطية والتربيعية، واستخرج طرقًا جديدة لحساب المساحات والأطوال", "استخرج طرقًا لصناعة السفن"], "ans": 2, "reason": "وضع قواعد المعادلات الخطية والتربيعية وطرقًا جديدة لحساب المساحات والأطوال.", "id": 13}, {"model": 2, "type": "tf", "skill": "الفهم والاستيعاب", "q": "يُعد «الكتاب المختصر في حساب الجبر والمقابلة» أول مؤلّف شامل في علم الجبر.", "options": ["صواب", "خطأ"], "ans": 0, "reason": "العبارة صحيحة؛ وهو الكتاب الذي خلّد اسم الخوارزمي في تاريخ العلم.", "id": 14}, {"model": 2, "type": "mcq", "skill": "التذوق البلاغي والدلالات", "q": "ما وظيفة أداة الربط «لكنه» في «أبدع في مجالات متعددة، لكنه خلّد اسمه بكتابه الشهير»؟", "options": ["الشرط", "الاستدراك والمقارنة", "التمثيل", "التعليل"], "ans": 1, "reason": "«لكن» تفيد الاستدراك للتركيز على أعظم إنجازاته الخالدة.", "id": 15}, {"model": 2, "type": "mcq", "skill": "التذوق البلاغي والدلالات", "q": "ما علاقة «وفيه وضع قواعد لحل المعادلات...» بما قبلها؟", "options": ["توضيح وتفصيل لمحتوى الكتاب وأهميته", "استدراك", "نتيجة", "تضاد"], "ans": 0, "reason": "توضح الجملة ما تضمنه الكتاب من قواعد وطرق علمية.", "id": 16}, {"model": 2, "type": "mcq", "skill": "التذوق البلاغي والدلالات", "q": "ما العلاقة بين كلمتي «متعددة» و«متنوعة» في الفقرة الثانية؟", "options": ["تجانس", "تعليل", "ترادف وتقارب يؤكد غزارة إبداعه وسعة معارفه", "تضاد"], "ans": 2, "reason": "الجمع بين متعددة ومتنوعة يؤكد شمولية وتنوع إبداعه العلمي.", "id": 17}, {"model": 2, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «الذي يُعدّ أول مؤلّف شامل»، ما نوع «الذي»؟ وما إعراب «يُعدّ»؟", "options": ["اسم موصول مبني • وفعل مضارع مرفوع بالضمة (مبني للمجهول)", "اسم إشارة • وماضٍ مبني", "ضمير • ومجزوم", "ظرف • ومنصوب"], "ans": 0, "reason": "«الذي» اسم موصول مبني، و«يُعدّ» مضارع مبني للمجهول مرفوع بالضمة.", "id": 18}, {"model": 2, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "(ك. المدرسة) في القطعة النحوية: «إذا قرأتَ عن الخوارزمي، فستعلمُ أنه وضعَ أسسَ علومٍ»، ما نوع «إذا»؟ وما علامة بناء «قرأتَ»؟", "options": ["أداة شرط جازمة • ومبني على الفتح", "اسم استفهام • ومعرب", "حرف جر • ومبني على الضم", "أداة شرط غير جازمة • وماضٍ مبني على السكون (لتاء الفاعل)"], "ans": 3, "reason": "«إذا» أداة شرط غير جازمة، و«قرأتَ» متصل بتاء الفاعل فيُبنى على السكون.", "id": 19}, {"model": 2, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "(ك. المدرسة) في جملة «وكلما زادت معرفتك بما قدّمه، زاد إعجابك بعقله»، ما نوع «كلما»؟", "options": ["حرف نصب", "أداة شرط جازمة", "أداة شرط غير جازمة (تلازم الفعل الماضي وتفيد التكرار)", "اسم موصول"], "ans": 2, "reason": "«كلما» أداة شرط غير جازمة تدخل على الماضي وتفيد التكرار.", "id": 20}, {"model": 3, "type": "mcq", "skill": "اللغويات والمفردات", "q": "(ك. التقييمات) ماذا تعني «الخوارزمية»؟ وما معنى «وثيقة» ومضادها؟ وجمع «الأساس»:", "options": ["لغة شعرية • غالية × رخيصة • مآسٍ", "الأوامر والتعليمات التي توجّه للآلة لأداء مهمة محددة • قوية محكمة × ضعيفة • الأسس", "خريطة بحرية • ثابتة × متحركة • أوساط", "آلة حاسبة قديمة • ضعيفة × قوية • أساسيات"], "ans": 1, "reason": "«الخوارزمية»: الأوامر التي توجه للآلة، و«وثيقة»: قوية محكمة (× ضعيفة)، وجمع «الأساس»: الأسس.", "id": 21}, {"model": 3, "type": "mcq", "skill": "الفهم والاستيعاب", "q": "(ك. المدرسة والتقييمات) هناك علاقة وثيقة بين الخوارزمي والذكاء الاصطناعي. وضّح ذلك:", "options": ["تُعد الخوارزميات التي طوّرها الخوارزمي الأساس في بناء أنظمة الذكاء الاصطناعي لأنها تمكّن الآلات من التعلم واتخاذ القرارات وتحليل البيانات وحل المشكلات", "كتب الخوارزمي قصصًا عن الروبوتات", "لا علاقة بينهما لاختلاف العصور", "اخترع الخوارزمي الهواتف المحمولة"], "ans": 0, "reason": "العلاقة علاقة أساس وبناء؛ فالخوارزميات تمكّن الآلات من التعلم والتحليل واتخاذ القرارات.", "id": 22}, {"model": 3, "type": "mcq", "skill": "الفهم والاستيعاب", "q": "ما الوظائف الأربع التي تمكّن الخوارزميات الآلات منها كما ورد بالفقرة الثالثة؟", "options": ["السفر والسباحة فقط", "التعلم، واتخاذ القرارات، وتحليل البيانات، وحل المشكلات", "الطبخ والتنظيف فقط", "الرسم اليدوي فقط"], "ans": 1, "reason": "تمكّن الخوارزميات الآلات من التعلم واتخاذ القرارات وتحليل البيانات وحل المشكلات.", "id": 23}, {"model": 3, "type": "tf", "skill": "الفهم والاستيعاب", "q": "مصطلح (Algorithm) في علوم الحاسوب الحديثة مشتق من اسم العالم المسلم الخوارزمي.", "options": ["صواب", "خطأ"], "ans": 0, "reason": "العبارة صحيحة؛ اشتُق المصطلح العالمي من اسمه تكريمًا لريادته.", "id": 24}, {"model": 3, "type": "mcq", "skill": "التذوق البلاغي والدلالات", "q": "(ك. المدرسة) ما علاقة «وذلك لأن الخوارزميات تمكّن الآلات من التعلم...» بما قبلها؟", "options": ["تعليل لما قبلها (بـ «لأنّ»)", "استدراك", "تضاد", "نتيجة"], "ans": 0, "reason": "تعلل السبب في كون الخوارزميات أساس بناء أنظمة الذكاء الاصطناعي.", "id": 25}, {"model": 3, "type": "mcq", "skill": "التذوق البلاغي والدلالات", "q": "ما وظيفة أداة الربط «أي» في «مصطلح (Algorithm) أي: الخوارزمية»؟", "options": ["العطف", "التعارض", "الشرط", "التفسير والتوضيح"], "ans": 3, "reason": "«أي» أداة ربط للتفسير وتوضيح المصطلح الأجنبي بالعربية.", "id": 26}, {"model": 3, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «هي الأساس الذي بُنيت عليه علوم الحاسوب»، ما إعراب «علوم»؟", "options": ["فاعل مرفوع", "مضاف إليه مجرور", "نائب فاعل مرفوع وعلامة رفعه الضمة (بعد الفعل المبني للمجهول «بُنيت»)", "مفعول به منصوب"], "ans": 2, "reason": "«بُنيت» فعل ماضٍ مبني للمجهول، و«علومُ» نائب فاعل مرفوع بالضمة.", "id": 27}, {"model": 3, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «حيث إن الخوارزميات...»، ما نوع «حيث»؟ وما علامة بنائه؟", "options": ["حرف جر", "اسم موصول", "ظرف زمان معرب", "ظرف مكان مبني على الضم"], "ans": 3, "reason": "«حيثُ» من الظروف المبنية على الضم دائمًا.", "id": 28}, {"model": 3, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «إن الخوارزمياتِ تُعد الأساسَ»، ما علامة نصب اسم إنّ «الخوارزمياتِ»؟", "options": ["الياء", "الألف", "الفتحة", "الكسرة (علامة فرعية لأنه جمع مؤنث سالم)"], "ans": 3, "reason": "«الخوارزمياتِ» اسم إنّ منصوب وعلامة نصبه الكسرة لأنه جمع مؤنث سالم.", "id": 29}, {"model": 3, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «التي طوّرها الخوارزمي»، ما المحل الإعرابي لضمير «ها» في «طوّرها»؟", "options": ["في محل رفع مبتدأ", "ضمير متصل مبني في محل نصب مفعول به", "في محل جر مضاف إليه", "في محل رفع فاعل"], "ans": 1, "reason": "«الخوارزمي» فاعل، و«ها» المتصلة بالفعل مفعول به.", "id": 30}, {"model": 4, "type": "mcq", "skill": "اللغويات والمفردات", "q": "(ك. التقييمات) معنى «الطغيان» ومضاده؟ ومعنى «درب» وجمعه؟ ومعنى «يثمر»:", "options": ["الخوف × الشجاعة • منزل (منازل) • يفشل", "التردد × الثبات • بحيرة (بحيرات) • يذبل", "التقصير × الاجتهاد • هضبة (هضاب) • يتوقف", "الظلم وتجاوز الحد × العدل والتوازن • طريق (دروب) • يأتي بنتائج محمودة"], "ans": 3, "reason": "«الطغيان»: الظلم وتجاوز الحد (× العدل والتوازن)، و«درب»: طريق (ج: دروب)، و«يثمر»: يأتي بنتائج محمودة.", "id": 31}, {"model": 4, "type": "mcq", "skill": "الفهم والاستيعاب", "q": "(ك. المدرسة والتقييمات) دلّل على أن «العلم سلاح ذو حدين»، ومتى يصل المسار الذي بدأه الخوارزمي للخير أو للشر؟", "options": ["الذكاء الاصطناعي لا علاقة له بالقيم", "العلم كالسيف؛ إن وُضع في يد مصلح رفع أمة (درب النور)، وإن وُضع في يد مخرّب أهلك شعوبًا (درب الطغيان)", "العلم شر دائمًا", "العلم لا يحتاج للأخلاق"], "ans": 1, "reason": "توظيف العلم يرتبط بالأخلاق: يُثمر خيرًا بيد المصلح في درب النور، ويُهلك بيد المخرّب في درب الطغيان.", "id": 32}, {"model": 4, "type": "mcq", "skill": "الفهم والاستيعاب", "q": "(ك. التقييمات) ما الذي طلب منا الكاتب أن نتخيّله في بداية الفقرة الرابعة؟", "options": ["أن نغمض أعيننا ونتخيل عالمنا الآن بلا خوارزميات ولا جبر وكيف كانت ستسير العقول", "أن نترك استخدام الحاسوب", "أن ننسى علم الحساب", "أن نتخيل السفر للفضاء"], "ans": 0, "reason": "طلب أن نتخيل العالم بلا خوارزميات ولا جبر لإدراك عظم فضل الخوارزمي على البشرية.", "id": 33}, {"model": 4, "type": "tf", "skill": "الفهم والاستيعاب", "q": "إن العلم لا يُثمر ما لم يُغذَّ بالأخلاق، ولا يُثمر عقل لم يُروَ بالقيم.", "options": ["صواب", "خطأ"], "ans": 0, "reason": "العبارة صحيحة؛ وهي القاعدة الأخلاقية الكبرى التي ختم بها النص.", "id": 34}, {"model": 4, "type": "mcq", "skill": "التذوق البلاغي والدلالات", "q": "(ك. المدرسة) اشرح التشبيه في عبارة «إن العلم لا يثمر ما لم يُغذَّ بالأخلاق»:", "options": ["تجانس لفظي", "أسلوب نهي", "صوّر الأخلاق بالسيف", "صوّر العلم بشجرة أو نبات يحتاج إلى غذاء (الأخلاق) ليثمر وينفع الناس"], "ans": 3, "reason": "شبه العلم بالشجرة والأخلاق بالغذاء والماء الذي يضمن ثمارها الطيبة.", "id": 35}, {"model": 4, "type": "mcq", "skill": "التذوق البلاغي والدلالات", "q": "ما نوع الأسلوب في «كيف كانت ستسير العقول؟!»؟ وما العلاقة بين «مصلح / مخرّب» و«الخير / الشر»؟", "options": ["تمنٍ • وتعليل", "استفهام للتعجب وإثارة الذهن • وتضاد يبرز الوجهين المتناقضين لتوظيف العلم", "أمر للنصح • وترادف", "نهي • وتجانس"], "ans": 1, "reason": "استفهام يثير التأمل في قيمة الجبر والخوارزميات، والتضاد يوضح الفارق بين الخير والشر.", "id": 36}, {"model": 4, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «فأغمضْ عينيك لحظة، وتخيّلْ عالمنا»، ما نوع الفعلين «أغمضْ» و«تخيّلْ»؟ وما علامة بنائهما؟", "options": ["فعلان مضارعان مجزومان", "فعلان ماضيان مبنيان على الفتح", "فعلا أمر مبنيان على السكون (لأنهما صحيحا الآخر)", "فعلان معربان"], "ans": 2, "reason": "فعل الأمر الصحيح الآخر يُبنى على السكون.", "id": 37}, {"model": 4, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «إن وُضع في يد مصلح رفع به أمة»، ما نوع «إن»؟ وما ركنا أسلوب الشرط بعدها؟", "options": ["أداة شرط غير جازمة • فاعل ومفعول", "أداة شرط جازمة • فعل الشرط «وُضع»، وجواب الشرط «رفع»", "أداة نفي", "حرف ناسخ • مبتدأ وخبر"], "ans": 1, "reason": "«إنْ» أداة شرط جازمة، والفعلان الماضيان في محل جزم فعل الشرط وجوابه.", "id": 38}, {"model": 4, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «ونحن نعيش في عصر الذكاء الاصطناعي»، ما نوع الضمير «نحن»؟ وما محله الإعرابي؟", "options": ["ضمير متصل في محل رفع فاعل", "ضمير في محل نصب", "اسم إشارة", "ضمير متكلم منفصل مبني على الضم في محل رفع مبتدأ"], "ans": 3, "reason": "«نحنُ» ضمير منفصل مبني على الضم في محل رفع مبتدأ.", "id": 39}, {"model": 4, "type": "mcq", "skill": "التطبيقات النحوية والإملائية", "q": "في قوله «لم يُروَ بالقيم» و«لم يُغذَّ بالأخلاق»، ما علامة جزم الفعلين المضارعين؟", "options": ["حذف النون", "السكون", "حذف حرف العلة (الألف اللينة في يروى ويغذّى)", "الفتحة"], "ans": 2, "reason": "الفعل المضارع المعتل الآخر يُجزم بحذف حرف العلة وتُوضع فتحة قبل الآخر دلالة على الألف المحذوفة.", "id": 40}];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const MODELS = [1, 2, 3, 4];
+
+    const state = {
+      scope: "all",
+      mode: "practice",
+      enableTimer: true,
+      shuffle: false,
+      studentName: "",
+      activeQuestions: [],
+      currentIndex: 0,
+      answers: {},
+      flagged: new Set(),
+      passageVisible: true,
+      timerId: null,
+      totalSeconds: 0,
+      remainingSeconds: 0,
+      startTimeMs: 0,
+      reviewFilter: "wrong"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionPool() {
+      const typeF = $("typeFilter").value;
+      const skillF = $("skillFilter").value;
+      const applyFilters = (arr) => arr.filter(q => {
+        if (typeF !== "all" && q.type !== typeF) return false;
+        if (skillF !== "all" && q.skill !== skillF) return false;
+        return true;
+      });
+
+      if (state.scope === "quick20") {
+        let pool = [];
+        MODELS.forEach(m => {
+          const mPool = shuffleArray(applyFilters(ALL_QUESTIONS.filter(q => q.model === m)));
+          pool = pool.concat(mPool.slice(0, 5));
+        });
+        return state.shuffle ? shuffleArray(pool) : pool;
+      }
+
+      let pool = ALL_QUESTIONS;
+      if (state.scope === "single") {
+        const mNum = Number($("modelFilter").value);
+        pool = pool.filter(q => q.model === mNum);
+      }
+      pool = applyFilters(pool);
+      return state.shuffle ? shuffleArray(pool) : [...pool];
+    }
+
+    function updatePoolPreview() {
+      state.shuffle = $("shuffleQuestions").checked;
+      $("modelFilterWrap").classList.toggle("hidden", state.scope !== "single");
+      const cnt = buildQuestionPool().length;
+      $("poolPreview").textContent = cnt > 0 ? `جاهز للتشغيل: ${cnt} سؤالاً` : "لا توجد أسئلة مطابقة";
+      $("startExamBtn").disabled = cnt === 0;
+    }
+
+    document.querySelectorAll("#scopeSelector .choice-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#scopeSelector .choice-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        state.scope = card.dataset.scope;
+        updatePoolPreview();
+      });
+    });
+
+    document.querySelectorAll("#modeSelector .choice-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#modeSelector .choice-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        state.mode = card.dataset.mode;
+      });
+    });
+
+    $("modelFilter").addEventListener("change", updatePoolPreview);
+    $("typeFilter").addEventListener("change", updatePoolPreview);
+    $("skillFilter").addEventListener("change", updatePoolPreview);
+    $("shuffleQuestions").addEventListener("change", updatePoolPreview);
+
+    $("openMobileMapBtn").addEventListener("click", () => $("navCard").classList.add("mobile-open"));
+    $("closeMobileMapBtn").addEventListener("click", () => $("navCard").classList.remove("mobile-open"));
+
+    $("togglePassageBtn").addEventListener("click", () => {
+      state.passageVisible = !state.passageVisible;
+      $("passageText").classList.toggle("hidden", !state.passageVisible);
+      $("togglePassageBtn").textContent = state.passageVisible ? "إخفاء الفقرة" : "إظهار الفقرة";
+    });
+
+    function startExam(customPool = null) {
+      state.studentName = $("studentName").value.trim();
+      state.enableTimer = $("enableTimer").checked;
+      state.shuffle = $("shuffleQuestions").checked;
+
+      const pool = customPool ? [...customPool] : buildQuestionPool();
+      if (!pool.length) return;
+
+      state.activeQuestions = pool;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = new Set();
+      state.passageVisible = true;
+      $("passageText").classList.remove("hidden");
+      $("togglePassageBtn").textContent = "إخفاء الفقرة";
+      state.startTimeMs = Date.now();
+
+      state.totalSeconds = Math.max(300, state.activeQuestions.length * 60);
+      state.remainingSeconds = state.totalSeconds;
+
+      clearInterval(state.timerId);
+      $("timerPill").classList.remove("timer-warn");
+      if (state.enableTimer) {
+        $("timerPill").classList.remove("hidden");
+        updateTimerUI();
+        state.timerId = setInterval(() => {
+          state.remainingSeconds--;
+          updateTimerUI();
+          if (state.remainingSeconds <= 0) {
+            clearInterval(state.timerId);
+            finishExam();
+          }
+        }, 1000);
+      } else {
+        $("timerPill").classList.add("hidden");
+      }
+
+      $("startScreen").classList.add("hidden");
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("answeredPill").classList.remove("hidden");
+      $("topSubmitBtn").classList.remove("hidden");
+
+      buildNavGrid();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    function updateTimerUI() {
+      $("timerPill").textContent = "⏱ " + formatTime(state.remainingSeconds);
+      if (state.remainingSeconds <= 180) $("timerPill").classList.add("timer-warn");
+    }
+
+    function buildNavGrid() {
+      const grid = $("navGrid");
+      grid.innerHTML = "";
+      state.activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-dot";
+        btn.textContent = idx + 1;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          $("navCard").classList.remove("mobile-open");
+          renderQuestion();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateNavAndProgress() {
+      const total = state.activeQuestions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      $("answeredPill").textContent = `${answeredCount} / ${total}`;
+      $("navSummary").textContent = `${answeredCount} / ${total}`;
+      $("progressLabel").textContent = `سؤال ${state.currentIndex + 1} من ${total}`;
+      $("progressBarFill").style.width = pct + "%";
+      $("progressPct").textContent = pct + "%";
+
+      const dots = $("navGrid").children;
+      state.activeQuestions.forEach((q, idx) => {
+        const dot = dots[idx];
+        dot.className = "nav-dot";
+        if (idx === state.currentIndex) dot.classList.add("current");
+        if (state.flagged.has(q.id)) dot.classList.add("flagged");
+        if (state.answers[q.id] !== undefined) {
+          if (state.mode === "practice") {
+            dot.classList.add(state.answers[q.id] === q.ans ? "practice-correct" : "practice-wrong");
+          } else {
+            dot.classList.add("answered");
+          }
+        }
+      });
+    }
+
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const chosen = state.answers[q.id];
+
+      $("qNumBadge").textContent = `السؤال ${state.currentIndex + 1}`;
+      $("qModelBadge").textContent = `الفقرة (${q.model})`;
+      $("qSkillBadge").textContent = q.skill;
+      $("passageText").textContent = PASSAGES[String(q.model)] || "";
+      $("qText").textContent = q.q;
+
+      const isFlagged = state.flagged.has(q.id);
+      $("flagBtn").classList.toggle("flagged", isFlagged);
+      $("flagBtn").textContent = isFlagged ? "⚑ مميّز للمراجعة" : "⚑ تمييز للمراجعة";
+
+      const list = $("optionsList");
+      list.innerHTML = "";
+      q.options.forEach((optText, optIdx) => {
+        const div = document.createElement("div");
+        div.className = "option-item";
+
+        if (state.mode === "practice" && chosen !== undefined) {
+          if (optIdx === q.ans) div.classList.add("correct");
+          else if (optIdx === chosen && chosen !== q.ans) div.classList.add("wrong");
+        } else if (chosen === optIdx) {
+          div.classList.add("selected");
+        }
+
+        const lbl = q.type === "tf" ? (optIdx === 0 ? "✓" : "✕") : (LETTERS[optIdx] || (optIdx + 1));
+        div.innerHTML = `<span class="option-letter">${lbl}</span><span>${optText}</span>`;
+        div.addEventListener("click", () => selectOption(optIdx));
+        list.appendChild(div);
+      });
+
+      const fb = $("instantFeedback");
+      if (state.mode === "practice" && chosen !== undefined) {
+        const isRight = chosen === q.ans;
+        fb.classList.remove("hidden", "is-correct", "is-wrong");
+        fb.classList.add(isRight ? "is-correct" : "is-wrong");
+        $("instantFeedbackTitle").textContent = isRight
+          ? "✓ إجابة صحيحة! أحسنت يا بطل."
+          : `✕ إجابة غير صحيحة — الصواب هو: «${q.options[q.ans]}»`;
+        $("instantFeedbackReason").innerHTML = `<strong>التعليل:</strong> ${q.reason}`;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === total - 1;
+      $("nextBtn").classList.toggle("hidden", isLast);
+      $("finishBtn").classList.toggle("hidden", !isLast);
+      $("clearChoiceBtn").classList.toggle("hidden", chosen === undefined || state.mode === "practice");
+
+      updateNavAndProgress();
+    }
+
+    function selectOption(optIdx) {
+      const q = state.activeQuestions[state.currentIndex];
+      if (state.mode === "practice" && state.answers[q.id] !== undefined) return;
+      state.answers[q.id] = optIdx;
+      renderQuestion();
+    }
+
+    $("clearChoiceBtn").addEventListener("click", () => {
+      delete state.answers[state.activeQuestions[state.currentIndex].id];
+      renderQuestion();
+    });
+
+    $("flagBtn").addEventListener("click", () => {
+      const qid = state.activeQuestions[state.currentIndex].id;
+      if (state.flagged.has(qid)) state.flagged.delete(qid);
+      else state.flagged.add(qid);
+      renderQuestion();
+    });
+
+    $("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      if (state.currentIndex < state.activeQuestions.length - 1) { state.currentIndex++; renderQuestion(); }
+    });
+
+    function openConfirmModal() {
+      const total = state.activeQuestions.length;
+      const answered = Object.keys(state.answers).length;
+      const unanswered = total - answered;
+      let msg = `أجبت عن ${answered} من أصل ${total} سؤالاً.`;
+      if (unanswered > 0) msg += ` لا يزال هناك ${unanswered} سؤالاً بدون إجابة.`;
+      msg += " هل تريد تسليم الاختبار وعرض النتيجة الآن؟";
+      $("confirmModalText").textContent = msg;
+      $("confirmModal").classList.remove("hidden");
+    }
+
+    $("topSubmitBtn").addEventListener("click", openConfirmModal);
+    $("finishBtn").addEventListener("click", openConfirmModal);
+    $("confirmSubmitNo").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+    $("confirmSubmitYes").addEventListener("click", () => {
+      $("confirmModal").classList.add("hidden");
+      finishExam();
+    });
+
+    function finishExam() {
+      clearInterval(state.timerId);
+      const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+
+      let correct = 0, wrong = 0, skipped = 0;
+      const wrongList = [];
+      const skillStats = {};
+      const modelStats = {};
+
+      state.activeQuestions.forEach(q => {
+        if (!skillStats[q.skill]) skillStats[q.skill] = { total: 0, correct: 0 };
+        skillStats[q.skill].total++;
+
+        const mKey = `الفقرة (${q.model})`;
+        if (!modelStats[mKey]) modelStats[mKey] = { total: 0, correct: 0 };
+        modelStats[mKey].total++;
+
+        const ans = state.answers[q.id];
+        if (ans === undefined) { skipped++; wrongList.push(q); }
+        else if (ans === q.ans) {
+          correct++;
+          skillStats[q.skill].correct++;
+          modelStats[mKey].correct++;
+        } else { wrong++; wrongList.push(q); }
+      });
+
+      const total = state.activeQuestions.length;
+      const pct = Math.round((correct / total) * 100);
+
+      let gradeText = "يحتاج مراجعة", motiv = "راجع الأخطاء والتعليلات بالأسفل ثم أعد المحاولة وستصل للتفوق بإذن الله!";
+      if (pct >= 90) { gradeText = "ممتاز"; motiv = "أداء رائع ومتميز! مستعد تماماً للدرجة النهائية."; }
+      else if (pct >= 80) { gradeText = "جيد جداً"; motiv = "مجهود ممتاز! راجع النقاط القليلة التي أخطأت فيها للوصول للدرجة الكاملة."; }
+      else if (pct >= 65) { gradeText = "جيد"; motiv = "بداية طيبة! ركز على قراءة الفقرة بدقة ومراجعة التعليلات."; }
+
+      $("scoreRing").style.setProperty("--deg", `${Math.round(pct * 3.6)}deg`);
+      $("resPct").textContent = pct + "%";
+      $("resGrade").textContent = gradeText;
+      $("resMotivation").textContent = motiv;
+
+      const namePrefix = state.studentName ? `الطالب/ة: ${state.studentName} • ` : "";
+      $("resStudentMeta").textContent = `${namePrefix}درس الخوارزمي (الصف الثاني الإعدادي) • عدد الأسئلة: ${total} • ${new Date().toLocaleDateString("ar-EG")}`;
+
+      $("kpiCorrect").textContent = correct;
+      $("kpiWrong").textContent = wrong;
+      $("kpiSkipped").textContent = skipped;
+      $("kpiScore").textContent = `${correct} / ${total}`;
+      $("kpiTime").textContent = formatTime(elapsedSec);
+
+      const retryBtn = $("retryWrongBtn");
+      if (wrongList.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `إعادة التدرب على الأخطاء (${wrongList.length})`;
+        retryBtn.onclick = () => startExam(wrongList);
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      const renderBars = (cid, statsObj) => {
+        const el = $(cid);
+        el.innerHTML = "";
+        Object.entries(statsObj).forEach(([label, st]) => {
+          const bpct = Math.round((st.correct / st.total) * 100);
+          const color = bpct >= 80 ? "#15803D" : bpct >= 60 ? "#0F766E" : "#DC2626";
+          el.innerHTML += `
+            <div class="bar-card">
+              <div class="bar-row-top">
+                <span>${label}</span>
+                <span style="color:${color}">${st.correct} / ${st.total} (${bpct}%)</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${bpct}%; background:${color};"></div></div>
+            </div>
+          `;
+        });
+      };
+
+      renderBars("skillBars", skillStats);
+      $("modelAnalyticsPanel").classList.toggle("hidden", Object.keys(modelStats).length <= 1);
+      renderBars("modelBars", modelStats);
+
+      state.reviewFilter = wrongList.length > 0 ? "wrong" : "all";
+      document.querySelectorAll("#filterTabs .filter-tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.filter === state.reviewFilter);
+      });
+      renderReviewList();
+
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("resultsScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList() {
+      const list = $("reviewList");
+      list.innerHTML = "";
+      const items = state.activeQuestions.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        let status = "skipped";
+        if (chosen !== undefined) status = chosen === q.ans ? "correct" : "wrong";
+        return { q, idx, chosen, status };
+      }).filter(item => {
+        if (state.reviewFilter === "all") return true;
+        if (state.reviewFilter === "wrong") return item.status === "wrong" || item.status === "skipped";
+        return item.status === "correct";
+      });
+
+      if (!items.length) {
+        list.innerHTML = '<div style="text-align:center; padding:22px; color:var(--muted); font-weight:800;">لا توجد أسئلة ضمن هذا التصنيف — أحسنت!</div>';
+        return;
+      }
+
+      items.forEach(({ q, idx, chosen, status }) => {
+        const statusText = status === "correct" ? "✓ صحيحة" : status === "wrong" ? "✕ خاطئة" : "! بدون إجابة";
+        const userAnsHtml = status === "skipped"
+          ? '<div class="ans-line user-wrong">إجابتك: لم يتم اختيار إجابة</div>'
+          : status === "correct"
+            ? `<div class="ans-line user-correct">إجابتك الصحيحة: ${q.options[chosen]}</div>`
+            : `<div class="ans-line user-wrong">إجابتك: ${q.options[chosen]}</div>`;
+        const rightAnsHtml = status !== "correct"
+          ? `<div class="ans-line right-ans">الإجابة النموذجية: ${q.options[q.ans]}</div>`
+          : "";
+
+        list.innerHTML += `
+          <div class="review-card status-${status}">
+            <div class="review-meta">
+              <div class="q-badges">
+                <span class="badge badge-primary">سؤال ${idx + 1}</span>
+                <span class="badge badge-gold">الفقرة (${q.model})</span>
+                <span class="badge badge-teal">${q.skill}</span>
+              </div>
+              <span class="status-pill ${status}">${statusText}</span>
+            </div>
+            <div class="review-passage">${PASSAGES[String(q.model)] || ""}</div>
+            <div class="review-q">${q.q}</div>
+            <div class="review-answers">${userAnsHtml}${rightAnsHtml}</div>
+            <div class="review-reason"><strong>التعليل والتغذية الراجعة:</strong> ${q.reason}</div>
+          </div>
+        `;
+      });
+    }
+
+    document.querySelectorAll("#filterTabs .filter-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#filterTabs .filter-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        state.reviewFilter = tab.dataset.filter;
+        renderReviewList();
+      });
+    });
+
+    $("startExamBtn").addEventListener("click", () => startExam());
+    $("restartSameBtn").addEventListener("click", () => startExam());
+    $("backHomeBtn").addEventListener("click", () => {
+      clearInterval(state.timerId);
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("startScreen").classList.remove("hidden");
+      updatePoolPreview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    updatePoolPreview();
+  </script>
+</body>
+</html>

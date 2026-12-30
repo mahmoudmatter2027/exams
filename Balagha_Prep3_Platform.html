@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار درس البلاغة والتذوق الأدبي (40 سؤالاً) | الصف الثالث الإعدادي — منصة الأستاذ محمود مطر</title>
+  <style>
+    :root {
+      --primary: #0D223D;
+      --primary-dark: #081629;
+      --primary-mid: #15345B;
+      --teal: #0F766E;
+      --teal-light: #E6F4F1;
+      --gold: #D4A137;
+      --gold-light: #FDF6E7;
+      --bg: #F3F6FA;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #DCE4EE;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(13, 34, 61, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Segoe UI", "Cairo", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== Compact Sticky Topbar ===== */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 10px 16px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-badge {
+      background: var(--gold);
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .brand-title { font-size: 0.98rem; font-weight: 800; line-height: 1.3; }
+    .brand-sub { font-size: 0.76rem; color: #CBD5E1; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .back-platform-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #16A34A 0%, #0F766E 100%);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid rgba(134, 239, 172, 0.5);
+      white-space: nowrap;
+    }
+    .back-platform-btn:hover { filter: brightness(1.08); }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pill.timer-warn {
+      background: #DC2626;
+      border-color: #FCA5A5;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+    /* ===== Container ===== */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 18px auto;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-mid); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover:not(:disabled) { background: #0B5E58; }
+    .btn-gold { background: var(--gold); color: var(--primary-dark); }
+    .btn-gold:hover:not(:disabled) { background: #C2912B; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); background: #F8FAFC; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+
+    /* ===== Start Screen ===== */
+    .hero-card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 22px 18px 20px;
+      text-align: center;
+    }
+    .hero-banner h1 { font-size: clamp(1.25rem, 2.8vw, 1.7rem); font-weight: 900; margin-bottom: 5px; }
+    .hero-banner p { color: #CBD5E1; font-size: 0.88rem; }
+    .hero-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .hero-chip {
+      background: rgba(212, 161, 55, 0.2);
+      border: 1px solid rgba(212, 161, 55, 0.55);
+      color: #FDE68A;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .hero-body {
+      padding: 20px 18px;
+      display: grid;
+      gap: 16px;
+    }
+    .field-label {
+      display: block;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .choice-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+    .choice-card:hover { border-color: #94A3B8; background: #F8FAFC; }
+    .choice-card.active {
+      border-color: var(--teal);
+      background: var(--teal-light);
+    }
+    .choice-card-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #8A6110;
+      margin-bottom: 4px;
+    }
+    .choice-card-title { font-weight: 900; color: var(--primary); font-size: 0.94rem; margin-bottom: 2px; }
+    .choice-card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+    .filters-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      background: #F8FAFC;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #F8FAFC;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .toggles-group { display: flex; flex-wrap: wrap; gap: 14px; }
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .toggle-item input { width: 17px; height: 17px; accent-color: var(--teal); }
+    .pool-preview {
+      background: var(--primary);
+      color: #FDE68A;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .start-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .start-actions .btn-start { min-width: 230px; padding: 12px 26px; font-size: 1rem; }
+
+    .signature-strip {
+      text-align: center;
+      padding: 11px;
+      background: var(--gold-light);
+      border-top: 1px solid #F1DFB5;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    /* ===== Exam Layout ===== */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 275px;
+      gap: 16px;
+      align-items: start;
+    }
+    .mobile-map-btn { display: none; }
+
+    .progress-wrap {
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 9px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #14B8A6);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .progress-text { font-size: 0.82rem; font-weight: 800; color: var(--primary); white-space: nowrap; }
+
+    .question-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      padding: 18px;
+    }
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .badge-primary { background: var(--primary); color: #fff; }
+    .badge-teal { background: var(--teal-light); color: var(--teal); }
+    .badge-gold { background: var(--gold-light); color: #8A6110; }
+
+    .flag-btn {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .flag-btn.flagged { background: var(--warn-bg); border-color: #F59E0B; color: var(--warn); }
+
+    /* Reading Passage Box (Used in Alsadaqa) */
+    .passage-box {
+      background: #FFFDF7;
+      border: 1.5px solid #E5CFA0;
+      border-right: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .passage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .passage-label { font-size: 0.8rem; font-weight: 800; color: #8A6110; }
+    .passage-toggle {
+      background: none;
+      border: none;
+      color: var(--teal);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .passage-text {
+      font-size: 0.94rem;
+      line-height: 1.82;
+      color: #1E293B;
+      text-align: justify;
+    }
+
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      line-height: 1.68;
+    }
+
+    .options-list { display: grid; gap: 9px; }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      background: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .option-item:hover { border-color: #94A3B8; background: #F8FAFC; }
+    .option-item.selected { border-color: var(--primary); background: #EFF6FF; color: var(--primary-dark); }
+    .option-item.correct { border-color: var(--success); background: var(--success-bg); color: #14532D; }
+    .option-item.wrong { border-color: var(--danger); background: var(--danger-bg); color: #7F1D1D; }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: #fff;
+      color: var(--muted);
+    }
+    .option-item.selected .option-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .option-item.correct .option-letter { background: var(--success); border-color: var(--success); color: #fff; }
+    .option-item.wrong .option-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .instant-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border-right: 4px solid var(--teal);
+      background: #F8FAFC;
+    }
+    .instant-feedback.is-correct { background: var(--success-bg); border-right-color: var(--success); }
+    .instant-feedback.is-wrong { background: var(--danger-bg); border-right-color: var(--danger); }
+    .instant-feedback-title { font-weight: 900; margin-bottom: 4px; font-size: 0.92rem; }
+    .instant-feedback-reason { font-size: 0.88rem; color: #1E293B; line-height: 1.6; }
+
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== Navigator Sidebar / Mobile Modal ===== */
+    .nav-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      padding: 15px;
+      position: sticky;
+      top: 76px;
+    }
+    .nav-title {
+      font-weight: 900;
+      color: var(--primary);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-close-mobile { display: none; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-dot {
+      height: 35px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-dot.current { border: 2.5px solid var(--primary); background: #EFF6FF; }
+    .nav-dot.answered { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .nav-dot.practice-correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .nav-dot.practice-wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .nav-dot.flagged::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 1px solid #fff;
+    }
+    .nav-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* ===== Results Dashboard ===== */
+    .results-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .score-ring {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: conic-gradient(var(--gold) 0deg, var(--gold) var(--deg, 0deg), rgba(255,255,255,0.16) var(--deg, 0deg));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px;
+    }
+    .score-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--primary-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-pct { font-size: 1.7rem; font-weight: 900; color: #fff; line-height: 1.1; }
+    .score-sub { font-size: 0.78rem; color: var(--gold); font-weight: 800; margin-top: 2px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .kpi-box {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+    .kpi-val { font-size: 1.1rem; font-weight: 900; }
+    .kpi-lbl { font-size: 0.74rem; color: #CBD5E1; }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .panel-title { font-size: 1rem; font-weight: 900; color: var(--primary); margin-bottom: 12px; }
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .bar-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .bar-bg { height: 9px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .filter-tab {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .review-list { display: grid; gap: 12px; }
+    .review-card {
+      border: 1.5px solid var(--border);
+      border-right-width: 5px;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+    }
+    .review-card.status-correct { border-right-color: var(--success); }
+    .review-card.status-wrong { border-right-color: var(--danger); }
+    .review-card.status-skipped { border-right-color: #F59E0B; }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .status-pill { padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+    .status-pill.correct { background: var(--success-bg); color: var(--success); }
+    .status-pill.wrong { background: var(--danger-bg); color: var(--danger); }
+    .status-pill.skipped { background: var(--warn-bg); color: var(--warn); }
+
+    .review-passage {
+      font-size: 0.82rem;
+      color: #475569;
+      background: #FFFDF7;
+      border-right: 3px solid var(--gold);
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .review-q { font-size: 0.96rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 8px; }
+    .review-answers { display: grid; gap: 5px; margin-bottom: 8px; font-size: 0.86rem; }
+    .ans-line { padding: 6px 10px; border-radius: 8px; font-weight: 700; }
+    .ans-line.user-wrong { background: var(--danger-bg); color: #7F1D1D; }
+    .ans-line.user-correct { background: var(--success-bg); color: #14532D; }
+    .ans-line.right-ans { background: #ECFDF5; color: #065F46; border: 1px dashed #6EE7B7; }
+    .review-reason {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+    .review-reason strong { color: var(--primary); }
+
+    .footer {
+      text-align: center;
+      padding: 13px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      margin-top: auto;
+    }
+    .footer strong { color: var(--primary); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 41, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 250;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.12rem; }
+    .modal-box p { color: var(--muted); margin-bottom: 18px; font-size: 0.9rem; }
+    .modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    /* ===== Mobile Optimizations (Phones <= 860px) ===== */
+    @media (max-width: 860px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .mobile-map-btn { display: inline-flex; }
+      .nav-card {
+        display: none;
+        position: fixed;
+        inset: 0;
+        top: 0;
+        z-index: 220;
+        border-radius: 0;
+        border: none;
+        padding: 18px 16px;
+        overflow-y: auto;
+      }
+      .nav-card.mobile-open { display: block; }
+      .nav-close-mobile { display: inline-flex; }
+      .nav-grid { max-height: none; grid-template-columns: repeat(6, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 8px 12px; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 0.88rem; }
+      .brand-badge { font-size: 0.72rem; padding: 3px 8px; }
+      .back-platform-btn { padding: 5px 10px; font-size: 0.76rem; }
+      .pill { font-size: 0.74rem; padding: 4px 9px; }
+      .container { margin: 12px auto; padding: 0 10px; }
+      .hero-banner { padding: 16px 14px; }
+      .hero-body { padding: 14px 13px; gap: 13px; }
+      .option-grid { grid-template-columns: 1fr; }
+      .question-card { padding: 14px 13px; }
+      .q-text { font-size: 0.98rem; }
+      .option-item { padding: 11px 11px; font-size: 0.88rem; }
+      .results-header { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 16px; }
+      .panel { padding: 14px; }
+      .action-bar .btn { flex: 1 1 46%; font-size: 0.82rem; padding: 9px 10px; }
+    }
+
+    @media print {
+      .topbar, .action-bar, .filter-tabs, .btn, .nav-card { display: none !important; }
+      body { background: #fff; color: #000; }
+      .results-header { background: #fff; color: #000; border: 2px solid #0D223D; box-shadow: none; }
+      .results-header p, .kpi-lbl { color: #334155 !important; }
+      .kpi-box { border: 1px solid #CBD5E1; background: #F8FAFC; }
+      .kpi-val { color: #081629 !important; }
+      .score-ring-inner { background: #fff; border: 2px solid #0D223D; }
+      .score-pct, .score-sub { color: #081629 !important; }
+      .panel, .review-card { box-shadow: none; break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">3 إعدادي</div>
+        <div>
+          <div class="brand-title">اختبار درس البلاغة (40 سؤالاً)</div>
+          <div class="brand-sub">منصة الأستاذ محمود مطر التعليمية • نسخة الهاتف والكمبيوتر</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="back-platform-btn" href="index.html">🏠 العودة للمنصة</a>
+        <div class="pill hidden" id="answeredPill">0 / 40</div>
+        <div class="pill hidden" id="timerPill">40:00</div>
+        <button class="btn btn-gold btn-sm hidden" id="topSubmitBtn">تسليم</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="startScreen">
+      <div class="hero-card">
+        <div class="hero-banner">
+          <h1>اختبار تفاعلي — درس البلاغة والتذوق الأدبي (الصف الثالث الإعدادي)</h1>
+          <p>إعداد الأستاذ محمود مطر • 4 فقرات كاملة شاملة أسئلة كتاب المدرسة والتقييمات والنماذج الاسترشادية</p>
+          <div class="hero-chips">
+            <span class="hero-chip">40 سؤالاً موضوعياً</span>
+            <span class="hero-chip">4 فقرات كاملة</span>
+            <span class="hero-chip">الفقرة كاملة أمام كل سؤال</span>
+            <span class="hero-chip">تصحيح وتعليل فوري</span>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div>
+            <label class="field-label" for="studentName">اسم الطالب / الطالبة (يظهر في تقرير النتيجة):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="اكتب اسمك هنا..." />
+          </div>
+
+          <div>
+            <span class="field-label">1) اختر نطاق الاختبار:</span>
+            <div class="option-grid" id="scopeSelector">
+              <div class="choice-card active" data-scope="all">
+                <span class="choice-card-tag">الأشمل للمراجعة</span>
+                <div class="choice-card-title">الاختبار الشامل (كل الفقرات)</div>
+                <div class="choice-card-desc">جميع الأسئلة الـ 40 من فقرات الدرس الأربع</div>
+              </div>
+              <div class="choice-card" data-scope="quick20">
+                <span class="choice-card-tag">اختبار سريع</span>
+                <div class="choice-card-title">اختبار متوازن (20 سؤالاً)</div>
+                <div class="choice-card-desc">5 أسئلة عشوائية من كل فقرة من فقرات الدرس</div>
+              </div>
+              <div class="choice-card" data-scope="single">
+                <span class="choice-card-tag">فقرة محددة</span>
+                <div class="choice-card-title">التدرب على فقرة واحدة</div>
+                <div class="choice-card-desc">اختر فقرة محددة من الفقرات الأربع (10 أسئلة لكل فقرة)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filters-box">
+            <div id="modelFilterWrap" class="hidden">
+              <label class="field-label" for="modelFilter">اختر الفقرة:</label>
+              <select id="modelFilter" class="select-input">
+                <option value="1">القسم الأول: الأسلوب الخبري والإنشائي والتشبيه وأركانه — 10 أسئلة</option>
+                <option value="2">القسم الثاني: العلاقات بين الجمل ووسائل التوكيد — 10 أسئلة</option>
+                <option value="3">القسم الثالث: الموسيقى والسجع والتجانس والتوازن الموسيقي — 10 أسئلة</option>
+                <option value="4">القسم الرابع: أدوات الربط وأنواع النصوص والعاطفة وبنية النص — 10 أسئلة</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="typeFilter">نوع الأسئلة:</label>
+              <select id="typeFilter" class="select-input">
+                <option value="all">الكل (اختيار من متعدد + صواب وخطأ)</option>
+                <option value="mcq">اختيار من متعدد فقط (37 سؤالاً)</option>
+                <option value="tf">صواب وخطأ فقط (3 أسئلة)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="skillFilter">المهارة المستهدفة:</label>
+              <select id="skillFilter" class="select-input">
+                <option value="all">جميع المهارات</option>
+                <option value="الأساليب والتشبيه">الأساليب والتشبيه</option>
+                <option value="العلاقات والتوكيد">العلاقات والتوكيد</option>
+                <option value="الموسيقى والمحسنات">الموسيقى والمحسنات</option>
+                <option value="أنواع النصوص وبنيتها">أنواع النصوص وبنيتها</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">2) اختر نظام الاختبار:</span>
+            <div class="option-grid" id="modeSelector">
+              <div class="choice-card active" data-mode="practice">
+                <span class="choice-card-tag">الأفضل للمذاكرة</span>
+                <div class="choice-card-title">وضع التدريب والتعليل الفوري</div>
+                <div class="choice-card-desc">تظهر الإجابة الصحيحة والتعليل مباشرة فور اختيارك لكل سؤال.</div>
+              </div>
+              <div class="choice-card" data-mode="exam">
+                <span class="choice-card-tag">اختبار تقييمي</span>
+                <div class="choice-card-title">وضع محاكي الامتحان الرسمي</div>
+                <div class="choice-card-desc">تُجيب عن جميع الأسئلة أولاً ثم تظهر الدرجة والتقرير الكامل بعد التسليم.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="toggles-row">
+            <div class="toggles-group">
+              <label class="toggle-item">
+                <input type="checkbox" id="enableTimer" checked />
+                تفعيل المؤقت الزمني
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="shuffleQuestions" />
+                خلط ترتيب الأسئلة عشوائياً
+              </label>
+            </div>
+            <div class="pool-preview" id="poolPreview">جاهز للتشغيل: 40 سؤالاً</div>
+          </div>
+
+          <div class="start-actions">
+            <button class="btn btn-teal btn-start" id="startExamBtn">ابدأ الاختبار الآن ←</button>
+          </div>
+        </div>
+
+        <div class="signature-strip">
+          منصة الأستاذ محمود مطر التعليمية • سلسلة التفوق في اللغة العربية
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EXAM SCREEN ==================== -->
+    <section id="examScreen" class="hidden">
+      <div class="progress-wrap">
+        <span class="progress-text" id="progressLabel">سؤال 1 من 40</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+        <span class="progress-text" id="progressPct">0%</span>
+        <button class="btn btn-outline btn-sm mobile-map-btn" id="openMobileMapBtn">الخريطة</button>
+      </div>
+
+      <div class="exam-layout">
+        <div>
+          <div class="question-card">
+            <div class="q-header">
+              <div class="q-badges">
+                <span class="badge badge-primary" id="qNumBadge">السؤال 1</span>
+                <span class="badge badge-gold" id="qModelBadge">الفقرة (1)</span>
+                <span class="badge badge-teal" id="qSkillBadge">الفهم والاستيعاب</span>
+              </div>
+              <button class="flag-btn" id="flagBtn">⚑ تمييز للمراجعة</button>
+            </div>
+
+            <div class="passage-box">
+              <div class="passage-head">
+                <span class="passage-label">اقرأ الفقرة التالية من درس البلاغة ثم أجب:</span>
+                <button class="passage-toggle" id="togglePassageBtn">إخفاء الفقرة</button>
+              </div>
+              <div class="passage-text" id="passageText"></div>
+            </div>
+
+            <div class="q-text" id="qText"></div>
+            <div class="options-list" id="optionsList"></div>
+
+            <div class="instant-feedback hidden" id="instantFeedback">
+              <div class="instant-feedback-title" id="instantFeedbackTitle"></div>
+              <div class="instant-feedback-reason" id="instantFeedbackReason"></div>
+            </div>
+
+            <div class="q-footer">
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" id="prevBtn">→ السابق</button>
+                <button class="btn btn-outline btn-sm" id="clearChoiceBtn">مسح الاختيار</button>
+              </div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="nextBtn">التالي ←</button>
+                <button class="btn btn-gold btn-sm hidden" id="finishBtn">إنهاء وتسليم ✓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="nav-card" id="navCard">
+          <div class="nav-title">
+            <span>خريطة الأسئلة</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="navSummary" style="font-size:0.8rem; color:var(--muted);">0 / 40</span>
+              <button class="btn btn-outline btn-sm nav-close-mobile" id="closeMobileMapBtn">إغلاق ✕</button>
+            </div>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div class="nav-legend">
+            <div class="legend-item"><span class="swatch" style="background:var(--teal);"></span> مُجاب</div>
+            <div class="legend-item"><span class="swatch" style="background:#F8FAFC; border:1px solid #CBD5E1;"></span> غير مُجاب</div>
+            <div class="legend-item"><span class="swatch" style="background:#F59E0B;"></span> مميّز للمراجعة</div>
+            <div class="legend-item"><span class="swatch" style="background:#EFF6FF; border:2px solid var(--primary);"></span> السؤال الحالي</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="resultsScreen" class="hidden">
+      <div class="results-header">
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring-inner">
+            <div class="score-pct" id="resPct">0%</div>
+            <div class="score-sub" id="resGrade">تقدير</div>
+          </div>
+        </div>
+        <div style="width:100%;">
+          <h2 style="font-size:1.3rem; margin-bottom:4px;">تقرير نتيجة اختبار درس البلاغة</h2>
+          <p id="resStudentMeta" style="color:#CBD5E1; font-size:0.85rem;"></p>
+          <p id="resMotivation" style="color:#FDE68A; font-size:0.88rem; font-weight:800; margin-top:4px;"></p>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiCorrect" style="color:#4ADE80;">0</div>
+              <div class="kpi-lbl">إجابات صحيحة</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiWrong" style="color:#F87171;">0</div>
+              <div class="kpi-lbl">إجابات خاطئة</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiSkipped" style="color:#FBBF24;">0</div>
+              <div class="kpi-lbl">بدون إجابة</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiScore" style="color:#FDE68A;">0 / 40</div>
+              <div class="kpi-lbl">الدرجة الإجمالية</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiTime">00:00</div>
+              <div class="kpi-lbl">الزمن المستغرق</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn btn-danger hidden" id="retryWrongBtn">التدرب على الأخطاء فقط</button>
+        <button class="btn btn-teal" id="restartSameBtn">إعادة نفس الاختبار</button>
+        <button class="btn btn-primary" id="backHomeBtn">تغيير الإعدادات</button>
+        <a class="btn btn-gold" href="index.html">🏠 العودة للمنصة الرئيسية</a>
+        <button class="btn btn-outline" onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">تحليل الأداء حسب المهارات اللغوية</div>
+        <div class="analytics-grid" id="skillBars"></div>
+      </div>
+
+      <div class="panel" id="modelAnalyticsPanel">
+        <div class="panel-title">تحليل الأداء حسب فقرات الدرس</div>
+        <div class="analytics-grid" id="modelBars"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">التغذية الراجعة التفصيلية والإجابات النموذجية مع التعليل</div>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="wrong">الأخطاء والمتروكة فقط</button>
+          <button class="filter-tab" data-filter="all">جميع الأسئلة</button>
+          <button class="filter-tab" data-filter="correct">الإجابات الصحيحة</button>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • اختبار درس البلاغة والتذوق الأدبي — الصف الثالث الإعدادي
+  </footer>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal-box">
+      <h3>تأكيد تسليم الاختبار</h3>
+      <p id="confirmModalText"></p>
+      <div class="modal-actions">
+        <button class="btn btn-teal" id="confirmSubmitYes">نعم، اعرض النتيجة</button>
+        <button class="btn btn-outline" id="confirmSubmitNo">رجوع للمراجعة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASSAGES = {"1": "«الأسلوب الخبري والإنشائي والتشبيه (ص1):\n• الأسلوب الخبري: هو الذي يحتمل الصدق والكذب، وأثره البلاغي: يفيد التقرير (مثل: تشرق الشمس من المشرق / القناعة كنز / أنا جزء من هواك / لا يفرق بين غني وفقير).\n• الأسلوب الإنشائي: هو الذي لا يحتمل الصدق والكذب، وأثره البلاغي: يجذب انتباه القارئ ويثير الذهن ويعزز المشاعر، وأنواعه:\n  الأمر (تعالوا نقل للصعب أهلاً – نصح / ارحمنا – دعاء) | النهي (لا تهمل دروسك) | الاستفهام (ماذا أريد من الحياة؟ – نفي) | النداء (يا شباب النيل – تعظيم / يا رب – دعاء) | التعجب (ما أجدر هذا أن يكون كاتبًا بعد! / ما أبعد الفارق بين اليد العليا واليد السفلى!) | التمني (ليتك تصنع مستقبلك).\n• التشبيه: له 4 أركان (المشبه، المشبه به، أداة التشبيه، وجه الشبه)، وقد يُحذف ركن أو أكثر مثل (القرآن نور). أمثلة: (مصر هي المحراب والجنة الكبرى) – (كأن العالم نجم في إرشاد الناس) – (رسمنا على القلب وجه الوطن). وكل تشبيه تعبير مجازي يجعل الوصف أكثر جاذبية ويثير خيال القارئ.»", "2": "«العلاقات بين الجمل ووسائل التوكيد (ص2–3):\n• النتيجة: تكون الجملة الثانية مترتبة على الأولى (جواب الشرط / جواب الطلب / حتى + ماضي): «من يفتدِ للنصر ينتزع النصرا»، «أصبحت الأدوات الذكية جزءًا من حياتنا مما أثر تأثيرًا عميقًا»، «تنقّل صلاح بين أندية كبيرة حتى أصبح نجمًا».\n• التعليل: تكون الثانية سببًا للأولى (بسبب / لأن / حتى + مضارع / فاء بمعنى لأن / لكي): «وغناك يا مصر طول الزمن ليبقى شبابك جيلاً فجيلا»، «فاسعَ أن تكون كتبه للمستشفى ليكون علمه في خدمة المرضى».\n• الاستدراك: (بل – لكن – غير أن): «لو استغلها لكانت كفيلة بمنحه الميدالية الذهبية، لكن ما حدث بعد ذلك أذهل العالم».\n• التفصيل بعد الإجمال: ذكر الشيء مجملاً ثم تفصيل أجزائه: «الخماسي رياضة تتطلب خمس مهارات: المبارزة، السباحة، ركوب الخيل، الرماية، الجري».\n• أدوات ووسائل التوكيد: (إنَّ / أنّ / إنَّ + اللام: إن العلم لنور / إنما / قد، لقد + الماضي / النفي والاستثناء: لا نجاح إلا بجهد / التكرار: الوطن بيت، الوطن أمان، الوطن فخر / التقديم والتأخير: انتصر في الحرب جيشنا الباسل).»", "3": "«الموسيقى والسجع والتجانس والتوازن الموسيقي (ص3–5):\n• الموسيقى الداخلية: التكرار والتجانس الذي يقصد به الجمال الموسيقي والترنم.\n• الموسيقى الخارجية: المتولدة من وحدة الوزن والقافية (مثل: الليالي العذب... الأخضر / رياض الصفا... الأنضر).\n• السجع: توافق أواخر الجمل في الحرف الأخير وحركته، ويقع في النثر فقط لا في الشعر، ويكسب الكلام نغمة موسيقية تطرب السمع:\n  مثال 1: (الإنسان بآدابه، لا بزيه وثيابه). مثال 2: (من جدّ وجد، ومن زرع حصد).\n• التجانس: كلمتان تتفقان في معظم الحروف دون تشابه في المعنى، وقيمته: إحداث نغمة موسيقية تطرب الأذن:\n  (أمي تحمل همّي / أحب السرور وأكره الشرور / صديقي سمير خير سمير / يضع الطالب كفّه على فكّه / أرقّهم ما دمت في أرضهم).\n• التوازن الموسيقي: تقسيم البيت لجمل قصيرة متساوية في الطول والإيقاع يعطي جرسًا موسيقيًا: (نتفاخر بصبابتنا، نتفاخر بكآبتنا، نتفاخر بعنائنا).»", "4": "«أدوات الربط وأنواع النصوص والعاطفة وبنية النص والأثر البعيد للكلمات (ص4–5):\n• أدوات الربط: العطف والجمع (و، ف، علاوة على ذلك، بالإضافة إلى، فضلاً عن) | التفسير (أي، هو ما يعني) | السبب والنتيجة (فقد، لأن، بسبب، لذا، لذلك، لأجل ذلك، بناءً على ذلك، من هنا) | المقارنة والتشبيه (كما، هكذا، بينما، مثل، شبيه، نظير، بالطريقة نفسها) | التعارض (إلا أن، غير أن، لكن، بالعكس، أما، بخلاف ذلك) | إعطاء مثال (مثلاً، على سبيل المثال، نحو، من هذا القبيل).\n• النص الأدبي مقابل النص المعلوماتي (غير الأدبي): الأدبي يعتمد على المشاعر والخيال والتعبيرات التصويرية (الشعر، الرواية، القصة)؛ المعلوماتي يعرض حقائق ومعلومات علمية أو تاريخية بأسلوب مباشر خالٍ من المشاعر (المقال العلمي، التقارير، القاموس).\n• العاطفة: (الفرح/الحزن، التفاؤل/التشاؤم، الإعجاب/الانبهار، الحب/الكره، الخوف/الرحمة، الفخر/الكبرياء).\n• بنية النص: السرد | السبب والنتيجة | المقارنة | الوصف | المشكلة والحل | التسلسل.\n• الأثر البعيد للكلمات: «يسعفك» توحي بالسرعة وقت الأزمات، «التروي» توحي بالحكمة والتثبت.»"};
+    const ALL_QUESTIONS = [{"model": 1, "type": "mcq", "skill": "الأساليب والتشبيه", "q": "ما الفرق الأساسي والأثر البلاغي بين الأسلوب الخبري والأسلوب الإنشائي؟", "options": ["الخبري يأتي في الشعر فقط • والإنشائي في النثر فقط", "الخبري يحتمل الصدق والكذب ويفيد التقرير • والإنشائي لا يحتملهما ويجذب الانتباه ويثير الذهن", "الخبري لا يحتمل الصدق والكذب • والإنشائي يفيد التقرير فقط", "كلاهما يؤدي نفس الوظيفة دون فرق"], "ans": 1, "reason": "الأسلوب الخبري يقرر الحقائق (ويحتمل الصدق والكذب)، بينما الإنشائي يثير الذهن ويجذب الانتباه.", "id": 1}, {"model": 1, "type": "mcq", "skill": "الأساليب والتشبيه", "q": "ما نوع الأسلوب وغرضه في «يا شبابَ النيلِ» وفي «يا ربِّ» على الترتيب؟", "options": ["إنشائي تعجب • وإنشائي تمنٍ", "إنشائي نداء للتعظيم • وإنشائي نداء للدعاء", "خبري للتقرير • وإنشائي للنهي", "إنشائي استفهام للنفي • وإنشائي أمر للنصح"], "ans": 1, "reason": "نداء شباب النيل للتعظيم والاستنهاض، ونداء الله تعالى (يا رب) غرضه الدعاء.", "id": 2}, {"model": 1, "type": "mcq", "skill": "الأساليب والتشبيه", "q": "ما نوع الأسلوب وغرضه في «تعالوا نقُل للصعب أهلاً» وفي «لا تهملْ دروسك»؟", "options": ["كلاهما خبري للتقرير", "إنشائي استفهام • وإنشائي نداء", "إنشائي تمنٍ • وإنشائي تعجب", "إنشائي أمر للنصح والإرشاد • وإنشائي نهي للنصح والتحذير"], "ans": 3, "reason": "«تعالوا» أمر غرضه النصح، و«لا تهمل» نهي غرضه النصح والتحذير.", "id": 3}, {"model": 1, "type": "mcq", "skill": "الأساليب والتشبيه", "q": "في قول الكاتب: «ما أبعدَ الفارقَ بين اليد العليا واليد السفلى!»، ما نوع الأسلوب؟", "options": ["أسلوب إنشائي تعجب", "أسلوب إنشائي تمنٍ", "أسلوب خبري نفي", "أسلوب إنشائي استفهام"], "ans": 0, "reason": "الصيغة على وزن «ما أفعَلَ» مع علامة التعجب أسلوب تعجب يبرز عظمة الفرق.", "id": 4}, {"model": 1, "type": "mcq", "skill": "الأساليب والتشبيه", "q": "ما نوع الأسلوب في «ليتك تصنع مستقبلك» وفي «ماذا أريد من الحياة؟» (حين يُراد النفي) على الترتيب؟", "options": ["إنشائي نهي • وخبري", "إنشائي تعجب • وإنشائي نداء", "خبري • وإنشائي أمر", "إنشائي تمنٍ • وإنشائي استفهام غرضه النفي"], "ans": 3, "reason": "«ليت» أداة تمنٍ، و«ماذا أريد من الحياة؟» استفهام يفيد النفي.", "id": 5}, {"model": 1, "type": "mcq", "skill": "الأساليب والتشبيه", "q": "أيّ الجمل الآتية تمثّل «أسلوبًا خبريًّا» يفيد التقرير؟", "options": ["يا شباب النيل انهضوا", "أنا جزء من هواك • لا يفرق بين غني وفقير", "ماذا أريد من الحياة؟", "ليتك تصنع مستقبلك"], "ans": 1, "reason": "الخبري يحتمل الصدق والكذب ويفيد التقرير (إثباتًا أو نفيًا) كما في جدول ص1.", "id": 6}, {"model": 1, "type": "mcq", "skill": "الأساليب والتشبيه", "q": "ما أركان التشبيه الأربعة الكاملة؟", "options": ["الوزن • القافية • السجع • التجانس", "المبتدأ • الخبر • الفعل • الفاعل", "المشبه • المشبه به • أداة التشبيه • وجه الشبه", "السبب • النتيجة • الشرط • الجواب"], "ans": 2, "reason": "أركان التشبيه الأربعة: المشبه (الطرف الأدنى)، المشبه به (الأعلى)، الأداة، وجه الشبه.", "id": 7}, {"model": 1, "type": "mcq", "skill": "الأساليب والتشبيه", "q": "في قوله «كأنَّ العالمَ نجمٌ في إرشاد الناس»، ما الأركان الأربعة للتشبيه على الترتيب؟", "options": ["العالم • إرشاد • نجم • كأن", "نجم • العالم • في • كأن", "إرشاد الناس • العالم • نجم • كأن", "العالم (مشبه) • نجم (مشبه به) • كأنَّ (أداة) • في إرشاد الناس (وجه الشبه)"], "ans": 3, "reason": "التشبيه هنا تام الأركان كما جاء في جدول ص1 من المذكرة.", "id": 8}, {"model": 1, "type": "mcq", "skill": "الأساليب والتشبيه", "q": "ما الأركان المحذوفة في التشبيه «القرآنُ نورٌ» وفي «مصرُ هي المحرابُ»؟", "options": ["أداة التشبيه ووجه الشبه", "المشبه والمشبه به", "المشبه به ووجه الشبه فقط", "المشبه والأداة فقط"], "ans": 0, "reason": "ذُكر الطرفان فقط (المشبه والمشبه به) وحُذفت الأداة ووجه الشبه لقوة العلاقة بينهما.", "id": 9}, {"model": 1, "type": "tf", "skill": "الأساليب والتشبيه", "q": "كل تشبيه يُعدّ تعبيرًا مجازيًّا، وتأثيره البلاغي أنه يجعل الوصف أكثر جاذبية ويثير خيال القارئ.", "options": ["صواب", "خطأ"], "ans": 0, "reason": "العبارة صحيحة تمامًا ومطابقة لملاحظات ص1 في المذكرة.", "id": 10}, {"model": 2, "type": "mcq", "skill": "العلاقات والتوكيد", "q": "ما علاقة الجملة الثانية بالأولى في: «مَن يفتدِ للنصر ينتزعِ النصرا» وفي «تنقّل صلاح بين أندية كبيرة حتى أصبح نجمًا»؟", "options": ["نتيجة لما قبلها (جواب شرط / حتى + ماضٍ)", "استدراك", "تفصيل بعد إجمال", "تعليل لما قبلها"], "ans": 0, "reason": "جواب الشرط و(حتى + الفعل الماضي) يدلان على الترتب والنتيجة.", "id": 11}, {"model": 2, "type": "mcq", "skill": "العلاقات والتوكيد", "q": "ما علاقة «ليبقى شبابك جيلاً فجيلا» و«ليكون علمه في خدمة المرضى» بما قبلهما؟", "options": ["تعليل لما قبلهما (بيان السبب)", "استدراك", "نتيجة مترتبة على شرط", "تضاد ومقابلة"], "ans": 0, "reason": "لام التعليل + الفعل المضارع (ليبقى / ليكون) تعلّل سبب الفعل وتوضح الغاية منه.", "id": 12}, {"model": 2, "type": "mcq", "skill": "العلاقات والتوكيد", "q": "ما الأداة الدالة على علاقة «الاستدراك» في: «لو استغلها لكانت كفيلة بمنحه الذهبية، لكن ما حدث أذهل العالم»؟", "options": ["حتى + ماضٍ", "لأن (ومثلها: بسبب)", "لكن (ومثلها: بل، غير أن)", "إلى (ومثلها: على)"], "ans": 2, "reason": "أدوات الاستدراك الواردة في ص2 هي: بل، لكن، غير أن.", "id": 13}, {"model": 2, "type": "mcq", "skill": "العلاقات والتوكيد", "q": "ما العلاقة البلاغية في: «الخماسي رياضة تتطلب خمس مهارات: المبارزة، السباحة، ركوب الخيل، الرماية، الجري»؟", "options": ["استدراك", "تفصيل بعد إجمال", "مقارنة وتعارض", "تعليل لما قبله"], "ans": 1, "reason": "ذُكر العدد مجملاً (خمس مهارات) ثم فُصّلت أجزاء المهارات واحدةً تلو الأخرى.", "id": 14}, {"model": 2, "type": "mcq", "skill": "العلاقات والتوكيد", "q": "ما العلاقة في «… لأنني قد عرفت أنني أحب» و«حتى + مضارع» و«الفاء بمعنى لأن»؟", "options": ["نتيجة لما قبلها", "تفصيل بعد إجمال", "تعليل لما قبلها", "تضاد"], "ans": 2, "reason": "كلها من أدوات التعليل التي توضح سبب حدوث الجملة الأولى.", "id": 15}, {"model": 2, "type": "mcq", "skill": "العلاقات والتوكيد", "q": "ما وسيلتا التوكيد في «إنّ العلمَ لنورٌ» وفي «إنّما ذكرى الشهداء باقيةٌ» على الترتيب؟", "options": ["النفي والاستثناء • التكرار", "«إنَّ + اللام» • أسلوب القصر بـ «إنّما»", "القسم • النداء", "قد + الماضي • التقديم والتأخير"], "ans": 1, "reason": "اللام المزحلقة مع إنَّ تقوي التوكيد، و«إنّما» أداة قصر وتوكيد.", "id": 16}, {"model": 2, "type": "mcq", "skill": "العلاقات والتوكيد", "q": "ما وسيلة التوكيد في: «لا نجاحَ إلا بجهدٍ» وفي «انتصر في الحرب جيشُنا الباسلُ» على الترتيب؟", "options": ["التكرار • إنّما", "قد + الماضي • إنَّ", "أنَّ • اللام", "النفي والاستثناء (لا ... إلا) • التقديم والتأخير (تقديم الجار والمجرور)"], "ans": 3, "reason": "النفي والاستثناء يفيد القصر والتوكيد، وتقديم «في الحرب» على الفاعل «جيشنا» يفيد التخصيص والتوكيد.", "id": 17}, {"model": 2, "type": "mcq", "skill": "العلاقات والتوكيد", "q": "ما وسيلة التوكيد في: «الوطنُ بيتٌ، الوطنُ أمانٌ، الوطنُ فخرٌ لكل زمان»؟", "options": ["التكرار اللفظي لكلمة «الوطن»", "قد والفعل الماضي", "النفي والاستثناء", "إنَّ واللام"], "ans": 0, "reason": "تكرار الكلمة يرسّخ معناها ومكانتها في نفس القارئ.", "id": 18}, {"model": 2, "type": "mcq", "skill": "العلاقات والتوكيد", "q": "ما وسيلة التوكيد في «قد فهمنا النحو» وفي «لقد كتب الشهداء أسماءهم في سجل الخالدين»؟", "options": ["التقديم والتأخير", "قد + الفعل المضارع", "قد / لقد + الفعل الماضي", "الاستدراك"], "ans": 2, "reason": "دخول «قد» أو «لقد» على الفعل الماضي يفيد التحقيق والتوكيد.", "id": 19}, {"model": 2, "type": "tf", "skill": "العلاقات والتوكيد", "q": "أسلوب التوكيد يُستعمل لتقوية المعنى وإزالة الشك وإظهاره إظهارًا واضحًا مؤثرًا.", "options": ["صواب", "خطأ"], "ans": 0, "reason": "العبارة صحيحة ومطابقة لتعريف التوكيد ص3.", "id": 20}, {"model": 3, "type": "mcq", "skill": "الموسيقى والمحسنات", "q": "ما تعريف «السجع»؟ وأين يقع؟ وما أثره البلاغي؟", "options": ["توافق أواخر الجمل في الحرف الأخير وحركته • ويقع في النثر فقط لا الشعر • ويكسب الكلام نغمة موسيقية تطرب السمع", "توافق الكلمات في المعنى • ويقع في الشعر فقط", "تقسيم البيت الشعري لأقسام متساوية", "اختلاف أواخر الجمل • ويفيد التقرير"], "ans": 0, "reason": "السجع من محسنات النثر فقط، ومثاله: «الإنسان بآدابه لا بزيه وثيابه»، و«من جدّ وجد، ومن زرع حصد».", "id": 21}, {"model": 3, "type": "mcq", "skill": "الموسيقى والمحسنات", "q": "أي الأمثلة الآتية يمثّل «السجع»؟", "options": ["يا شباب النيل اتحدوا", "القرآن نورٌ يهدي الناس", "ما أجملَ هذا الصباح!", "من جدَّ وجدَ، ومن زرعَ حصدَ (وكذلك: الإنسان بآدابه لا بزيه وثيابه)"], "ans": 3, "reason": "توافقت الفاصلتان في الدال المفتوحة (وجدَ / حصدَ) في نثر فني.", "id": 22}, {"model": 3, "type": "mcq", "skill": "الموسيقى والمحسنات", "q": "ما تعريف «التجانس» (الجناس) كما ورد في ص4؟ وما قيمته الفنية؟", "options": ["كلمتان متطابقتان في المعنى تمامًا", "كلمتان متضادتان في المعنى", "حذف أداة التشبيه ووجه الشبه", "كلمتان تتفقان في معظم الحروف دون تشابه في المعنى • لإحداث نغمة موسيقية تطرب الأذن"], "ans": 3, "reason": "التجانس يمنح الجملة إيقاعًا موسيقيًّا جذابًا مع تنوّع المعنى.", "id": 23}, {"model": 3, "type": "mcq", "skill": "الموسيقى والمحسنات", "q": "أيّ زوج من الكلمات التالية في أمثلة المذكرة ص4 يمثّل «التجانس»؟", "options": ["الفرح / السعادة", "القلم / الكتاب", "النجاح / الفشل", "السرور / الشرور • كفّه / فكّه • أمي / همّي • سمير / سمير"], "ans": 3, "reason": "كلها أمثلة مباشرة من المذكرة ص4 لتوافق الحروف واختلاف المعنى.", "id": 24}, {"model": 3, "type": "mcq", "skill": "الموسيقى والمحسنات", "q": "ما المقصود بـ «التوازن الموسيقي» في قوله: «نتفاخر بصبابتنا، نتفاخر بكآبتنا، نتفاخر بعنائنا»؟", "options": ["أسلوب التوكيد بالنفي والاستثناء", "استخدام التشبيه التام", "تقسيم البيت لجمل قصيرة متساوية في الطول والإيقاع يعطي جرسًا موسيقيًّا", "استخدام أداة استدراك"], "ans": 2, "reason": "تساوي الجمل الثلاث في الطول والإيقاع يحدث توازنًا موسيقيًّا واضحًا (ص5).", "id": 25}, {"model": 3, "type": "mcq", "skill": "الموسيقى والمحسنات", "q": "ما المقصود بـ «الموسيقى الخارجية» في الأبيات الشعرية؟", "options": ["السجع في المقالات", "التكرار اللفظي داخل البيت الواحد", "المتولدة من وحدة الوزن والقافية", "استخدام أدوات الربط"], "ans": 2, "reason": "الموسيقى الخارجية تنتج عن وحدة الوزن الشعري وتكرار حرف القافية.", "id": 26}, {"model": 3, "type": "mcq", "skill": "الموسيقى والمحسنات", "q": "ما المقصود بـ «الموسيقى الداخلية» في الشعر؟", "options": ["المتولدة من التكرار والتجانس وحسن انتقاء الألفاظ التي لا يُقصد بها غير جمال الترنم", "عدد كلمات القصيدة", "وحدة حرف الروي في آخر الأبيات فقط", "وحدة الوزن الشعري فقط"], "ans": 0, "reason": "الموسيقى الداخلية تنبع من التجانس والتكرار وتناغم الألفاظ داخل البيت.", "id": 27}, {"model": 3, "type": "mcq", "skill": "الموسيقى والمحسنات", "q": "في قولنا: «صديقي سميرٌ خيرُ سميرٍ»، العلاقة بين الكلمتين (سمير الأولى وسمير الثانية):", "options": ["استدراك", "تشبيه بليغ", "تضاد يوضح المعنى", "تجانس تام (الأولى اسم شخص، والثانية بمعنى جليس وصديق)"], "ans": 3, "reason": "اتفق اللفظان في الحروف والشكل واختلف المعنى، فهو تجانس يعطي جرسًا موسيقيًّا.", "id": 28}, {"model": 3, "type": "mcq", "skill": "الموسيقى والمحسنات", "q": "في قولنا: «لا تهمل دروسك» و«ما أبعد الفارق!»، هل يقع السجع فيهما؟", "options": ["لا يقع السجع؛ لعدم وجود فاصلتين متوافقتين في الحرف الأخير", "نعم يقع السجع لأنهما إنشائيان", "نعم يقع السجع في آخر كلمة دروسك", "السجع يقع في كل جملة قصيرة"], "ans": 0, "reason": "يشترط للسجع وجود جملتين متتاليتين أو أكثر في النثر تنتهيان بالحرف ذاته وحركته.", "id": 29}, {"model": 3, "type": "tf", "skill": "الموسيقى والمحسنات", "q": "يُشترط في السجع أن يقع في النثر الفني، ولا يُطلق اسم السجع على قافية الشعر.", "options": ["صواب", "خطأ"], "ans": 0, "reason": "العبارة صحيحة؛ المذكرة ص3 تنص صراحةً على أنه «يقع في النثر فقط، لا في الشعر».", "id": 30}, {"model": 4, "type": "mcq", "skill": "أنواع النصوص وبنيتها", "q": "أيّ مجموعة من أدوات الربط الآتية تُستخدم لـ «العطف والجمع» وإضافة فكرة؟", "options": ["لذا • لذلك • بناءً على ذلك • من هنا", "إلا أن • غير أن • لكن • بالعكس", "على سبيل المثال • نحو • من هذا القبيل", "و • ف • علاوة على ذلك • بالإضافة إلى ذلك • فضلاً عن"], "ans": 3, "reason": "هذه الأدوات تجمع وتضيف الأفكار وتجعل النص مترابطًا (ص4).", "id": 31}, {"model": 4, "type": "mcq", "skill": "أنواع النصوص وبنيتها", "q": "أيّ مجموعة من أدوات الربط تُستخدم لـ «المقارنة والتعارض» وإبراز الاختلاف؟", "options": ["فقد • لأن • بسبب • لذا", "مثلاً • نحو • على سبيل المثال", "إلا أن • غير أن • لكن • بالعكس • أما • بينما • بخلاف ذلك", "أي • هو ما يعني • أعني"], "ans": 2, "reason": "تُستخدم لإظهار التباين أو الاستدراك والمقارنة بين فكرتين.", "id": 32}, {"model": 4, "type": "mcq", "skill": "أنواع النصوص وبنيتها", "q": "ما الفرق بين «النص الأدبي» و«النص المعلوماتي (غير الأدبي)»؟", "options": ["الأدبي يعتمد على الأرقام فقط • والمعلوماتي يعتمد على الشعر", "الأدبي يعتمد على المشاعر والخيال والتصوير للتأثير • والمعلوماتي يعتمد على الحقائق والأرقام بأسلوب مباشر", "كلاهما يخلو من الحقائق", "الأدبي يُكتب في القواميس والتقارير العلمية فقط"], "ans": 1, "reason": "النص الأدبي (الشعر والرواية والقصة) غايته التأثير وإثارة المشاعر، بينما المعلوماتي غايته تقديم الحقائق العلمية بوضوح (ص4).", "id": 33}, {"model": 4, "type": "mcq", "skill": "أنواع النصوص وبنيتها", "q": "ما «بنية النص» في عبارة: «مضى محمود نحو مكتب المدير دون تردد ليواجهه»؟", "options": ["السبب والنتيجة", "السرد (تحكي حدثًا وقصة)", "المقارنة", "المشكلة والحل"], "ans": 1, "reason": "تعتمد على سرد حدث شخصي متسلسل (ص5).", "id": 34}, {"model": 4, "type": "mcq", "skill": "أنواع النصوص وبنيتها", "q": "ما «بنية النص» في: «أدّى غياب التخطيط إلى تعثّر المشروع» وفي «الطريقة التقليدية تلتزم بالحفظ، أما التعليم الحديث فبحث وتفكير» على الترتيب؟", "options": ["التسلسل • السبب والنتيجة", "السبب والنتيجة • المقارنة", "المشكلة والحل • الوصف", "الوصف • السرد"], "ans": 1, "reason": "الأولى تربط بين سبب (غياب التخطيط) ونتيجة (التعثر)، والثانية تقارن بين أسلوبين في التعليم (ص5).", "id": 35}, {"model": 4, "type": "mcq", "skill": "أنواع النصوص وبنيتها", "q": "ما «بنية النص» في: «تفاقمت مشكلة التلوث في المدن؛ لذلك وضعت الدولة قوانين لمنع رمي المخلفات»؟", "options": ["السرد", "المشكلة والحل", "الوصف", "التسلسل الزمني فقط"], "ans": 1, "reason": "تعرض مشكلة قائمة (التلوث) وتقترح وتطبق حلاً لها (وضع قوانين) (ص5).", "id": 36}, {"model": 4, "type": "mcq", "skill": "أنواع النصوص وبنيتها", "q": "ما «بنية النص» في: «في البداية كان الأمر مجرد فكرة، ثم أصبح مشروعًا» وفي «كانت الغرفة ضيقة تفوح منها رائحة الورق القديم» على الترتيب؟", "options": ["التسلسل • الوصف", "السرد • السبب والنتيجة", "السبب والنتيجة • السرد", "المقارنة • المشكلة والحل"], "ans": 0, "reason": "«في البداية... ثم» تدل على التسلسل الزمني، والثانية تصف المكان وحواسه (ص5).", "id": 37}, {"model": 4, "type": "mcq", "skill": "أنواع النصوص وبنيتها", "q": "ما «الأثر البعيد» لكلمة «يسعفك» في «يسعفك وقت الشدة»؟", "options": ["توحي بالتباطؤ والتردد", "توحي بالكبرياء", "توحي بالسرعة وقت الأزمات، وتدعم فكرة الكاتب بأن الصديق الحقيقي يظهر وقت الشدائد", "توحي بالحزن واليأس"], "ans": 2, "reason": "مطابق لنموذج إجابة المذكرة ص5 (سؤال الأثر البعيد للكلمات).", "id": 38}, {"model": 4, "type": "mcq", "skill": "أنواع النصوص وبنيتها", "q": "ما «الأثر البعيد» لكلمة «التروّي» في «لا بد من التروي والتثبت»؟", "options": ["توحي بالتهور والعجلة", "توحي بالخوف", "توحي بالحكمة والتأني، وتدعم فكرة الكاتب بأهمية الفكر الرصين قبل اتخاذ القرار", "توحي بالغضب الشديد"], "ans": 2, "reason": "«التروي» يعبر عن الحكمة والهدوء قبل الحكم أو اتخاذ القرار.", "id": 39}, {"model": 4, "type": "mcq", "skill": "أنواع النصوص وبنيتها", "q": "ما الطريقة الصحيحة للإجابة عن سؤال «استنتج العاطفة المسيطرة على الشاعر أو الكاتب»؟", "options": ["نقول: «الإحساس الذي يسيطر على الكاتب أو الشاعر هو…» (كالفخر، الإعجاب، التفاؤل، الحب، الحزن)", "نعدّ حروف القافية فقط", "نستخرج اسم فاعل واسم مفعول", "نحدد أصل الألف اللينة"], "ans": 0, "reason": "تتنوع العاطفة بين الفرح والحزن والتفاؤل والإعجاب والحب والفخر والرحمة (ص4).", "id": 40}];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const MODELS = [1, 2, 3, 4];
+
+    const state = {
+      scope: "all",
+      mode: "practice",
+      enableTimer: true,
+      shuffle: false,
+      studentName: "",
+      activeQuestions: [],
+      currentIndex: 0,
+      answers: {},
+      flagged: new Set(),
+      passageVisible: true,
+      timerId: null,
+      totalSeconds: 0,
+      remainingSeconds: 0,
+      startTimeMs: 0,
+      reviewFilter: "wrong"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionPool() {
+      const typeF = $("typeFilter").value;
+      const skillF = $("skillFilter").value;
+      const applyFilters = (arr) => arr.filter(q => {
+        if (typeF !== "all" && q.type !== typeF) return false;
+        if (skillF !== "all" && q.skill !== skillF) return false;
+        return true;
+      });
+
+      if (state.scope === "quick20") {
+        let pool = [];
+        MODELS.forEach(m => {
+          const mPool = shuffleArray(applyFilters(ALL_QUESTIONS.filter(q => q.model === m)));
+          pool = pool.concat(mPool.slice(0, 5));
+        });
+        return state.shuffle ? shuffleArray(pool) : pool;
+      }
+
+      let pool = ALL_QUESTIONS;
+      if (state.scope === "single") {
+        const mNum = Number($("modelFilter").value);
+        pool = pool.filter(q => q.model === mNum);
+      }
+      pool = applyFilters(pool);
+      return state.shuffle ? shuffleArray(pool) : [...pool];
+    }
+
+    function updatePoolPreview() {
+      state.shuffle = $("shuffleQuestions").checked;
+      $("modelFilterWrap").classList.toggle("hidden", state.scope !== "single");
+      const cnt = buildQuestionPool().length;
+      $("poolPreview").textContent = cnt > 0 ? `جاهز للتشغيل: ${cnt} سؤالاً` : "لا توجد أسئلة مطابقة";
+      $("startExamBtn").disabled = cnt === 0;
+    }
+
+    document.querySelectorAll("#scopeSelector .choice-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#scopeSelector .choice-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        state.scope = card.dataset.scope;
+        updatePoolPreview();
+      });
+    });
+
+    document.querySelectorAll("#modeSelector .choice-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#modeSelector .choice-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        state.mode = card.dataset.mode;
+      });
+    });
+
+    $("modelFilter").addEventListener("change", updatePoolPreview);
+    $("typeFilter").addEventListener("change", updatePoolPreview);
+    $("skillFilter").addEventListener("change", updatePoolPreview);
+    $("shuffleQuestions").addEventListener("change", updatePoolPreview);
+
+    $("openMobileMapBtn").addEventListener("click", () => $("navCard").classList.add("mobile-open"));
+    $("closeMobileMapBtn").addEventListener("click", () => $("navCard").classList.remove("mobile-open"));
+
+    $("togglePassageBtn").addEventListener("click", () => {
+      state.passageVisible = !state.passageVisible;
+      $("passageText").classList.toggle("hidden", !state.passageVisible);
+      $("togglePassageBtn").textContent = state.passageVisible ? "إخفاء الفقرة" : "إظهار الفقرة";
+    });
+
+    function startExam(customPool = null) {
+      state.studentName = $("studentName").value.trim();
+      state.enableTimer = $("enableTimer").checked;
+      state.shuffle = $("shuffleQuestions").checked;
+
+      const pool = customPool ? [...customPool] : buildQuestionPool();
+      if (!pool.length) return;
+
+      state.activeQuestions = pool;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = new Set();
+      state.passageVisible = true;
+      $("passageText").classList.remove("hidden");
+      $("togglePassageBtn").textContent = "إخفاء الفقرة";
+      state.startTimeMs = Date.now();
+
+      state.totalSeconds = Math.max(300, state.activeQuestions.length * 60);
+      state.remainingSeconds = state.totalSeconds;
+
+      clearInterval(state.timerId);
+      $("timerPill").classList.remove("timer-warn");
+      if (state.enableTimer) {
+        $("timerPill").classList.remove("hidden");
+        updateTimerUI();
+        state.timerId = setInterval(() => {
+          state.remainingSeconds--;
+          updateTimerUI();
+          if (state.remainingSeconds <= 0) {
+            clearInterval(state.timerId);
+            finishExam();
+          }
+        }, 1000);
+      } else {
+        $("timerPill").classList.add("hidden");
+      }
+
+      $("startScreen").classList.add("hidden");
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("answeredPill").classList.remove("hidden");
+      $("topSubmitBtn").classList.remove("hidden");
+
+      buildNavGrid();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    function updateTimerUI() {
+      $("timerPill").textContent = "⏱ " + formatTime(state.remainingSeconds);
+      if (state.remainingSeconds <= 180) $("timerPill").classList.add("timer-warn");
+    }
+
+    function buildNavGrid() {
+      const grid = $("navGrid");
+      grid.innerHTML = "";
+      state.activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-dot";
+        btn.textContent = idx + 1;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          $("navCard").classList.remove("mobile-open");
+          renderQuestion();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateNavAndProgress() {
+      const total = state.activeQuestions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      $("answeredPill").textContent = `${answeredCount} / ${total}`;
+      $("navSummary").textContent = `${answeredCount} / ${total}`;
+      $("progressLabel").textContent = `سؤال ${state.currentIndex + 1} من ${total}`;
+      $("progressBarFill").style.width = pct + "%";
+      $("progressPct").textContent = pct + "%";
+
+      const dots = $("navGrid").children;
+      state.activeQuestions.forEach((q, idx) => {
+        const dot = dots[idx];
+        dot.className = "nav-dot";
+        if (idx === state.currentIndex) dot.classList.add("current");
+        if (state.flagged.has(q.id)) dot.classList.add("flagged");
+        if (state.answers[q.id] !== undefined) {
+          if (state.mode === "practice") {
+            dot.classList.add(state.answers[q.id] === q.ans ? "practice-correct" : "practice-wrong");
+          } else {
+            dot.classList.add("answered");
+          }
+        }
+      });
+    }
+
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const chosen = state.answers[q.id];
+
+      $("qNumBadge").textContent = `السؤال ${state.currentIndex + 1}`;
+      $("qModelBadge").textContent = `الفقرة (${q.model})`;
+      $("qSkillBadge").textContent = q.skill;
+      $("passageText").textContent = PASSAGES[String(q.model)] || "";
+      $("qText").textContent = q.q;
+
+      const isFlagged = state.flagged.has(q.id);
+      $("flagBtn").classList.toggle("flagged", isFlagged);
+      $("flagBtn").textContent = isFlagged ? "⚑ مميّز للمراجعة" : "⚑ تمييز للمراجعة";
+
+      const list = $("optionsList");
+      list.innerHTML = "";
+      q.options.forEach((optText, optIdx) => {
+        const div = document.createElement("div");
+        div.className = "option-item";
+
+        if (state.mode === "practice" && chosen !== undefined) {
+          if (optIdx === q.ans) div.classList.add("correct");
+          else if (optIdx === chosen && chosen !== q.ans) div.classList.add("wrong");
+        } else if (chosen === optIdx) {
+          div.classList.add("selected");
+        }
+
+        const lbl = q.type === "tf" ? (optIdx === 0 ? "✓" : "✕") : (LETTERS[optIdx] || (optIdx + 1));
+        div.innerHTML = `<span class="option-letter">${lbl}</span><span>${optText}</span>`;
+        div.addEventListener("click", () => selectOption(optIdx));
+        list.appendChild(div);
+      });
+
+      const fb = $("instantFeedback");
+      if (state.mode === "practice" && chosen !== undefined) {
+        const isRight = chosen === q.ans;
+        fb.classList.remove("hidden", "is-correct", "is-wrong");
+        fb.classList.add(isRight ? "is-correct" : "is-wrong");
+        $("instantFeedbackTitle").textContent = isRight
+          ? "✓ إجابة صحيحة! أحسنت يا بطل."
+          : `✕ إجابة غير صحيحة — الصواب هو: «${q.options[q.ans]}»`;
+        $("instantFeedbackReason").innerHTML = `<strong>التعليل:</strong> ${q.reason}`;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === total - 1;
+      $("nextBtn").classList.toggle("hidden", isLast);
+      $("finishBtn").classList.toggle("hidden", !isLast);
+      $("clearChoiceBtn").classList.toggle("hidden", chosen === undefined || state.mode === "practice");
+
+      updateNavAndProgress();
+    }
+
+    function selectOption(optIdx) {
+      const q = state.activeQuestions[state.currentIndex];
+      if (state.mode === "practice" && state.answers[q.id] !== undefined) return;
+      state.answers[q.id] = optIdx;
+      renderQuestion();
+    }
+
+    $("clearChoiceBtn").addEventListener("click", () => {
+      delete state.answers[state.activeQuestions[state.currentIndex].id];
+      renderQuestion();
+    });
+
+    $("flagBtn").addEventListener("click", () => {
+      const qid = state.activeQuestions[state.currentIndex].id;
+      if (state.flagged.has(qid)) state.flagged.delete(qid);
+      else state.flagged.add(qid);
+      renderQuestion();
+    });
+
+    $("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      if (state.currentIndex < state.activeQuestions.length - 1) { state.currentIndex++; renderQuestion(); }
+    });
+
+    function openConfirmModal() {
+      const total = state.activeQuestions.length;
+      const answered = Object.keys(state.answers).length;
+      const unanswered = total - answered;
+      let msg = `أجبت عن ${answered} من أصل ${total} سؤالاً.`;
+      if (unanswered > 0) msg += ` لا يزال هناك ${unanswered} سؤالاً بدون إجابة.`;
+      msg += " هل تريد تسليم الاختبار وعرض النتيجة الآن؟";
+      $("confirmModalText").textContent = msg;
+      $("confirmModal").classList.remove("hidden");
+    }
+
+    $("topSubmitBtn").addEventListener("click", openConfirmModal);
+    $("finishBtn").addEventListener("click", openConfirmModal);
+    $("confirmSubmitNo").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+    $("confirmSubmitYes").addEventListener("click", () => {
+      $("confirmModal").classList.add("hidden");
+      finishExam();
+    });
+
+    function finishExam() {
+      clearInterval(state.timerId);
+      const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+
+      let correct = 0, wrong = 0, skipped = 0;
+      const wrongList = [];
+      const skillStats = {};
+      const modelStats = {};
+
+      state.activeQuestions.forEach(q => {
+        if (!skillStats[q.skill]) skillStats[q.skill] = { total: 0, correct: 0 };
+        skillStats[q.skill].total++;
+
+        const mKey = `الفقرة (${q.model})`;
+        if (!modelStats[mKey]) modelStats[mKey] = { total: 0, correct: 0 };
+        modelStats[mKey].total++;
+
+        const ans = state.answers[q.id];
+        if (ans === undefined) { skipped++; wrongList.push(q); }
+        else if (ans === q.ans) {
+          correct++;
+          skillStats[q.skill].correct++;
+          modelStats[mKey].correct++;
+        } else { wrong++; wrongList.push(q); }
+      });
+
+      const total = state.activeQuestions.length;
+      const pct = Math.round((correct / total) * 100);
+
+      let gradeText = "يحتاج مراجعة", motiv = "راجع الأخطاء والتعليلات بالأسفل ثم أعد المحاولة وستصل للتفوق بإذن الله!";
+      if (pct >= 90) { gradeText = "ممتاز"; motiv = "أداء رائع ومتميز! مستعد تماماً للدرجة النهائية."; }
+      else if (pct >= 80) { gradeText = "جيد جداً"; motiv = "مجهود ممتاز! راجع النقاط القليلة التي أخطأت فيها للوصول للدرجة الكاملة."; }
+      else if (pct >= 65) { gradeText = "جيد"; motiv = "بداية طيبة! ركز على قراءة الفقرة بدقة ومراجعة التعليلات."; }
+
+      $("scoreRing").style.setProperty("--deg", `${Math.round(pct * 3.6)}deg`);
+      $("resPct").textContent = pct + "%";
+      $("resGrade").textContent = gradeText;
+      $("resMotivation").textContent = motiv;
+
+      const namePrefix = state.studentName ? `الطالب/ة: ${state.studentName} • ` : "";
+      $("resStudentMeta").textContent = `${namePrefix}درس البلاغة (الصف الثالث الإعدادي) • عدد الأسئلة: ${total} • ${new Date().toLocaleDateString("ar-EG")}`;
+
+      $("kpiCorrect").textContent = correct;
+      $("kpiWrong").textContent = wrong;
+      $("kpiSkipped").textContent = skipped;
+      $("kpiScore").textContent = `${correct} / ${total}`;
+      $("kpiTime").textContent = formatTime(elapsedSec);
+
+      const retryBtn = $("retryWrongBtn");
+      if (wrongList.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `إعادة التدرب على الأخطاء (${wrongList.length})`;
+        retryBtn.onclick = () => startExam(wrongList);
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      const renderBars = (cid, statsObj) => {
+        const el = $(cid);
+        el.innerHTML = "";
+        Object.entries(statsObj).forEach(([label, st]) => {
+          const bpct = Math.round((st.correct / st.total) * 100);
+          const color = bpct >= 80 ? "#15803D" : bpct >= 60 ? "#0F766E" : "#DC2626";
+          el.innerHTML += `
+            <div class="bar-card">
+              <div class="bar-row-top">
+                <span>${label}</span>
+                <span style="color:${color}">${st.correct} / ${st.total} (${bpct}%)</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${bpct}%; background:${color};"></div></div>
+            </div>
+          `;
+        });
+      };
+
+      renderBars("skillBars", skillStats);
+      $("modelAnalyticsPanel").classList.toggle("hidden", Object.keys(modelStats).length <= 1);
+      renderBars("modelBars", modelStats);
+
+      state.reviewFilter = wrongList.length > 0 ? "wrong" : "all";
+      document.querySelectorAll("#filterTabs .filter-tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.filter === state.reviewFilter);
+      });
+      renderReviewList();
+
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("resultsScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList() {
+      const list = $("reviewList");
+      list.innerHTML = "";
+      const items = state.activeQuestions.map((q, idx) => {
+        const chosen = state.answers[q.id];
+        let status = "skipped";
+        if (chosen !== undefined) status = chosen === q.ans ? "correct" : "wrong";
+        return { q, idx, chosen, status };
+      }).filter(item => {
+        if (state.reviewFilter === "all") return true;
+        if (state.reviewFilter === "wrong") return item.status === "wrong" || item.status === "skipped";
+        return item.status === "correct";
+      });
+
+      if (!items.length) {
+        list.innerHTML = '<div style="text-align:center; padding:22px; color:var(--muted); font-weight:800;">لا توجد أسئلة ضمن هذا التصنيف — أحسنت!</div>';
+        return;
+      }
+
+      items.forEach(({ q, idx, chosen, status }) => {
+        const statusText = status === "correct" ? "✓ صحيحة" : status === "wrong" ? "✕ خاطئة" : "! بدون إجابة";
+        const userAnsHtml = status === "skipped"
+          ? '<div class="ans-line user-wrong">إجابتك: لم يتم اختيار إجابة</div>'
+          : status === "correct"
+            ? `<div class="ans-line user-correct">إجابتك الصحيحة: ${q.options[chosen]}</div>`
+            : `<div class="ans-line user-wrong">إجابتك: ${q.options[chosen]}</div>`;
+        const rightAnsHtml = status !== "correct"
+          ? `<div class="ans-line right-ans">الإجابة النموذجية: ${q.options[q.ans]}</div>`
+          : "";
+
+        list.innerHTML += `
+          <div class="review-card status-${status}">
+            <div class="review-meta">
+              <div class="q-badges">
+                <span class="badge badge-primary">سؤال ${idx + 1}</span>
+                <span class="badge badge-gold">الفقرة (${q.model})</span>
+                <span class="badge badge-teal">${q.skill}</span>
+              </div>
+              <span class="status-pill ${status}">${statusText}</span>
+            </div>
+            <div class="review-passage">${PASSAGES[String(q.model)] || ""}</div>
+            <div class="review-q">${q.q}</div>
+            <div class="review-answers">${userAnsHtml}${rightAnsHtml}</div>
+            <div class="review-reason"><strong>التعليل والتغذية الراجعة:</strong> ${q.reason}</div>
+          </div>
+        `;
+      });
+    }
+
+    document.querySelectorAll("#filterTabs .filter-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#filterTabs .filter-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        state.reviewFilter = tab.dataset.filter;
+        renderReviewList();
+      });
+    });
+
+    $("startExamBtn").addEventListener("click", () => startExam());
+    $("restartSameBtn").addEventListener("click", () => startExam());
+    $("backHomeBtn").addEventListener("click", () => {
+      clearInterval(state.timerId);
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("startScreen").classList.remove("hidden");
+      updatePoolPreview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    updatePoolPreview();
+  </script>
+</body>
+</html>
