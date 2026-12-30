@@ -3,34 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B1F3A" />
-  <meta name="description" content="منصة الأستاذ محمود مطر التعليمية — بنك الاختبارات التفاعلية في اللغة العربية للصفين الثاني والثالث الإعدادي" />
-  <title>منصة الأستاذ محمود مطر | اللغة العربية — الثاني والثالث الإعدادي</title>
+  <meta name="theme-color" content="#0D223D" />
+  <meta name="description" content="منصة الأستاذ محمود مطر التعليمية الشاملة — اختبارات تفاعلية ذكية ومراجعات نهائية للمرحلتين الإعدادية والثانوية" />
+  <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
+  <title>منصة الأستاذ محمود مطر التعليمية الشاملة | الاختبارات التفاعلية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy-950: #071426;
-      --navy-900: #0B1F3A;
-      --navy-800: #132F54;
-      --teal: #0D9488;
-      --teal-dark: #0F766E;
+      --navy-deep: #081629;
+      --navy: #0D223D;
+      --navy-mid: #15345B;
+      --teal: #0F766E;
       --teal-soft: #E6F7F5;
       --gold: #D4A137;
-      --gold-bright: #F0C45A;
+      --gold-bright: #F0C45C;
+      --gold-soft: #FEF7E6;
       --bg: #F3F6FB;
       --surface: #FFFFFF;
       --surface-alt: #F8FAFC;
       --text: #0F172A;
-      --text-soft: #475569;
-      --border: #E2E8F0;
-      --shadow-sm: 0 2px 10px rgba(11, 31, 58, 0.05);
-      --shadow-md: 0 8px 24px rgba(11, 31, 58, 0.09);
-      --shadow-lg: 0 14px 32px rgba(11, 31, 58, 0.14);
-      --done-bg: #ECFDF5;
-      --done-border: #86EFAC;
-      --done-fg: #15803D;
+      --muted: #475569;
+      --border: #DCE4EE;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --radius: 18px;
+      --shadow-sm: 0 3px 12px rgba(13, 34, 61, 0.06);
+      --shadow-md: 0 10px 28px rgba(13, 34, 61, 0.11);
     }
 
     [data-theme="dark"] {
@@ -38,1644 +41,1972 @@
       --surface: #121B2F;
       --surface-alt: #18233B;
       --text: #F1F5F9;
-      --text-soft: #94A3B8;
+      --muted: #94A3B8;
       --border: #243352;
-      --teal-soft: rgba(13, 148, 136, 0.18);
-      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.45);
-      --done-bg: rgba(21, 128, 61, 0.18);
-      --done-border: rgba(74, 222, 128, 0.4);
-      --done-fg: #4ADE80;
+      --teal-soft: rgba(15, 118, 110, 0.22);
+      --gold-soft: rgba(212, 161, 55, 0.16);
+      --success-bg: rgba(21, 128, 61, 0.2);
+      --danger-bg: rgba(185, 28, 28, 0.22);
+      --shadow-sm: 0 3px 14px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: "Cairo", "Segoe UI", "Tajawal", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.22s ease, color 0.22s ease;
     }
+    button, input, select, a { font-family: inherit; }
+    .hidden { display: none !important; }
 
-    button, input, a { font-family: inherit; }
-
-    /* ===== Topbar ===== */
+    /* ===== Sleek Sticky Header ===== */
     .topbar {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 65%, var(--navy-800) 100%);
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 65%, var(--navy-mid) 100%);
       color: #FFFFFF;
-      border-bottom: 2.5px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
       position: sticky;
       top: 0;
       z-index: 120;
-      box-shadow: 0 4px 16px rgba(7, 20, 38, 0.22);
+      box-shadow: 0 4px 18px rgba(8, 22, 41, 0.22);
     }
-
     .topbar-inner {
-      max-width: 1160px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 10px 14px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
-
-    .brand {
+    .brand-link {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
+      cursor: pointer;
     }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
-      color: var(--navy-950);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1.2rem;
+    .avatar-mini {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #FDE68A, var(--gold));
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(212, 161, 55, 0.35);
     }
-
-    .brand-text { min-width: 0; }
-
+    .avatar-mini img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: var(--navy-mid);
+    }
+    .brand-info { min-width: 0; }
     .brand-title {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 900;
       color: #FFFFFF;
-      line-height: 1.2;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: #CBD5E1;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .topbar-controls {
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
     }
-
-    .theme-btn {
+    .top-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 38px;
+      height: 36px;
       padding: 0 12px;
-      border-radius: 11px;
+      border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.1);
       color: #FFFFFF;
       font-size: 0.8rem;
       font-weight: 800;
+      text-decoration: none;
       cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
+      transition: background 0.18s;
       white-space: nowrap;
     }
+    .top-pill:hover { background: rgba(255, 255, 255, 0.18); }
+    .top-pill.wa { background: #15803D; border-color: rgba(134, 239, 172, 0.5); }
+    .top-pill.wa:hover { background: #16A34A; }
 
-    .theme-btn:hover { background: rgba(255, 255, 255, 0.18); }
-    .theme-btn:active { transform: scale(0.95); }
-
-    /* ===== Hero & Smart Progress Dashboard ===== */
+    /* ===== Hero Banner ===== */
     .hero {
-      background: linear-gradient(155deg, var(--navy-900) 0%, #123661 52%, #0D5C63 100%);
-      color: #FFFFFF;
-      padding: 20px 14px 28px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
       background:
-        radial-gradient(circle at 12% 20%, rgba(240, 196, 90, 0.16), transparent 44%),
-        radial-gradient(circle at 88% 85%, rgba(13, 148, 136, 0.28), transparent 48%);
-      pointer-events: none;
+        radial-gradient(circle at 15% 25%, rgba(212, 161, 55, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(15, 118, 110, 0.26), transparent 48%),
+        linear-gradient(150deg, var(--navy-deep) 0%, var(--navy) 55%, #12445C 100%);
+      color: #FFFFFF;
+      padding: 24px 16px 28px;
     }
-
+    .hero.compact { padding: 14px 16px 16px; }
     .hero-inner {
-      max-width: 1160px;
+      max-width: 1200px;
       margin: 0 auto;
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
     }
+    .hero.compact .hero-sub,
+    .hero.compact .hero-avatar-col,
+    .hero.compact .series-badge { display: none; }
+    .hero.compact .hero-inner { grid-template-columns: 1fr; }
+    .hero.compact h1 { font-size: clamp(1.18rem, 2.4vw, 1.55rem); margin-bottom: 6px; }
 
-    .hero-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .hero-copy h1 {
-      font-size: clamp(1.28rem, 4.2vw, 1.85rem);
+    .series-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--navy-deep);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 900;
-      line-height: 1.3;
-      margin-bottom: 4px;
+      margin-bottom: 10px;
     }
-
-    .hero-copy p {
-      font-size: 0.88rem;
-      color: #DCEAFE;
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.2vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+    .hero h1 .gold-text { color: var(--gold-bright); }
+    .hero-sub {
+      font-size: 0.96rem;
+      color: #DBEAFE;
       font-weight: 600;
-      max-width: 560px;
+      margin-bottom: 14px;
+      max-width: 660px;
     }
-
-    .hero-actions {
+    .hero-pills {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
-
-    .challenge-btn {
+    .h-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
-      color: var(--navy-950);
-      border: none;
-      border-radius: 13px;
-      padding: 10px 16px;
-      font-size: 0.86rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 5px 16px rgba(212, 161, 55, 0.32);
-      transition: transform 0.16s ease, filter 0.16s ease;
-      min-height: 44px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
+    .h-pill.visitors { background: rgba(15, 118, 110, 0.35); border-color: rgba(94, 234, 212, 0.45); }
+    .h-pill.phone { background: rgba(212, 161, 55, 0.2); border-color: rgba(240, 196, 92, 0.55); color: #FEF08A; }
+    .v-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
+    }
+    .phone-num, .visitor-num { direction: ltr; unicode-bidi: isolate; font-weight: 900; color: #FDE68A; }
 
-    .challenge-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .challenge-btn:active { transform: scale(0.97); }
-
-    /* Progress Card */
-    .progress-card {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-radius: 18px;
-      padding: 14px 16px;
+    .hero-avatar-col {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .progress-head {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
-
-    .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(240, 196, 90, 0.2);
-      border: 1px solid rgba(240, 196, 90, 0.45);
-      color: #FDE68A;
-      padding: 4px 11px;
+    .avatar-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #FDE68A, var(--gold), #9A6B16);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      border: 3px solid var(--navy-deep);
+      background: var(--navy-mid);
+    }
+    .teacher-tag {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--navy-deep);
+      padding: 4px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 900;
+      white-space: nowrap;
     }
 
-    .progress-nums {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: #E2E8F0;
-    }
-
-    .progress-nums strong {
-      color: var(--gold-bright);
-      font-size: 0.96rem;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #34D399 0%, var(--gold-bright) 100%);
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .progress-sub {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.76rem;
-      color: #CBD5E1;
-      font-weight: 600;
-    }
-
-    .reset-progress-link {
-      background: transparent;
-      border: none;
-      color: #CBD5E1;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-decoration: underline;
-      cursor: pointer;
-      display: none;
-    }
-
-    .reset-progress-link.show { display: inline; }
-
-    /* ===== Main Wrapper ===== */
+    /* ===== Main Container ===== */
     .container {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 14px 44px;
+      padding: 18px 16px 46px;
       flex: 1;
     }
 
-    /* ===== Resume Last Lesson ===== */
-    .resume-card {
-      display: none;
-      background: var(--surface);
-      border: 1.5px solid var(--teal);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .resume-card.show { display: flex; }
-
-    .resume-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .resume-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    .resume-kicker {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--teal);
-    }
-
-    .resume-title {
-      font-size: 0.94rem;
-      font-weight: 900;
-      color: var(--text);
-    }
-
-    .resume-go {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--teal);
-      color: #FFFFFF;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 11px;
-      font-size: 0.82rem;
-      font-weight: 900;
-      white-space: nowrap;
-      transition: filter 0.18s;
-    }
-
-    .resume-go:hover { filter: brightness(1.08); }
-
-    /* ===== Grade Switcher ===== */
-    .grade-switcher {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .grade-card-btn {
-      text-align: right;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 14px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.2s ease;
-    }
-
-    .grade-card-btn:hover { border-color: var(--teal); transform: translateY(-1px); }
-
-    .grade-card-btn.active {
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
-      border-color: var(--gold);
-      color: #FFFFFF;
-      box-shadow: var(--shadow-md);
-    }
-
-    .grade-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .grade-emoji { font-size: 1.35rem; line-height: 1; }
-
-    .grade-pill {
-      font-size: 0.72rem;
-      font-weight: 900;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      color: var(--text-soft);
-      border: 1px solid var(--border);
-    }
-
-    .grade-card-btn.active .grade-pill {
-      background: var(--gold);
-      color: var(--navy-950);
-      border-color: transparent;
-    }
-
-    .grade-name {
-      font-size: 0.98rem;
-      font-weight: 900;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .grade-card-btn.active .grade-name { color: #FFFFFF; }
-
-    .grade-mini-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .grade-mini-bar {
-      flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-    }
-
-    .grade-card-btn.active .grade-mini-bar { background: rgba(255, 255, 255, 0.2); }
-
-    .grade-mini-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--teal);
-      transition: width 0.35s ease;
-    }
-
-    .grade-card-btn.active .grade-mini-fill { background: var(--gold-bright); }
-
-    .grade-mini-pct {
-      font-size: 0.72rem;
-      font-weight: 900;
-      color: var(--text-soft);
-      min-width: 28px;
-      text-align: left;
-    }
-
-    .grade-card-btn.active .grade-mini-pct { color: #FDE68A; }
-
-    /* ===== Search & Filters ===== */
-    .filter-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .search-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .search-wrap {
+    /* ===== Global Search ===== */
+    .global-search-wrap {
+      max-width: 760px;
+      margin: 0 auto 16px;
       position: relative;
-      flex: 1;
-      min-width: 210px;
     }
-
-    .search-wrap input {
+    .global-search-input {
       width: 100%;
-      height: 44px;
-      padding: 0 40px 0 36px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 700;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-
-    .search-wrap input::placeholder { color: var(--text-soft); font-weight: 600; }
-
-    .search-wrap input:focus {
+      height: 48px;
+      padding: 0 44px 0 40px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
       background: var(--surface);
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
     }
-
-    .search-ico {
+    .global-search-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .global-search-ico {
       position: absolute;
-      right: 12px;
+      right: 14px;
       top: 50%;
       transform: translateY(-50%);
       pointer-events: none;
-      font-size: 0.98rem;
-      opacity: 0.7;
+      font-size: 1.05rem;
     }
-
-    .search-clear {
+    .global-search-clear {
       position: absolute;
-      left: 8px;
+      left: 10px;
       top: 50%;
       transform: translateY(-50%);
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: none;
       background: var(--border);
       color: var(--text);
-      font-size: 0.9rem;
       font-weight: 900;
       cursor: pointer;
-      display: none;
+    }
+
+    .global-results-panel {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .global-results-head {
+      display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--border);
     }
 
-    .search-clear.show { display: inline-flex; }
-
-    .status-segment {
-      display: inline-flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 3px;
+    /* ===== Resume Last Lesson Strip ===== */
+    .resume-strip {
+      background: var(--surface);
+      border: 1.5px solid var(--teal);
+      border-right: 5px solid var(--teal);
+      border-radius: 15px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
     }
-
-    .status-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-soft);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 7px 11px;
-      border-radius: 9px;
-      cursor: pointer;
+    .resume-info strong { display: block; font-size: 0.92rem; color: var(--text); }
+    .resume-info span { font-size: 0.78rem; color: var(--teal); font-weight: 800; }
+    .resume-go-btn {
+      background: var(--teal);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 900;
       white-space: nowrap;
-      transition: all 0.18s;
     }
 
-    .status-btn.active { background: var(--teal); color: #FFFFFF; }
+    /* ===== 5 Grade Cards Grid ===== */
+    .section-heading { text-align: center; margin-bottom: 18px; }
+    .section-heading h2 { font-size: clamp(1.22rem, 2.4vw, 1.7rem); font-weight: 900; color: var(--text); }
+    .section-heading p { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
 
-    .branch-scroll {
+    .grades-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .grade-card {
+      background: var(--surface);
+      border: 2px solid var(--g-border, var(--border));
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .grade-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .grade-card-top {
+      background: var(--g-grad);
+      color: #FFFFFF;
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .grade-emoji-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.92);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .stage-pill {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .grade-card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .grade-card-title { font-size: 1.15rem; font-weight: 900; color: var(--text); }
+    .grade-card-sub { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+    .grade-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .grade-count-badge {
+      background: var(--g-soft);
+      color: var(--g-color);
+      border: 1px solid var(--g-border);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+    .grade-enter-btn {
+      border: none;
+      background: var(--g-grad);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .theme-prep1 { --g-color: #0F766E; --g-soft: rgba(15,118,110,0.12); --g-border: #5EEAD4; --g-grad: linear-gradient(135deg, #0D6E67, #14968B); }
+    .theme-prep2 { --g-color: #1D4ED8; --g-soft: rgba(29,78,216,0.12); --g-border: #93C5FD; --g-grad: linear-gradient(135deg, #163E70, #2563EB); }
+    .theme-prep3 { --g-color: #9F1239; --g-soft: rgba(159,18,57,0.12); --g-border: #FDA4AF; --g-grad: linear-gradient(135deg, #6E102C, #BE123C); }
+    .theme-sec1  { --g-color: #6D28D9; --g-soft: rgba(109,40,217,0.12); --g-border: #C4B5FD; --g-grad: linear-gradient(135deg, #4C1D95, #7C3AED); }
+    .theme-sec2  { --g-color: #B45309; --g-soft: rgba(180,83,9,0.12); --g-border: #FCD34D; --g-grad: linear-gradient(135deg, #8F5E06, #D97706); }
+
+    [data-theme="dark"] .theme-prep1 { --g-color: #5EEAD4; }
+    [data-theme="dark"] .theme-prep2 { --g-color: #93C5FD; }
+    [data-theme="dark"] .theme-prep3 { --g-color: #FDA4AF; }
+    [data-theme="dark"] .theme-sec1  { --g-color: #C4B5FD; }
+    [data-theme="dark"] .theme-sec2  { --g-color: #FCD34D; }
+
+    /* ===== Exams Panel ===== */
+    .exams-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Quick Grade Switcher */
+    .quick-grade-bar {
       display: flex;
       align-items: center;
       gap: 7px;
       overflow-x: auto;
-      padding-bottom: 2px;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--border);
       scrollbar-width: none;
     }
-
-    .branch-scroll::-webkit-scrollbar { display: none; }
-
-    .branch-chip {
+    .quick-grade-bar::-webkit-scrollbar { display: none; }
+    .qg-btn {
       flex: 0 0 auto;
-      scroll-snap-align: start;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text-soft);
-      font-size: 0.82rem;
-      font-weight: 800;
       padding: 7px 13px;
       border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      min-height: 38px;
+      transition: all 0.15s;
     }
-
-    .branch-chip:hover { border-color: var(--teal); color: var(--teal); }
-
-    .branch-chip.active {
-      background: var(--navy-900);
-      border-color: var(--navy-900);
+    .qg-btn.active {
+      background: var(--navy);
       color: #FFFFFF;
+      border-color: var(--navy);
     }
-
-    [data-theme="dark"] .branch-chip.active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: var(--navy-950);
+    [data-theme="dark"] .qg-btn.active { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+    .qg-cnt {
+      background: rgba(15, 23, 42, 0.1);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
     }
+    .qg-btn.active .qg-cnt { background: rgba(255, 255, 255, 0.22); color: inherit; }
 
-    /* ===== Branch Accordion ===== */
-    .branch-section { margin-bottom: 20px; }
-
-    .branch-header {
-      width: 100%;
+    /* Grade Progress Mini Dashboard */
+    .grade-progress-box {
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      background: var(--surface);
       border-radius: 14px;
-      padding: 11px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      text-align: right;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.18s;
-    }
-
-    .branch-header:hover { border-color: var(--teal); }
-
-    .branch-head-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .branch-icon-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-      background: var(--b-soft, var(--teal-soft));
-      color: var(--b-color, var(--teal));
-    }
-
-    .branch-name { font-size: 0.98rem; font-weight: 900; color: var(--text); }
-
-    .branch-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .branch-counter {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--text-soft);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .branch-chevron {
-      font-size: 0.85rem;
-      color: var(--text-soft);
-      transition: transform 0.22s ease;
-    }
-
-    .branch-section.collapsed .branch-chevron { transform: rotate(90deg); }
-    .branch-section.collapsed .cards-grid { display: none; }
-
-    /* ===== Cards Grid ===== */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .lesson-card {
-      position: relative;
+      padding: 12px 14px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
+      gap: 8px;
+    }
+    .gp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 15px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-      overflow: hidden;
+      flex-wrap: wrap;
     }
-
-    .lesson-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 5px;
-      background: var(--b-color, var(--teal));
-    }
-
-    .lesson-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--b-color, var(--teal));
-    }
-
-    .lesson-card:active { transform: scale(0.99); }
-    .lesson-card.is-done { border-color: var(--done-border); }
-    .lesson-card.is-done::before { background: var(--done-fg); }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-right: 4px;
-    }
-
-    .card-num-badge { display: inline-flex; align-items: center; gap: 6px; }
-
-    .lesson-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: var(--b-soft, var(--teal-soft));
-      color: var(--b-color, var(--teal));
-      font-size: 0.78rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-    }
-
-    .q-chip {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--text-soft);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .done-toggle {
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text-soft);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.18s ease;
-      z-index: 2;
-      min-height: 30px;
-    }
-
-    .done-toggle:hover { border-color: var(--done-fg); color: var(--done-fg); }
-
-    .lesson-card.is-done .done-toggle {
-      background: var(--done-bg);
-      border-color: var(--done-border);
-      color: var(--done-fg);
-    }
-
-    .card-body {
-      padding-right: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .lesson-title {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: var(--text);
-      line-height: 1.38;
-    }
-
-    .lesson-sub {
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--text-soft);
-    }
-
-    .card-footer {
-      margin-top: auto;
-      padding: 10px 4px 0 0;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .branch-mini-label {
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--b-color, var(--teal));
-    }
-
-    .start-pill {
+    .gp-rank {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: var(--b-soft, var(--teal-soft));
-      color: var(--b-color, var(--teal));
-      font-size: 0.82rem;
-      font-weight: 900;
-      padding: 6px 13px;
-      border-radius: 10px;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .lesson-card:hover .start-pill {
-      background: var(--b-color, var(--teal));
-      color: #FFFFFF;
-    }
-
-    /* Branch Color Tokens */
-    .b-reading_prose, .b-reading { --b-color: #0D9488; --b-soft: rgba(13, 148, 136, 0.12); }
-    .b-listening { --b-color: #0284C7; --b-soft: rgba(2, 132, 199, 0.12); }
-    .b-poetry { --b-color: #BE123C; --b-soft: rgba(190, 18, 60, 0.12); }
-    .b-grammar { --b-color: #4F46E5; --b-soft: rgba(79, 70, 229, 0.12); }
-    .b-skills { --b-color: #D97706; --b-soft: rgba(217, 119, 6, 0.13); }
-    .b-exams { --b-color: #16A34A; --b-soft: rgba(22, 163, 74, 0.12); }
-
-    [data-theme="dark"] .b-reading_prose, [data-theme="dark"] .b-reading { --b-color: #2DD4BF; }
-    [data-theme="dark"] .b-listening { --b-color: #38BDF8; }
-    [data-theme="dark"] .b-poetry { --b-color: #FB7185; }
-    [data-theme="dark"] .b-grammar { --b-color: #818CF8; }
-    [data-theme="dark"] .b-skills { --b-color: #FBBF24; }
-    [data-theme="dark"] .b-exams { --b-color: #4ADE80; }
-
-    /* ===== Challenge Modal ===== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 20, 38, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface);
-      border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 22px 18px;
-      box-shadow: var(--shadow-lg);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      animation: popIn 0.22s ease;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .modal-emoji { font-size: 2.4rem; line-height: 1; }
-
-    .modal-kicker {
+      background: var(--gold-soft);
+      color: #9A6700;
+      border: 1px solid var(--gold);
+      padding: 2px 10px;
+      border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 900;
-      color: var(--teal);
-      background: var(--teal-soft);
-      padding: 4px 12px;
+    }
+    [data-theme="dark"] .gp-rank { color: #FDE68A; }
+    .gp-nums { font-size: 0.82rem; font-weight: 800; color: var(--muted); }
+    .gp-track {
+      height: 8px;
       border-radius: 999px;
-      align-self: center;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .gp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10B981, var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .gp-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .challenge-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--navy-deep);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .show-all-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .modal-title { font-size: 1.25rem; font-weight: 900; color: var(--text); }
-    .modal-sub { font-size: 0.88rem; color: var(--text-soft); font-weight: 600; }
+    /* Panel Controls */
+    .exams-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .panel-title { font-size: clamp(1.1rem, 2vw, 1.42rem); font-weight: 900; color: var(--text); }
+    .search-box { position: relative; min-width: 220px; flex: 0 1 320px; }
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px 0 34px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--teal); background: var(--surface); }
+    .search-ico-sm {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      opacity: 0.65;
+    }
 
-    .modal-actions {
+    /* Swipeable Branch Tabs */
+    .branch-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+      padding: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .branch-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .branch-tab.empty-branch { opacity: 0.55; }
+    .branch-tab.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      opacity: 1;
+    }
+    .branch-tab.b-islamic { border-color: #6EE7B7; background: rgba(16, 185, 129, 0.1); color: #047857; }
+    [data-theme="dark"] .branch-tab.b-islamic { color: #6EE7B7; }
+    .branch-tab.b-islamic.active { background: #047857; border-color: #047857; color: #FFFFFF; }
+    .branch-tab.b-reading.active { background: #0F766E; border-color: #0F766E; }
+    .branch-tab.b-texts.active { background: #9F1239; border-color: #9F1239; }
+    .branch-tab.b-listening.active { background: #0369A1; border-color: #0369A1; }
+    .branch-tab.b-grammar.active { background: #3730A3; border-color: #3730A3; }
+    .branch-tab.b-skills.active { background: #B45309; border-color: #B45309; }
+    .branch-tab.b-comprehensive.active { background: #6D28D9; border-color: #6D28D9; }
+    .branch-tab.b-files.active { background: #B91C1C; border-color: #B91C1C; }
+    .b-cnt {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+    .branch-tab.active .b-cnt { background: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
+
+    /* ===== Exam Cards Grid ===== */
+    .exams-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .exam-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-right: 5px solid var(--card-accent, var(--navy));
+      border-radius: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 6px;
+      gap: 9px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .exam-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--card-accent, var(--teal)); }
+    .exam-card.is-done { border-color: #86EFAC; }
+    .exam-card.br-reading { --card-accent: #0F766E; }
+    .exam-card.br-texts { --card-accent: #9F1239; }
+    .exam-card.br-listening { --card-accent: #0369A1; }
+    .exam-card.br-grammar { --card-accent: #3730A3; }
+    .exam-card.br-skills { --card-accent: #B45309; }
+    .exam-card.br-islamic { --card-accent: #047857; }
+    .exam-card.br-comprehensive { --card-accent: #6D28D9; }
+    .exam-card.br-files { --card-accent: #B91C1C; }
+
+    .exam-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .exam-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .e-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .e-badge-grade { background: #E0F2FE; color: #0369A1; }
+    .e-badge-count { background: var(--teal-soft); color: var(--teal); }
+    .e-badge-pdf { background: #FEE2E2; color: #B91C1C; }
+    .e-badge-doc { background: #DBEAFE; color: #1D4ED8; }
+    .e-badge-ppt { background: #FFEDD5; color: #C2410C; }
+    .e-badge-image { background: #F3E8FF; color: #6D28D9; }
+    .e-badge-video { background: #FFE4E6; color: #BE123C; }
+    .e-badge-link { background: #FEF3C7; color: #92400E; }
+    .e-badge-br { background: rgba(15, 23, 42, 0.07); color: var(--text); }
+    [data-theme="dark"] .e-badge-br { background: rgba(255, 255, 255, 0.1); }
+
+    .done-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .exam-card.is-done .done-btn {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #86EFAC;
     }
 
-    .modal-go-btn {
+    .exam-title { font-size: 1rem; font-weight: 900; color: var(--text); line-height: 1.42; }
+    .exam-desc { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+
+    .exam-start-link {
+      margin-top: auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
       color: #FFFFFF;
       text-decoration: none;
-      padding: 12px 16px;
-      border-radius: 13px;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 900;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.15s;
     }
+    .exam-start-link:hover { filter: brightness(1.1); }
 
-    .modal-sec-row {
+    .exam-actions-row {
+      margin-top: auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
+    .exam-actions-row .exam-start-link { margin-top: 0; font-size: 0.84rem; padding: 9px 10px; }
+    .pdf-view-btn { background: linear-gradient(135deg, #B91C1C, #DC2626); }
+    .pdf-dl-btn { background: linear-gradient(135deg, #0F766E, #14B8A6); }
 
-    .modal-sec-btn {
-      border: 1.5px solid var(--border);
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 30px 16px;
       background: var(--surface-alt);
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+    .empty-box h3 { color: var(--text); font-size: 1.08rem; margin-bottom: 5px; }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: var(--navy-deep);
+      color: #CBD5E1;
+      border-top: 3px solid var(--gold);
+      padding: 18px 16px;
+      margin-top: auto;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .footer strong { color: #FFFFFF; user-select: none; cursor: default; }
+
+    /* ===== Modals (PDF Viewer, Random Challenge, Teacher Admin) ===== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 41, 0.78);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 12px;
+    }
+    .modal-box {
+      background: var(--surface);
       color: var(--text);
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.84rem;
+      border-radius: 20px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head h3 { font-size: 1.02rem; font-weight: 900; }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
       font-weight: 800;
       cursor: pointer;
     }
-
-    /* ===== Empty State ===== */
-    .empty-state {
-      display: none;
-      text-align: center;
-      background: var(--surface);
-      border: 1.5px dashed var(--border);
-      border-radius: 18px;
-      padding: 36px 18px;
-      color: var(--text-soft);
+    .modal-body {
+      padding: 16px 18px 22px;
+      overflow-y: auto;
+      display: grid;
+      gap: 14px;
     }
 
-    .empty-state.show { display: block; }
-    .empty-state h3 { color: var(--text); font-size: 1.08rem; margin-bottom: 6px; }
+    /* Random Challenge Box */
+    .challenge-box {
+      max-width: 420px;
+      text-align: center;
+      padding: 22px 18px;
+      border: 2px solid var(--gold);
+      gap: 10px;
+    }
 
-    .empty-btn {
-      margin-top: 12px;
-      border: none;
-      background: var(--teal);
+    /* PDF Viewer */
+    .pdf-modal-box { max-width: 1080px; height: 92vh; }
+    .pdf-frame-wrap { flex: 1; position: relative; background: #E2E8F0; }
+    .pdf-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-weight: 800;
+      z-index: 2;
+      padding: 16px;
+      text-align: center;
+    }
+    .pdf-frame { width: 100%; height: 100%; border: none; position: relative; z-index: 3; background: #FFFFFF; }
+    .pdf-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pdf-tool-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pdf-tool-btn.dl { background: #0F766E; }
+    .pdf-tool-btn.close { background: #B91C1C; }
+
+    /* Admin UI */
+    .gh-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      display: grid;
+      gap: 9px;
+    }
+    .gh-card.connected { background: var(--success-bg); border-color: #86EFAC; }
+    .gh-inputs { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .drop-zone {
+      border: 2px dashed #3B82F6;
+      background: rgba(59, 130, 246, 0.08);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .drop-zone.has-file { border-color: var(--success); background: var(--success-bg); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .form-field label { display: block; font-size: 0.8rem; font-weight: 800; margin-bottom: 4px; }
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
       font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
     }
+    .btn-teal { background: var(--teal); color: #FFFFFF; }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-gold { background: var(--gold); color: var(--navy-deep); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
+    .btn-del { background: var(--danger-bg); color: var(--danger); border: none; padding: 5px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+    .btn-mini { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 4px 8px; border-radius: 7px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .status-banner { padding: 10px 12px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; background: #EFF6FF; color: var(--navy); border: 1px solid #BFDBFE; }
+    .status-banner.ok { background: var(--success-bg); color: var(--success); border-color: #86EFAC; }
+    .status-banner.err { background: var(--danger-bg); color: var(--danger); border-color: #FCA5A5; }
+    .admin-list { display: grid; gap: 7px; }
+    .admin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      flex-wrap: wrap;
+    }
+    .share-links-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 
-    /* ===== Scroll Top ===== */
+    /* Scroll Top Button */
     .scroll-top {
       position: fixed;
       bottom: 18px;
       left: 16px;
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: var(--navy-900);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--navy);
       color: var(--gold-bright);
       border: 2px solid var(--gold);
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(7, 20, 38, 0.3);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(10px);
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 95;
+      transition: opacity 0.2s;
+      z-index: 90;
     }
-
-    .scroll-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-
-    /* ===== Footer ===== */
-    .footer {
-      background: var(--navy-950);
-      color: #CBD5E1;
-      border-top: 3px solid var(--gold);
-      padding: 20px 14px;
-      margin-top: auto;
-    }
-
-    .footer-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-    }
-
-    .footer strong { color: #FFFFFF; }
-
-    .wa-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: #16A34A;
-      color: #FFFFFF;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 11px;
-      font-weight: 800;
-      font-size: 0.83rem;
-      transition: filter 0.18s;
-    }
-
-    .wa-btn:hover { filter: brightness(1.08); }
+    .scroll-top.show { opacity: 1; pointer-events: auto; }
 
     /* ===== Responsive ===== */
     @media (max-width: 960px) {
-      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grades-grid, .exams-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media (max-width: 640px) {
-      .topbar-inner { padding: 9px 12px; }
-      .brand-logo { width: 36px; height: 36px; font-size: 1.08rem; }
+      .topbar-inner { padding: 8px 12px; }
       .brand-title { font-size: 0.9rem; }
       .brand-sub { font-size: 0.68rem; }
-      .theme-label { display: none; }
-      .theme-btn { width: 38px; padding: 0; justify-content: center; font-size: 1.05rem; }
-      .hero { padding: 16px 12px 22px; }
-      .challenge-btn { width: 100%; justify-content: center; }
-      .hero-actions { width: 100%; }
-      .container { padding: 14px 12px 36px; }
-      .grade-switcher { gap: 8px; }
-      .grade-card-btn { padding: 11px; }
-      .grade-name { font-size: 0.88rem; }
-      .search-row { flex-direction: column; align-items: stretch; }
-      .status-segment { display: grid; grid-template-columns: repeat(3, 1fr); }
-      .status-btn { text-align: center; padding: 7px 6px; }
-      .cards-grid { grid-template-columns: 1fr; gap: 10px; }
-      .lesson-card { padding: 14px; }
-      .footer-inner { flex-direction: column; text-align: center; }
+      .top-pill .pill-text { display: none; }
+      .hero { padding: 16px 12px 18px; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 12px; }
+      .hero-avatar-col { order: -1; }
+      .avatar-ring { width: 88px; height: 88px; padding: 3px; }
+      .hero-pills { justify-content: center; }
+      .container { padding: 12px 10px 34px; }
+      .grades-grid { grid-template-columns: 1fr; gap: 10px; }
+      .grade-card { flex-direction: row; align-items: center; }
+      .grade-card-top { width: 76px; min-height: 82px; justify-content: center; padding: 8px; flex-shrink: 0; }
+      .stage-pill { display: none; }
+      .grade-card-body { padding: 10px 12px; gap: 4px; }
+      .grade-card-sub { display: none; }
+      .grade-card-title { font-size: 1rem; }
+      .exams-panel { padding: 12px; }
+      .branch-tabs-bar { flex-wrap: nowrap; overflow-x: auto; padding: 8px; scrollbar-width: none; }
+      .branch-tabs-bar::-webkit-scrollbar { display: none; }
+      .exams-grid { grid-template-columns: 1fr; gap: 10px; }
+      .search-box { flex: 1 1 100%; min-width: 100%; }
+      .gh-inputs { grid-template-columns: 1fr; }
+      .pdf-modal-box { height: 100vh; border-radius: 0; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
+  <!-- Sticky Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">م</div>
-        <div class="brand-text">
+      <div class="brand-link" id="topBrandHome" title="العودة لقائمة الصفوف">
+        <div class="avatar-mini"><img id="miniAvatar" src="" alt="الأستاذ محمود مطر" /></div>
+        <div class="brand-info">
           <div class="brand-title">منصة الأستاذ محمود مطر</div>
-          <div class="brand-sub">اللغة العربية • اختبارات تفاعلية ذكية</div>
+          <div class="brand-sub">سلسلة التفوق • الاختبارات التفاعلية</div>
         </div>
       </div>
 
-      <div class="topbar-controls">
-        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري">
-          <span id="themeIcon">🌙</span>
-          <span class="theme-label" id="themeLabel">الوضع الليلي</span>
+      <div class="topbar-actions">
+        <a class="top-pill wa" href="https://wa.me/201224418718" target="_blank" rel="noopener">
+          <span>💬</span><span class="pill-text">واتساب</span>
+        </a>
+        <button type="button" class="top-pill" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري">
+          <span id="themeIcon">🌙</span><span class="pill-text" id="themeLabel">ليلي</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero & Smart Progress Dashboard -->
-  <section class="hero">
+  <!-- Hero -->
+  <section class="hero" id="heroBanner">
     <div class="hero-inner">
-      <div class="hero-top">
-        <div class="hero-copy">
-          <h1>اختبارات الصفين الثاني والثالث الإعدادي</h1>
-          <p>اختر صفك وابدأ المذاكرة فوراً بتصحيح تلقائي وتعليل لكل سؤال، وتابع إنجازك خطوة بخطوة.</p>
-        </div>
-
-        <div class="hero-actions">
-          <button type="button" class="challenge-btn" id="randomChallengeBtn">
-            🎲 اختر لي اختباراً الآن
-          </button>
+      <div>
+        <div class="series-badge">سلسلة التفوق التعليمية • بوابة الاختبارات التفاعلية</div>
+        <h1><span class="gold-text">منصة الأستاذ محمود مطر</span> التعليمية الشاملة</h1>
+        <p class="hero-sub">اختبارات تفاعلية ذكية • تصحيح فوري وتعليل كامل • مراجعات اللغة العربية والتربية الإسلامية للمرحلتين الإعدادية والثانوية</p>
+        <div class="hero-pills">
+          <div class="h-pill visitors" title="إجمالي زوار المنصة">
+            <span class="v-dot" aria-hidden="true"></span>
+            <span>زوار المنصة:</span>
+            <span class="visitor-num" id="visitorCountNum">450</span>
+          </div>
+          <a class="h-pill phone" href="tel:01224418718">
+            📞 <span class="phone-num">01224418718</span>
+          </a>
         </div>
       </div>
 
-      <div class="progress-card" aria-label="تقدم الطالب في الصف المختار">
-        <div class="progress-head">
-          <span class="rank-badge" id="rankBadge">🌱 بداية موفقة</span>
-          <span class="progress-nums" id="progressNums">أنجزت <strong>0</strong> من <strong>19</strong> اختباراً (0%)</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div class="progress-sub">
-          <span id="progressTip">اضغط على زر «✓ تم» في أي درس بعد إنهائه لحساب تقدمك تلقائياً.</span>
-          <button type="button" class="reset-progress-link" id="resetProgressBtn">إعادة تصفير الإنجاز</button>
-        </div>
+      <div class="hero-avatar-col">
+        <div class="avatar-ring"><img id="teacherAvatar" src="" alt="الأستاذ محمود مطر" /></div>
+        <div class="teacher-tag">الأستاذ محمود مطر • معلم خبير</div>
       </div>
     </div>
   </section>
 
-  <!-- Main Content -->
+  <!-- Main -->
   <main class="container">
-    <!-- Smart Resume Last Opened Lesson -->
-    <div class="resume-card" id="resumeCard">
+    <!-- Global Search -->
+    <div class="global-search-wrap">
+      <span class="global-search-ico" aria-hidden="true">🔍</span>
+      <input type="search" id="globalSearchInput" class="global-search-input" placeholder="ابحث سريعاً عن أي درس أو اختبار أو تربية إسلامية في كل الصفوف..." autocomplete="off" />
+      <button type="button" id="globalSearchClear" class="global-search-clear hidden" aria-label="مسح البحث">×</button>
+    </div>
+
+    <section class="global-results-panel hidden" id="globalResultsPanel">
+      <div class="global-results-head">
+        <strong id="globalResultsTitle">نتائج البحث</strong>
+        <button type="button" class="show-all-btn" id="closeGlobalResultsBtn">✕ إغلاق النتائج</button>
+      </div>
+      <div class="exams-grid" id="globalResultsGrid"></div>
+    </section>
+
+    <!-- Resume Last Opened -->
+    <div class="resume-strip hidden" id="resumeStrip">
       <div class="resume-info">
-        <div class="resume-icon" aria-hidden="true">⚡</div>
-        <div>
-          <div class="resume-kicker">أكمل من حيث توقفت</div>
-          <div class="resume-title" id="resumeTitle">—</div>
-        </div>
+        <strong id="resumeTitle">—</strong>
+        <span id="resumeMeta">—</span>
       </div>
-      <a class="resume-go" id="resumeLink" href="#">متابعة الاختبار ←</a>
+      <a class="resume-go-btn" id="resumeLink" href="#">أكمل الآن ←</a>
     </div>
 
-    <!-- 2-Card Grade Selector -->
-    <section class="grade-switcher" role="tablist" aria-label="اختيار الصف الدراسي">
-      <button type="button" class="grade-card-btn active" role="tab" aria-selected="true" data-grade="prep3">
-        <div class="grade-card-top">
-          <span class="grade-emoji">🎓</span>
-          <span class="grade-pill">19 اختباراً</span>
-        </div>
-        <div class="grade-name">الصف الثالث الإعدادي</div>
-        <div class="grade-mini-bar-wrap">
-          <div class="grade-mini-bar"><div class="grade-mini-fill" id="miniFillPrep3"></div></div>
-          <span class="grade-mini-pct" id="miniPctPrep3">0%</span>
-        </div>
-      </button>
-
-      <button type="button" class="grade-card-btn" role="tab" aria-selected="false" data-grade="prep2">
-        <div class="grade-card-top">
-          <span class="grade-emoji">📘</span>
-          <span class="grade-pill">16 اختباراً</span>
-        </div>
-        <div class="grade-name">الصف الثاني الإعدادي</div>
-        <div class="grade-mini-bar-wrap">
-          <div class="grade-mini-bar"><div class="grade-mini-fill" id="miniFillPrep2"></div></div>
-          <span class="grade-mini-pct" id="miniPctPrep2">0%</span>
-        </div>
-      </button>
+    <!-- 5 Grades Overview -->
+    <section id="gradesSection">
+      <div class="section-heading">
+        <h2>اختر صفك الدراسي لبدء الاختبارات</h2>
+        <p>اضغط على صفك مرة واحدة وسيُحفظ تلقائياً على جهازك للوصول السريع في كل زيارة</p>
+      </div>
+      <div class="grades-grid" id="gradesGrid"></div>
     </section>
 
-    <!-- Search, Status & Swipeable Branch Chips -->
-    <section class="filter-box" aria-label="البحث والتصفية">
-      <div class="search-row">
-        <div class="search-wrap">
-          <span class="search-ico" aria-hidden="true">🔍</span>
-          <input type="search" id="searchInput" placeholder="ابحث باسم الدرس أو الشاعر أو الفرع..." autocomplete="off" aria-label="ابحث في الدروس" />
-          <button type="button" class="search-clear" id="searchClearBtn" aria-label="مسح البحث">×</button>
-        </div>
+    <!-- Selected Grade Panel -->
+    <section class="exams-panel hidden" id="examsPanel">
+      <div class="quick-grade-bar" id="quickGradeBar"></div>
 
-        <div class="status-segment" role="group" aria-label="تصفية حسب حالة الإنجاز">
-          <button type="button" class="status-btn active" data-status="all">الكل</button>
-          <button type="button" class="status-btn" data-status="todo">المتبقي</button>
-          <button type="button" class="status-btn" data-status="done">المنجز ✓</button>
+      <div class="grade-progress-box">
+        <div class="gp-top">
+          <span class="gp-rank" id="gpRank">🌱 بداية موفقة</span>
+          <span class="gp-nums" id="gpNums">0 / 0 منجز (0%)</span>
+        </div>
+        <div class="gp-track"><div class="gp-fill" id="gpFill"></div></div>
+        <div class="gp-actions">
+          <button type="button" class="challenge-btn" id="randomChallengeBtn">🎲 اختر لي اختباراً الآن</button>
+          <button type="button" class="show-all-btn" id="showAllGradesBtn">⇄ عرض كل الصفوف</button>
         </div>
       </div>
 
-      <div class="branch-scroll" id="branchScroll" aria-label="فروع المادة"></div>
+      <div class="exams-panel-head">
+        <h3 class="panel-title" id="panelTitle">الدروس والاختبارات</h3>
+        <div class="search-box">
+          <input type="search" id="searchInput" class="search-input" placeholder="ابحث داخل هذا الصف..." autocomplete="off" />
+          <span class="search-ico-sm" aria-hidden="true">🔍</span>
+        </div>
+      </div>
+
+      <div class="branch-tabs-bar" id="branchTabsBar"></div>
+      <div class="exams-grid" id="examsGrid"></div>
     </section>
-
-    <!-- Catalog Container -->
-    <div id="catalogRoot"></div>
-
-    <!-- Empty State -->
-    <div class="empty-state" id="emptyState">
-      <h3 id="emptyTitle">لا توجد نتائج مطابقة</h3>
-      <p id="emptyDesc">جرّب مسح البحث أو اختيار «الكل» لعرض جميع دروس الصف.</p>
-      <button type="button" class="empty-btn" id="resetFiltersBtn">عرض جميع الدروس</button>
-    </div>
   </main>
 
+  <button type="button" class="scroll-top" id="scrollTopBtn" aria-label="العودة لأعلى">↑</button>
+
+  <footer class="footer">
+    <div><strong id="secretFooterBrand">منصة الأستاذ محمود مطر التعليمية</strong> • سلسلة التفوق • هاتف وواتساب: <span class="phone-num">01224418718</span></div>
+  </footer>
+
   <!-- Random Challenge Modal -->
-  <div class="modal-backdrop" id="challengeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-bg hidden" id="challengeModal">
+    <div class="modal-box challenge-box">
+      <div style="font-size:2.2rem;">🎯</div>
+      <span class="e-badge e-badge-count" id="chBranch" style="align-self:center;">تحدي سريع</span>
+      <h3 id="chTitle" style="font-size:1.15rem; font-weight:900;">—</h3>
+      <p id="chSub" style="font-size:0.86rem; color:var(--muted); font-weight:600;">—</p>
+      <a class="exam-start-link" id="chGoLink" href="#" style="margin-top:6px;">ابدأ التحدي الآن ←</a>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" id="chRerollBtn">🎲 درس آخر</button>
+        <button type="button" class="btn btn-outline btn-sm" id="chCloseBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Built-in PDF Viewer Modal -->
+  <div class="modal-bg hidden" id="pdfModal">
+    <div class="modal-box pdf-modal-box">
+      <div class="modal-head">
+        <h3 id="pdfModalTitle" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">عرض ملف PDF</h3>
+        <div class="pdf-tools">
+          <button type="button" class="pdf-tool-btn" id="pdfReloadBtn">🔄 تحديث</button>
+          <button type="button" class="pdf-tool-btn" id="pdfSwitchModeBtn">تبديل العارض</button>
+          <a class="pdf-tool-btn" id="pdfDirectOpenBtn" href="#" target="_blank" rel="noopener">↗️ فتح</a>
+          <a class="pdf-tool-btn dl" id="pdfDownloadBtn" href="#" download>⬇ تحميل</a>
+          <button type="button" class="pdf-tool-btn close" id="closePdfBtn">✕ إغلاق</button>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <div class="pdf-loading" id="pdfLoading">⏳ جاري تحميل ملف الـ PDF للعرض المباشر...</div>
+        <iframe class="pdf-frame" id="pdfFrame" src="about:blank" title="عارض ملفات PDF"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Teacher Admin Modal (5 taps on footer OR #admin) -->
+  <div class="modal-bg hidden" id="adminModal">
     <div class="modal-box">
-      <div class="modal-emoji">🎯</div>
-      <span class="modal-kicker" id="modalBranch">تحدي سريع</span>
-      <h2 class="modal-title" id="modalTitle">—</h2>
-      <p class="modal-sub" id="modalSub">—</p>
-      <div class="modal-actions">
-        <a class="modal-go-btn" id="modalStartLink" href="#">ابدأ التحدي الآن ←</a>
-        <div class="modal-sec-row">
-          <button type="button" class="modal-sec-btn" id="modalRerollBtn">🎲 درس آخر</button>
-          <button type="button" class="modal-sec-btn" id="modalCloseBtn">إغلاق</button>
+      <div class="modal-head">
+        <h3>بوابة المعلم — إدارة ورفع الاختبارات والمذكرات مباشرة</h3>
+        <button type="button" class="close-btn" id="closeAdminBtn">إغلاق ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="gh-card" id="ghCard">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong id="ghStatusText">🔒 اربط مفتاح GitHub مرة واحدة للتعديل والنشر المباشر</strong>
+            <button type="button" class="btn btn-outline btn-sm hidden" id="ghDisconnectBtn">إلغاء الربط</button>
+          </div>
+          <div id="ghSetupArea">
+            <div class="gh-inputs">
+              <input type="password" id="ghTokenInput" dir="ltr" placeholder="ألصق مفتاح GitHub (Personal Access Token)..." />
+              <button type="button" class="btn btn-navy btn-sm" id="ghConnectBtn">ربط وحفظ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gh-card">
+          <strong style="font-size:0.86rem;">🔗 روابط مباشرة لكل صف (للنسخ والإرسال في جروبات الواتساب):</strong>
+          <div class="share-links-grid" id="shareLinksGrid"></div>
+        </div>
+
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="filePicker" accept=".html,.htm,.pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.jpg,.jpeg,.png,.webp,.gif,.mp3,.zip" class="hidden" />
+          <strong id="dropTitle">⬆️ اسحب أي ملف (HTML / PDF / Word / PPT / صورة) هنا أو اضغط لاختياره</strong>
+          <span style="font-size:0.8rem; color:var(--muted);" id="selectedFileChip"></span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fTitle">العنوان</label>
+            <input type="text" id="fTitle" placeholder="عنوان الاختبار أو الملزمة" />
+          </div>
+          <div class="form-field">
+            <label for="fGrade">الصف الدراسي</label>
+            <select id="fGrade">
+              <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+              <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+              <option value="الصف الثالث الإعدادي" selected>الصف الثالث الإعدادي</option>
+              <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+              <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fBranch">الفرع / القسم</label>
+            <select id="fBranch">
+              <option value="auto" selected>تلقائي</option>
+              <option value="القراءة">📖 القراءة</option>
+              <option value="النصوص">✍️ النصوص</option>
+              <option value="الاستماع">🎧 الاستماع</option>
+              <option value="النحو">📐 النحو</option>
+              <option value="البلاغة والإملاء والتعبير">✨ البلاغة والإملاء والتعبير</option>
+              <option value="التربية الإسلامية">🕌 التربية الإسلامية</option>
+              <option value="امتحانات شاملة">🏆 امتحانات شاملة</option>
+              <option value="ملازم وملفات">📄 ملازم وملفات</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fType">نوع المحتوى</label>
+            <select id="fType">
+              <option value="auto" selected>تلقائي</option>
+              <option value="exam">اختبار HTML</option>
+              <option value="pdf">ملف PDF</option>
+              <option value="doc">Word</option>
+              <option value="ppt">PowerPoint</option>
+              <option value="video">فيديو / YouTube</option>
+              <option value="link">رابط خارجي</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fCount">عدد الأسئلة / الشارة</label>
+            <input type="text" id="fCount" value="40 سؤالاً" />
+          </div>
+          <div class="form-field">
+            <label for="fFile">اسم الملف أو الرابط</label>
+            <input type="text" id="fFile" dir="ltr" placeholder="Lesson_Platform.html" />
+          </div>
+          <div class="form-field" style="grid-column: 1 / -1;">
+            <label for="fDesc">وصف مختصر (اختياري)</label>
+            <input type="text" id="fDesc" placeholder="وصف مختصر للدرس..." />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <label style="font-size:0.84rem; font-weight:800; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="autoInjectBackBtn" checked />
+            إضافة زر «العودة للمنصة» تلقائياً لملفات HTML
+          </label>
+          <button type="button" class="btn btn-teal" id="addExamBtn">🚀 رفع ونشر المحتوى</button>
+        </div>
+
+        <div class="status-banner hidden" id="adminStatus"></div>
+
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong>المحتوى المسجل حالياً (<span id="adminTotalBadge">0</span>):</strong>
+            <select id="adminGradeFilter" style="padding:5px 9px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-weight:800;">
+              <option value="all">جميع الصفوف</option>
+              <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+              <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+              <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+              <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+              <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+            </select>
+          </div>
+          <label style="font-size:0.8rem; font-weight:700; display:inline-flex; align-items:center; gap:6px; margin-bottom:8px;">
+            <input type="checkbox" id="deleteFileFromGh" checked /> حذف الملف من GitHub أيضاً عند الحذف
+          </label>
+          <div class="admin-list" id="adminList"></div>
+        </div>
+
+        <div class="gh-card" style="display:flex; flex-direction:row; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+          <span style="font-size:0.82rem; font-weight:700;">نسخ احتياطي يدوي:</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" id="downloadIndexBtn">⬇ تحميل index.html المحدّث</button>
+            <button type="button" class="btn btn-outline btn-sm" id="copyCodeBtn">📋 نسخ قائمة الدروس</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Back To Top -->
-  <button type="button" class="scroll-top" id="scrollTopBtn" aria-label="العودة لأعلى">↑</button>
+  <script id="mainScript">
+    const AVATAR_SRC = ["data:image/jpeg;base64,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", "ixBhQ+o4WBrdFJsaFixJCYaNgcDfqsWLERp/9k="].join("");
+    const GH_OWNER = "mahmoudmatter2027";
+    const GH_REPO = "exams";
+    const GH_TOKEN_KEY = "mm_platform_gh_token_v1";
+    const GOAT_SITE = "mahmoudmatter";
+    const VISITOR_OFFSET = 450;
+    const VISITOR_CACHE_KEY = "mm_platform_visitors_v1";
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <div>
-        <strong>منصة الأستاذ محمود مطر التعليمية</strong> • اللغة العربية — الصفان الثاني والثالث الإعدادي (35 اختباراً • 1400 سؤالاً)
-      </div>
-      <a class="wa-btn" href="https://wa.me/201224418718" target="_blank" rel="noopener noreferrer">
-        💬 واتساب: 01224418718
-      </a>
-    </div>
-  </footer>
-
-  <script>
-    const LESSONS = [
+/*EXAMS_START*/
+let EXAMS = [
   {
-    "id": "p3_aghla",
-    "grade": "prep3",
-    "branch": "reading_prose",
-    "branchLabel": "القراءة والنصوص النثرية",
-    "title": "أغلى من الذهب",
-    "subtitle": "البطل محمد رشوان",
-    "questions": 40,
-    "href": "AghlaMinAlThahab_Prep3_Platform.html"
+    "title": "المراجعة النهائية في النحو — الصف الأول الإعدادي",
+    "grade": "الصف الأول الإعدادي",
+    "count": "50 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "Nahw_Prep1_50Q_Platform.html",
+    "branch": "النحو"
   },
   {
-    "id": "p3_afdal",
-    "grade": "prep3",
-    "branch": "reading_prose",
-    "branchLabel": "القراءة والنصوص النثرية",
-    "title": "أفضل النعم",
-    "subtitle": "العقل والتفكير السليم",
-    "questions": 40,
-    "href": "AfdalAlNiam_Prep3_Platform.html"
+    "title": "اختبار تفاعلي — درس أشياء صنعت مني كاتبًا (عباس العقاد)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "AlAqqad_Prep1_Platform.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p3_hirfatuka",
-    "grade": "prep3",
-    "branch": "reading_prose",
-    "branchLabel": "القراءة والنصوص النثرية",
-    "title": "حرفتك بين يديك",
-    "subtitle": "التعليم الفني",
-    "questions": 40,
-    "href": "HirfatukaBaynaYadayk_Prep3_Platform.html"
+    "title": "اختبار تفاعلي — درس أسطورة مصرية (البطل أحمد المنسي)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "AlMansi_Prep1_Platform.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p3_mustaqbal",
-    "grade": "prep3",
-    "branch": "reading_prose",
-    "branchLabel": "القراءة والنصوص النثرية",
-    "title": "مستقبل مصر في الزراعة",
-    "subtitle": "قراءة ومعلومات",
-    "questions": 40,
-    "href": "MustaqbalMisr_Prep3_Platform.html"
+    "title": "اختبار تفاعلي — درس رسالة إلى المرأة المصرية",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "AlMaraa_Prep1_Platform.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p3_sadaqa",
-    "grade": "prep3",
-    "branch": "reading_prose",
-    "branchLabel": "القراءة والنصوص النثرية",
-    "title": "الصداقة",
-    "subtitle": "نص نثري",
-    "questions": 40,
-    "href": "AlSadaqa_Prep3_Platform.html"
+    "title": "اختبار تفاعلي — درس بطولات مصرية (صلاح • علي فرج • أحمد الجندي)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "BotolatMasriya_Prep1_Platform.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p3_khayrjalis",
-    "grade": "prep3",
-    "branch": "reading_prose",
-    "branchLabel": "القراءة والنصوص النثرية",
-    "title": "خير جليس",
-    "subtitle": "القراءة والكتاب",
-    "questions": 40,
-    "href": "KhayrJalis_Prep3_Platform.html"
+    "title": "اختبار تفاعلي — درس إنسان في عصر التكنولوجيا",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "InsanTechnology_Prep1_Platform_v2.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p3_tahiyya",
-    "grade": "prep3",
-    "branch": "poetry",
-    "branchLabel": "النصوص الشعرية",
-    "title": "تحية للشباب",
-    "subtitle": "أحمد شوقي",
-    "questions": 40,
-    "href": "TahiyyaLilShabab_Prep3_Platform.html"
+    "title": "اختبار تفاعلي — درس رحمة تداوي وعلم يضيء (ابن النفيس)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "RahmaTudawi_Prep1_Platform_v2.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p3_taj",
-    "grade": "prep3",
-    "branch": "poetry",
-    "branchLabel": "النصوص الشعرية",
-    "title": "تاج الفضائل",
-    "subtitle": "الإمام علي بن أبي طالب",
-    "questions": 40,
-    "href": "TajAlFadail_Prep3_Platform.html"
+    "title": "اختبار تفاعلي — نص دعاء شاعرة (أبيات الدعاء والسلام)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "DoaaShaera_Prep1_Platform.html",
+    "branch": "النصوص"
   },
   {
-    "id": "p3_isna",
-    "grade": "prep3",
-    "branch": "poetry",
-    "branchLabel": "النصوص الشعرية",
-    "title": "اصنع بيدك مجدك",
-    "subtitle": "معروف الرصافي",
-    "questions": 40,
-    "href": "IsnaMajdak_Prep3_Platform.html"
+    "title": "اختبار تفاعلي — نص شباب اليوم: صناع الغد (إبراهيم ناجي)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "ShababAlYawm_Prep1_Platform.html",
+    "branch": "النصوص"
   },
   {
-    "id": "p3_fail",
-    "grade": "prep3",
-    "branch": "grammar",
-    "branchLabel": "النحو والمشتقات",
-    "title": "اسم الفاعل",
-    "subtitle": "الصياغة من الثلاثي وغير الثلاثي",
-    "questions": 40,
-    "href": "IsmAlFail_Prep3_Platform.html"
+    "title": "اختبار تفاعلي — نص وجه الوطن (فاروق جويدة)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "WajhAlWatan_Prep1_Platform.html",
+    "branch": "النصوص"
   },
   {
-    "id": "p3_maful",
-    "grade": "prep3",
-    "branch": "grammar",
-    "branchLabel": "النحو والمشتقات",
-    "title": "اسم المفعول",
-    "subtitle": "الصياغة من الثلاثي وغير الثلاثي",
-    "questions": 40,
-    "href": "IsmAlMaful_Prep3_Platform.html"
+    "title": "نص الاستماع: دروس من الحياة (الأستاذ عامر)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "DoroosMinAlHayat_Prep1_Platform.html",
+    "branch": "الاستماع"
   },
   {
-    "id": "p3_mubalagha",
-    "grade": "prep3",
-    "branch": "grammar",
-    "branchLabel": "النحو والمشتقات",
-    "title": "صيغ المبالغة",
-    "subtitle": "الأوزان الخمسة وتطبيقاتها",
-    "questions": 40,
-    "href": "SiyaghAlMubalagha_Prep3_Platform.html"
+    "title": "نص الاستماع: تاريخنا أساس لمستقبلنا (المتحف المصري الكبير)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "GrandMuseum_Prep1_Platform.html",
+    "branch": "الاستماع"
   },
   {
-    "id": "p3_zamanmakan",
-    "grade": "prep3",
-    "branch": "grammar",
-    "branchLabel": "النحو والمشتقات",
-    "title": "اسما الزمان والمكان",
-    "subtitle": "الأوزان والتفريق بينهما وبين اسم المفعول",
-    "questions": 40,
-    "href": "IsmaAlZamanWalMakan_Prep3_Platform.html"
+    "title": "نص الاستماع: مصر مهد العلم (د. أحمد زويل)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "MisrMahdAlIlm_Prep1_Platform.html",
+    "branch": "الاستماع"
   },
   {
-    "id": "p3_ala",
-    "grade": "prep3",
-    "branch": "grammar",
-    "branchLabel": "النحو والمشتقات",
-    "title": "اسم الآلة",
-    "subtitle": "المشتق القياسي والجامد السماعي",
-    "questions": 40,
-    "href": "IsmAlAla_Prep3_Platform.html"
+    "title": "اختبار نحو تفاعلي — الفعل اللازم والفعل المتعدي",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "LazimMutaaddi_Prep1_Platform.html",
+    "branch": "النحو"
   },
   {
-    "id": "p3_imlaa",
-    "grade": "prep3",
-    "branch": "skills",
-    "branchLabel": "الإملاء والبلاغة والتعبير",
-    "title": "قواعد الإملاء الكاملة",
-    "subtitle": "الهمزات وعلامات الترقيم والألف اللينة",
-    "questions": 40,
-    "href": "Imlaa_Prep3_Platform.html"
+    "title": "اختبار نحو تفاعلي — الفعل المجرد والفعل المزيد",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "MujarradMazeed_Prep1_Platform.html",
+    "branch": "النحو"
   },
   {
-    "id": "p3_balagha",
-    "grade": "prep3",
-    "branch": "skills",
-    "branchLabel": "الإملاء والبلاغة والتعبير",
-    "title": "البلاغة والتذوق الأدبي",
-    "subtitle": "الأساليب والتصوير ومواطن الجمال",
-    "questions": 40,
-    "href": "Balagha_Prep3_Platform.html"
+    "title": "اختبار نحو تفاعلي — أنواع الفعل الصحيح والفعل المعتل",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "SaheehMutall_Prep1_Platform.html",
+    "branch": "النحو"
   },
   {
-    "id": "p3_tabir",
-    "grade": "prep3",
-    "branch": "skills",
-    "branchLabel": "الإملاء والبلاغة والتعبير",
-    "title": "التعبير الوظيفي والإبداعي",
-    "subtitle": "اللافتة والبرقية والتقرير والمقال",
-    "questions": 40,
-    "href": "Tabir_Prep3_Platform.html"
+    "title": "اختبار نحو تفاعلي — ظن وأخواتها (الناصبة لمفعولين)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [],
+    "file": "ZannaAkhawat_Prep1_Platform.html",
+    "branch": "النحو"
   },
   {
-    "id": "p3_exam1",
-    "grade": "prep3",
-    "branch": "exams",
-    "branchLabel": "الامتحانات الشاملة",
-    "title": "الامتحان الشامل (1)",
-    "subtitle": "نموذج نهاية العام المتكامل",
-    "questions": 40,
-    "href": "ComprehensiveExam1_Prep3_Platform.html"
+    "title": "المراجعة النهائية في النحو — الصف الثاني الإعدادي",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "50 سؤالاً",
+    "desc": "مراجعة شاملة على قواعد النحو المقررة",
+    "topics": [
+      "النحو"
+    ],
+    "file": "Nahw_Prep2_50Q_Platform.html",
+    "branch": "النحو"
   },
   {
-    "id": "p3_exam2",
-    "grade": "prep3",
-    "branch": "exams",
-    "branchLabel": "الامتحانات الشاملة",
-    "title": "مراجعة النحو الشاملة (2)",
-    "subtitle": "تطبيقات شاملة على المشتقات",
-    "questions": 40,
-    "href": "ComprehensiveExam2_Grammar_Prep3_Platform.html"
+    "title": "اختبار درس سيدة المقاومة المصرية (آمنة دهشان)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "استماع"
+    ],
+    "file": "AmnaDahshan_Prep2_Platform.html",
+    "branch": "الاستماع"
   },
   {
-    "id": "p2_amna",
-    "grade": "prep2",
-    "branch": "listening",
-    "branchLabel": "نصوص الاستماع",
-    "title": "سيدة المقاومة المصرية",
-    "subtitle": "آمنة دهشان",
-    "questions": 40,
-    "href": "AmnaDahshan_Prep2_Platform.html"
+    "title": "اختبار درس أقدم وديعة في يد المصري",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "استماع"
+    ],
+    "file": "AqdamWadiaa_Prep2_Platform.html",
+    "branch": "الاستماع"
   },
   {
-    "id": "p2_aqdam",
-    "grade": "prep2",
-    "branch": "listening",
-    "branchLabel": "نصوص الاستماع",
-    "title": "أقدم وديعة في يد المصري",
-    "subtitle": "نص استماع",
-    "questions": 40,
-    "href": "AqdamWadiaa_Prep2_Platform.html"
+    "title": "اختبار درس إنسان أم ظل إنسان",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "استماع"
+    ],
+    "file": "InsanAmZill_Prep2_Platform.html",
+    "branch": "الاستماع"
   },
   {
-    "id": "p2_insan",
-    "grade": "prep2",
-    "branch": "listening",
-    "branchLabel": "نصوص الاستماع",
-    "title": "إنسان أم ظل إنسان",
-    "subtitle": "نص استماع",
-    "questions": 40,
-    "href": "InsanAmZill_Prep2_Platform.html"
+    "title": "اختبار درس العبور إلى المستقبل (حرب أكتوبر)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "قراءة"
+    ],
+    "file": "AlObour_Prep2_Platform.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p2_obour",
-    "grade": "prep2",
-    "branch": "reading",
-    "branchLabel": "القراءة",
-    "title": "العبور إلى المستقبل",
-    "subtitle": "حرب أكتوبر المجيدة",
-    "questions": 40,
-    "href": "AlObour_Prep2_Platform.html"
+    "title": "اختبار درس من صقور الوطنية (الشهيد محمد مبروك)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "قراءة"
+    ],
+    "file": "MohamedMabrouk_Prep2_Platform.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p2_mabrouk",
-    "grade": "prep2",
-    "branch": "reading",
-    "branchLabel": "القراءة",
-    "title": "من صقور الوطنية",
-    "subtitle": "الشهيد محمد مبروك",
-    "questions": 40,
-    "href": "MohamedMabrouk_Prep2_Platform.html"
+    "title": "اختبار درس من أجل غد (التنمية المستدامة)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "قراءة"
+    ],
+    "file": "MinAjlGhad_Prep2_Platform.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p2_ghad",
-    "grade": "prep2",
-    "branch": "reading",
-    "branchLabel": "القراءة",
-    "title": "من أجل غد",
-    "subtitle": "التنمية المستدامة",
-    "questions": 40,
-    "href": "MinAjlGhad_Prep2_Platform.html"
+    "title": "اختبار درس واحة مصرية صديقة للبيئة (مدينة الخارجة)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "قراءة"
+    ],
+    "file": "AlKharga_Prep2_Platform.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p2_kharga",
-    "grade": "prep2",
-    "branch": "reading",
-    "branchLabel": "القراءة",
-    "title": "واحة مصرية صديقة للبيئة",
-    "subtitle": "مدينة الخارجة",
-    "questions": 40,
-    "href": "AlKharga_Prep2_Platform.html"
+    "title": "اختبار درس عندما يصبح العلم رسالة (الخوارزمي)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "قراءة"
+    ],
+    "file": "AlKhwarizmi_Prep2_Platform.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p2_khwarizmi",
-    "grade": "prep2",
-    "branch": "reading",
-    "branchLabel": "القراءة",
-    "title": "عندما يصبح العلم رسالة",
-    "subtitle": "العالم الخوارزمي",
-    "questions": 40,
-    "href": "AlKhwarizmi_Prep2_Platform.html"
+    "title": "اختبار درس القراءة حياة (أحمد أمين)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "قراءة"
+    ],
+    "file": "AlQiraaHayat_Prep2_Platform.html",
+    "branch": "القراءة"
   },
   {
-    "id": "p2_qiraa",
-    "grade": "prep2",
-    "branch": "reading",
-    "branchLabel": "القراءة",
-    "title": "القراءة حياة",
-    "subtitle": "أحمد أمين",
-    "questions": 40,
-    "href": "AlQiraaHayat_Prep2_Platform.html"
+    "title": "اختبار نص مصر التي في خاطري (أحمد رامي)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "نصوص شعرية"
+    ],
+    "file": "MisrFiKhatiri_Prep2_Platform.html",
+    "branch": "النصوص"
   },
   {
-    "id": "p2_misr",
-    "grade": "prep2",
-    "branch": "poetry",
-    "branchLabel": "النصوص الشعرية",
-    "title": "نص مصر التي في خاطري",
-    "subtitle": "أحمد رامي",
-    "questions": 40,
-    "href": "MisrFiKhatiri_Prep2_Platform.html"
+    "title": "اختبار نص ريفنا المصري",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "نصوص شعرية"
+    ],
+    "file": "RifunaAlMasri_Prep2_Platform.html",
+    "branch": "النصوص"
   },
   {
-    "id": "p2_rifuna",
-    "grade": "prep2",
-    "branch": "poetry",
-    "branchLabel": "النصوص الشعرية",
-    "title": "نص ريفنا المصري",
-    "subtitle": "نص شعري",
-    "questions": 40,
-    "href": "RifunaAlMasri_Prep2_Platform.html"
+    "title": "اختبار نص الكد سبيل المعالي (الإمام الشافعي)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "نصوص شعرية"
+    ],
+    "file": "AlKaddSabeel_Prep2_Platform.html",
+    "branch": "النصوص"
   },
   {
-    "id": "p2_kadd",
-    "grade": "prep2",
-    "branch": "poetry",
-    "branchLabel": "النصوص الشعرية",
-    "title": "نص الكد سبيل المعالي",
-    "subtitle": "الإمام الشافعي",
-    "questions": 40,
-    "href": "AlKaddSabeel_Prep2_Platform.html"
+    "title": "اختبار نحو — المعرب والمبني من الأسماء والأفعال",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "النحو"
+    ],
+    "file": "MurabMabni_Prep2_Platform.html",
+    "branch": "النحو"
   },
   {
-    "id": "p2_murab",
-    "grade": "prep2",
-    "branch": "grammar",
-    "branchLabel": "النحو",
-    "title": "المعرب والمبني",
-    "subtitle": "من الأسماء والأفعال",
-    "questions": 40,
-    "href": "MurabMabni_Prep2_Platform.html"
+    "title": "اختبار نحو — الضمائر (المنفصلة والمتصلة والمستترة)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "النحو"
+    ],
+    "file": "Damaer_Prep2_Platform.html",
+    "branch": "النحو"
   },
   {
-    "id": "p2_damaer",
-    "grade": "prep2",
-    "branch": "grammar",
-    "branchLabel": "النحو",
-    "title": "الضمائر",
-    "subtitle": "المنفصلة والمتصلة والمستترة",
-    "questions": 40,
-    "href": "Damaer_Prep2_Platform.html"
+    "title": "اختبار نحو — أسلوب الشرط (الأدوات الجازمة لفعلين)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "النحو"
+    ],
+    "file": "ShartJazim_Prep2_Platform.html",
+    "branch": "النحو"
   },
   {
-    "id": "p2_shart1",
-    "grade": "prep2",
-    "branch": "grammar",
-    "branchLabel": "النحو",
-    "title": "أسلوب الشرط (1)",
-    "subtitle": "الأدوات الجازمة لفعلين",
-    "questions": 40,
-    "href": "ShartJazim_Prep2_Platform.html"
+    "title": "اختبار نحو — أسلوب الشرط (الأدوات غير الجازمة وقطع المراجعة)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "النحو"
+    ],
+    "file": "ShartGhayrJazim_Prep2_Platform.html",
+    "branch": "النحو"
   },
   {
-    "id": "p2_shart2",
-    "grade": "prep2",
-    "branch": "grammar",
-    "branchLabel": "النحو",
-    "title": "أسلوب الشرط (2)",
-    "subtitle": "الأدوات غير الجازمة وقطع المراجعة",
-    "questions": 40,
-    "href": "ShartGhayrJazim_Prep2_Platform.html"
+    "title": "اختبار درس أغلى من الذهب (البطل محمد رشوان)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "قراءة"
+    ],
+    "file": "AghlaMinAlThahab_Prep3_Platform.html",
+    "branch": "القراءة"
+  },
+  {
+    "title": "اختبار درس أفضل النعم (العقل والتفكير السليم)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "قراءة"
+    ],
+    "file": "AfdalAlNiam_Prep3_Platform.html",
+    "branch": "القراءة"
+  },
+  {
+    "title": "اختبار درس حرفتك بين يديك (التعليم الفني)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "قراءة"
+    ],
+    "file": "HirfatukaBaynaYadayk_Prep3_Platform.html",
+    "branch": "القراءة"
+  },
+  {
+    "title": "اختبار درس مستقبل مصر في الزراعة",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "قراءة"
+    ],
+    "file": "MustaqbalMisr_Prep3_Platform.html",
+    "branch": "القراءة"
+  },
+  {
+    "title": "اختبار درس الصداقة (نص نثري — 40 سؤالاً)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "نصوص نثرية"
+    ],
+    "file": "AlSadaqa_Prep3_Platform.html",
+    "branch": "النصوص"
+  },
+  {
+    "title": "اختبار درس خير جليس (القراءة والكتاب — 40 سؤالاً)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "نصوص نثرية"
+    ],
+    "file": "KhayrJalis_Prep3_Platform.html",
+    "branch": "النصوص"
+  },
+  {
+    "title": "اختبار نص تحية للشباب (أحمد شوقي)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "نصوص شعرية"
+    ],
+    "file": "TahiyyaLilShabab_Prep3_Platform.html",
+    "branch": "النصوص"
+  },
+  {
+    "title": "اختبار نص تاج الفضائل (الإمام علي بن أبي طالب)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "نصوص شعرية"
+    ],
+    "file": "TajAlFadail_Prep3_Platform.html",
+    "branch": "النصوص"
+  },
+  {
+    "title": "اختبار نص اصنع بيدك مجدك (معروف الرصافي)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "",
+    "topics": [
+      "نصوص شعرية"
+    ],
+    "file": "IsnaMajdak_Prep3_Platform.html",
+    "branch": "النصوص"
+  },
+  {
+    "title": "اختبار نحو — اسم الفاعل",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "الصياغة من الثلاثي وغير الثلاثي وتطبيقاتها",
+    "topics": [
+      "المشتقات",
+      "النحو"
+    ],
+    "file": "IsmAlFail_Prep3_Platform.html",
+    "branch": "النحو"
+  },
+  {
+    "title": "اختبار نحو — اسم المفعول",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "الصياغة من الثلاثي وغير الثلاثي وتطبيقاتها",
+    "topics": [
+      "المشتقات",
+      "النحو"
+    ],
+    "file": "IsmAlMaful_Prep3_Platform.html",
+    "branch": "النحو"
+  },
+  {
+    "title": "اختبار نحو — صيغ المبالغة",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "الأوزان الخمسة وتطبيقاتها الإعرابية",
+    "topics": [
+      "المشتقات",
+      "النحو"
+    ],
+    "file": "SiyaghAlMubalagha_Prep3_Platform.html",
+    "branch": "النحو"
+  },
+  {
+    "title": "اختبار نحو — اسما الزمان والمكان",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "الأوزان والتفريق بينهما وبين اسم المفعول",
+    "topics": [
+      "المشتقات",
+      "النحو"
+    ],
+    "file": "IsmaAlZamanWalMakan_Prep3_Platform.html",
+    "branch": "النحو"
+  },
+  {
+    "title": "اختبار نحو — اسم الآلة",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "المشتق القياسي والجامد السماعي",
+    "topics": [
+      "المشتقات",
+      "النحو"
+    ],
+    "file": "IsmAlAla_Prep3_Platform.html",
+    "branch": "النحو"
+  },
+  {
+    "title": "اختبار قواعد الإملاء الكاملة",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "الهمزات وعلامات الترقيم والألف اللينة",
+    "topics": [
+      "الإملاء"
+    ],
+    "file": "Imlaa_Prep3_Platform.html",
+    "branch": "البلاغة والإملاء والتعبير"
+  },
+  {
+    "title": "اختبار البلاغة والتذوق الأدبي",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "الأساليب والتصوير ومواطن الجمال",
+    "topics": [
+      "البلاغة"
+    ],
+    "file": "Balagha_Prep3_Platform.html",
+    "branch": "البلاغة والإملاء والتعبير"
+  },
+  {
+    "title": "اختبار التعبير الوظيفي والإبداعي",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "اللافتة والبرقية والتقرير والمقال",
+    "topics": [
+      "التعبير"
+    ],
+    "file": "Tabir_Prep3_Platform.html",
+    "branch": "البلاغة والإملاء والتعبير"
+  },
+  {
+    "title": "الامتحان الشامل (1) — نموذج نهاية العام",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "نموذج شامل متكامل على جميع فروع المنهج",
+    "topics": [
+      "امتحان شامل"
+    ],
+    "file": "ComprehensiveExam1_Prep3_Platform.html",
+    "branch": "امتحانات شاملة"
+  },
+  {
+    "title": "مراجعة النحو الشاملة (2) — المشتقات",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "تطبيقات شاملة ومتدرجة على جميع المشتقات",
+    "topics": [
+      "النحو",
+      "المشتقات"
+    ],
+    "file": "ComprehensiveExam2_Grammar_Prep3_Platform.html",
+    "branch": "امتحانات شاملة"
+  },
+  {
+    "title": "اختبار تفاعلي — درس الصداقة (نموذج 32 سؤالاً)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "32 سؤالاً",
+    "desc": "",
+    "topics": [
+      "نصوص نثرية"
+    ],
+    "file": "Alsadaqa_Prep3_Platform.html",
+    "branch": "النصوص"
+  },
+  {
+    "title": "اختبار تفاعلي — درس خير جليس (نموذج 28 سؤالاً)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "28 سؤالاً",
+    "desc": "",
+    "topics": [
+      "نصوص نثرية"
+    ],
+    "file": "KheirGalees_Prep3_Platform.html",
+    "branch": "النصوص"
+  },
+  {
+    "title": "المراجعة النهائية في النحو — الصف الأول الثانوي",
+    "grade": "الصف الأول الثانوي",
+    "count": "50 سؤالاً",
+    "desc": "",
+    "topics": [
+      "النحو"
+    ],
+    "file": "Nahw_Sec1_50Q_Platform.html",
+    "branch": "النحو"
+  },
+  {
+    "title": "اختبار التربية الدينية الشامل",
+    "grade": "الصف الأول الثانوي",
+    "count": "50 سؤالاً",
+    "desc": "",
+    "topics": [
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Sec1_50Q_Platform(1).html",
+    "branch": "التربية الإسلامية"
+  },
+  {
+    "title": "المراجعة النهائية تربية دينية الصف الأول الثانوي 2027 كاملة",
+    "grade": "الصف الأول الثانوي",
+    "count": "ملف PDF • 1.6 MB",
+    "desc": "ملزمة المراجعة النهائية الكاملة جاهزة للعرض والتحميل",
+    "topics": [
+      "التربية الإسلامية"
+    ],
+    "file": "المراجعة_النهائية_تربية_دينية_الصف_الأول_الثانوي_2027_كاملة.pdf",
+    "type": "pdf",
+    "branch": "التربية الإسلامية"
+  },
+  {
+    "title": "تقييمات دين 1ث",
+    "grade": "الصف الأول الثانوي",
+    "count": "ملف PDF • 489 KB",
+    "desc": "ملف التقييمات للعرض المباشر والتحميل",
+    "topics": [
+      "التربية الإسلامية"
+    ],
+    "file": "تقييمات_دين_1ث.pdf",
+    "type": "pdf",
+    "branch": "التربية الإسلامية"
+  },
+  {
+    "title": "اختبار النحو الشامل — الصف الثاني الثانوي (بكالوريا)",
+    "grade": "الصف الثاني الثانوي",
+    "count": "19 سؤالاً",
+    "desc": "",
+    "topics": [
+      "النحو"
+    ],
+    "file": "Nahw_Sec2_Bac_Platform.html",
+    "branch": "النحو"
   }
 ];
+/*EXAMS_END*/
 
-    const GRADE_CFG = {
-      prep3: {
-        title: "الصف الثالث الإعدادي",
-        branchOrder: ["reading_prose", "poetry", "grammar", "skills", "exams"]
-      },
-      prep2: {
-        title: "الصف الثاني الإعدادي",
-        branchOrder: ["listening", "reading", "poetry", "grammar"]
-      }
+    const GRADES = [
+      { id: "الصف الأول الإعدادي", stage: "المرحلة الإعدادية", theme: "theme-prep1", emoji: "📗", sub: "القراءة والنصوص والاستماع والنحو والمراجعة النهائية" },
+      { id: "الصف الثاني الإعدادي", stage: "المرحلة الإعدادية", theme: "theme-prep2", emoji: "📘", sub: "جميع دروس المنهج: الاستماع والقراءة والنصوص والنحو" },
+      { id: "الصف الثالث الإعدادي", stage: "الشهادة الإعدادية", theme: "theme-prep3", emoji: "🎓", sub: "القراءة والنصوص والمشتقات والبلاغة والإملاء والامتحانات الشاملة" },
+      { id: "الصف الأول الثانوي", stage: "المرحلة الثانوية", theme: "theme-sec1", emoji: "📕", sub: "اختبارات النحو ومراجعات وتقييمات التربية الإسلامية" },
+      { id: "الصف الثاني الثانوي", stage: "المرحلة الثانوية", theme: "theme-sec2", emoji: "⭐", sub: "اختبارات النحو الشاملة للبكالوريا والمراجعات الدورية" }
+    ];
+
+    const GRADE_SLUGS = {
+      prep1: "الصف الأول الإعدادي",
+      prep2: "الصف الثاني الإعدادي",
+      prep3: "الصف الثالث الإعدادي",
+      sec1: "الصف الأول الثانوي",
+      sec2: "الصف الثاني الثانوي"
     };
+    const GRADE_TO_SLUG = Object.fromEntries(Object.entries(GRADE_SLUGS).map(([k, v]) => [v, k]));
 
-    const BRANCH_ICONS = {
-      reading_prose: "📖",
-      reading: "📖",
-      listening: "🎧",
-      poetry: "✍️",
-      grammar: "⚖️",
-      skills: "✨",
-      exams: "🏆"
-    };
+    const BRANCHES = [
+      { id: "الكل", label: "الكل", icon: "📚", cls: "b-all", cardCls: "" },
+      { id: "القراءة", label: "القراءة", icon: "📖", cls: "b-reading", cardCls: "br-reading" },
+      { id: "النصوص", label: "النصوص", icon: "✍️", cls: "b-texts", cardCls: "br-texts" },
+      { id: "الاستماع", label: "الاستماع", icon: "🎧", cls: "b-listening", cardCls: "br-listening" },
+      { id: "النحو", label: "النحو", icon: "📐", cls: "b-grammar", cardCls: "br-grammar" },
+      { id: "البلاغة والإملاء والتعبير", label: "البلاغة والإملاء والتعبير", icon: "✨", cls: "b-skills", cardCls: "br-skills" },
+      { id: "التربية الإسلامية", label: "التربية الإسلامية", icon: "🕌", cls: "b-islamic", cardCls: "br-islamic" },
+      { id: "امتحانات شاملة", label: "امتحانات شاملة", icon: "🏆", cls: "b-comprehensive", cardCls: "br-comprehensive" },
+      { id: "ملازم وملفات", label: "ملازم وملفات", icon: "📄", cls: "b-files", cardCls: "br-files" }
+    ];
+    const BRANCH_MAP = Object.fromEntries(BRANCHES.map(b => [b.id, b]));
 
-    const STORAGE_KEYS = {
-      grade: "mm_student_grade",
-      theme: "mm_student_theme",
-      done: "mm_student_done_ids",
-      last: "mm_student_last_id"
+    const KEYS = {
+      grade: "mm_saved_grade_v1",
+      last: "mm_last_opened_v1",
+      done: "mm_done_items_v2",
+      theme: "mm_theme_v2"
     };
 
     const state = {
-      grade: "prep3",
-      branch: "all",
-      status: "all",
+      selectedGrade: null,
+      selectedBranch: "الكل",
       query: "",
+      globalQuery: "",
       theme: "light",
-      doneIds: new Set(),
-      lastId: null,
-      collapsed: new Set()
+      doneSet: new Set(),
+      pendingFileName: "",
+      pendingFileText: "",
+      pendingFileBase64: "",
+      pendingIsHtml: false
     };
 
-    function loadState() {
-      try {
-        const g = localStorage.getItem(STORAGE_KEYS.grade);
-        if (g === "prep2" || g === "prep3") state.grade = g;
+    const $ = (id) => document.getElementById(id);
 
-        const t = localStorage.getItem(STORAGE_KEYS.theme);
-        if (t === "light" || t === "dark") {
-          state.theme = t;
-        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          state.theme = "dark";
-        }
-
-        const rawDone = localStorage.getItem(STORAGE_KEYS.done);
-        if (rawDone) {
-          const parsed = JSON.parse(rawDone);
-          if (Array.isArray(parsed)) state.doneIds = new Set(parsed);
-        }
-
-        const last = localStorage.getItem(STORAGE_KEYS.last);
-        if (last && LESSONS.some((l) => l.id === last)) state.lastId = last;
-      } catch (e) {}
-    }
-
-    function persist() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.grade, state.grade);
-        localStorage.setItem(STORAGE_KEYS.theme, state.theme);
-        localStorage.setItem(STORAGE_KEYS.done, JSON.stringify([...state.doneIds]));
-        if (state.lastId) localStorage.setItem(STORAGE_KEYS.last, state.lastId);
-      } catch (e) {}
-    }
-
-    function normalizeArabic(str) {
-      return (str || "")
+    function normalizeAr(s) {
+      return String(s || "")
         .toLowerCase()
         .replace(/[\u064B-\u065F\u0670]/g, "")
         .replace(/[أإآ]/g, "ا")
@@ -1685,335 +2016,735 @@
         .trim();
     }
 
+    function isExternalUrl(p) { return /^https?:\/\//i.test(String(p || "").trim()); }
+
+    function encodeFilePath(file) {
+      const raw = String(file || "").trim();
+      if (!raw || isExternalUrl(raw)) return raw;
+      return raw.split("/").map(seg => {
+        try { return encodeURIComponent(decodeURIComponent(seg)); }
+        catch (e) { return encodeURIComponent(seg); }
+      }).join("/");
+    }
+
+    function sanitizeFileName(name) {
+      return String(name || "").trim().replace(/\s+/g, "_").replace(/[#?%&+"'<>:*|\\\/]/g, "").replace(/^[._]+/, "") || ("file_" + Date.now());
+    }
+
+    function detectContentType(itemOrFile, explicitType = "") {
+      if (explicitType && explicitType !== "auto") return explicitType;
+      const raw = typeof itemOrFile === "string" ? itemOrFile : (itemOrFile.file || "");
+      const saved = typeof itemOrFile === "object" && itemOrFile.type ? itemOrFile.type : "";
+      if (saved && saved !== "auto") return saved;
+      const s = raw.trim().toLowerCase();
+      if (isExternalUrl(s)) {
+        if (/youtube\.com|youtu\.be|vimeo\.com|fb\.watch/.test(s)) return "video";
+        if (s.endsWith(".pdf")) return "pdf";
+        return "link";
+      }
+      if (s.endsWith(".html") || s.endsWith(".htm")) return "exam";
+      if (s.endsWith(".pdf")) return "pdf";
+      if (s.endsWith(".docx") || s.endsWith(".doc")) return "doc";
+      if (s.endsWith(".pptx") || s.endsWith(".ppt")) return "ppt";
+      if (/\.(jpg|jpeg|png|webp|gif)$/.test(s)) return "image";
+      return "exam";
+    }
+
+    function detectBranch(item) {
+      if (item && item.branch && item.branch !== "auto" && BRANCH_MAP[item.branch]) return item.branch;
+      const txt = normalizeAr(`${(item && item.title) || ""} ${(item && item.file) || ""} ${((item && item.topics) || []).join(" ")} ${(item && item.desc) || ""}`);
+      if (/(دين|اسلام|deen|قران|حديث|سيره|عقيده|فقه)/.test(txt)) return "التربية الإسلامية";
+      if (/(املاء|بلاغه|تعبير|imlaa|balagha|tabir)/.test(txt)) return "البلاغة والإملاء والتعبير";
+      if (/(نحو|nahw|اعراب|مشتق|فاعل|مفعول|مبالغه|زمان|مكان|اله|شرط|ضمائر|معرب|مبني|لازم|متعد|مجرد|مزيد|معتل|ظن)/.test(txt)) return "النحو";
+      if (/(امتحان شامل|مراجعه النحو الشامله|comprehensive)/.test(txt)) return "امتحانات شاملة";
+      if (/(استماع|امنه|وديعه|ظل انسان|مهد العلم|المتحف|دروس من الحياه)/.test(txt)) return "الاستماع";
+      if (/(نص |نصوص|قصيده|شعر|شباب|فضائل|مجدك|خاطري|المعالي|ريفنا|وجه الوطن|دعاء شاعره|الصداقه|خير جليس)/.test(txt)) return "النصوص";
+      if (detectContentType(item) !== "exam") return "ملازم وملفات";
+      return "القراءة";
+    }
+
+    function matchesBranch(exam, brId) {
+      if (!brId || brId === "الكل") return true;
+      if (brId === "ملازم وملفات") return detectContentType(exam) !== "exam";
+      return detectBranch(exam) === brId;
+    }
+
+    const TYPE_META = {
+      exam:  { badge: "", badgeClass: "", btn: "ابدأ الاختبار ←", newTab: false, download: false, def: "اختبار تفاعلي" },
+      pdf:   { badge: "📄 PDF", badgeClass: "e-badge-pdf", btn: "عرض PDF", newTab: true, download: false, def: "ملف PDF" },
+      doc:   { badge: "📝 Word", badgeClass: "e-badge-doc", btn: "تحميل Word ←", newTab: false, download: true, def: "ملف Word" },
+      ppt:   { badge: "📊 عرض", badgeClass: "e-badge-ppt", btn: "تحميل العرض ←", newTab: false, download: true, def: "عرض تقديمي" },
+      image: { badge: "🖼️ صورة", badgeClass: "e-badge-image", btn: "عرض الصورة ←", newTab: true, download: false, def: "صورة" },
+      video: { badge: "▶️ فيديو", badgeClass: "e-badge-video", btn: "مشاهدة الفيديو ←", newTab: true, download: false, def: "فيديو شرح" },
+      link:  { badge: "🔗 رابط", badgeClass: "e-badge-link", btn: "فتح الرابط ←", newTab: true, download: false, def: "رابط تعليمي" }
+    };
+
+    function loadPrefs() {
+      try {
+        const t = localStorage.getItem(KEYS.theme);
+        if (t === "dark" || t === "light") state.theme = t;
+        const d = JSON.parse(localStorage.getItem(KEYS.done) || "[]");
+        if (Array.isArray(d)) state.doneSet = new Set(d);
+      } catch (e) {}
+    }
+    function saveDone() {
+      try { localStorage.setItem(KEYS.done, JSON.stringify([...state.doneSet])); } catch (e) {}
+    }
+    function saveGrade(g) {
+      try { if (g) localStorage.setItem(KEYS.grade, g); } catch (e) {}
+    }
+    function getSavedGrade() {
+      try { const g = localStorage.getItem(KEYS.grade); return GRADE_TO_SLUG[g] ? g : null; } catch (e) { return null; }
+    }
+    function saveLastOpened(ex) {
+      try { localStorage.setItem(KEYS.last, JSON.stringify({ file: ex.file, title: ex.title, grade: ex.grade })); } catch (e) {}
+    }
+    function getLastOpened() {
+      try { return JSON.parse(localStorage.getItem(KEYS.last) || "null"); } catch (e) { return null; }
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const isDark = state.theme === "dark";
+      $("themeIcon").textContent = isDark ? "☀️" : "🌙";
+      $("themeLabel").textContent = isDark ? "نهاري" : "ليلي";
+    }
+
     function getRank(pct) {
-      if (pct === 100) return "🏆 بطل المنهج الكامل";
+      if (pct === 100) return "🏆 بطل الصف الكامل";
       if (pct >= 75) return "👑 نجم اللغة العربية";
       if (pct >= 45) return "🏅 متفوق واعد";
       if (pct >= 15) return "⭐ طالب مجتهد";
       return "🌱 بداية موفقة";
     }
 
-    function applyTheme() {
-      document.documentElement.setAttribute("data-theme", state.theme);
-      const isDark = state.theme === "dark";
-      document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
-      document.getElementById("themeLabel").textContent = isDark ? "الوضع النهاري" : "الوضع الليلي";
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0A101F" : "#0B1F3A");
+    // ===== PDF Viewer =====
+    let currentPdfInfo = null;
+    let currentPdfMode = "google";
+
+    function buildAbsoluteUrl(file) {
+      if (isExternalUrl(file)) return file;
+      try { return new URL(encodeFilePath(file), window.location.href).href; }
+      catch (e) { return encodeFilePath(file); }
+    }
+    function getPdfUrls(file) {
+      const absUrl = buildAbsoluteUrl(file);
+      const isHttp = /^https?:\/\//i.test(absUrl);
+      return {
+        rawFile: file,
+        googleViewer: isHttp ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(absUrl)}` : absUrl,
+        nativeUrl: absUrl,
+        downloadUrl: isExternalUrl(file) ? absUrl : encodeFilePath(file),
+        isExternal: isExternalUrl(file)
+      };
+    }
+    function loadPdfFrame() {
+      if (!currentPdfInfo) return;
+      $("pdfLoading").classList.remove("hidden");
+      const url = currentPdfMode === "native" ? currentPdfInfo.nativeUrl : currentPdfInfo.googleViewer;
+      $("pdfFrame").src = "about:blank";
+      setTimeout(() => { $("pdfFrame").src = url; }, 60);
+    }
+    function openPdfViewer(title, file) {
+      currentPdfInfo = getPdfUrls(file);
+      currentPdfMode = /^https?:\/\//i.test(currentPdfInfo.nativeUrl) ? "google" : "native";
+      $("pdfModalTitle").textContent = title || "عرض PDF";
+      $("pdfDirectOpenBtn").href = currentPdfInfo.nativeUrl;
+      $("pdfDownloadBtn").href = currentPdfInfo.downloadUrl;
+      $("pdfDownloadBtn").setAttribute("download", String(file || "file.pdf").split("/").pop());
+      $("pdfModal").classList.remove("hidden");
+      loadPdfFrame();
+    }
+    function closePdfViewer() {
+      $("pdfModal").classList.add("hidden");
+      $("pdfFrame").src = "about:blank";
+      currentPdfInfo = null;
     }
 
-    function renderResumeBanner() {
-      const card = document.getElementById("resumeCard");
-      if (!state.lastId) {
-        card.classList.remove("show");
-        return;
+    // ===== Card Builder =====
+    function buildExamCard(exam, showGradeBadge = false) {
+      const cType = detectContentType(exam);
+      const meta = TYPE_META[cType] || TYPE_META.exam;
+      const brId = detectBranch(exam);
+      const brMeta = BRANCH_MAP[brId] || BRANCH_MAP["القراءة"];
+      const isDone = state.doneSet.has(exam.file);
+      const safeHref = encodeFilePath(exam.file);
+
+      const card = document.createElement("article");
+      card.className = `exam-card ${brMeta.cardCls}${isDone ? " is-done" : ""}`;
+
+      let actionHtml = "";
+      if (cType === "pdf") {
+        const pdfUrls = getPdfUrls(exam.file);
+        actionHtml = `
+          <div class="exam-actions-row">
+            <button type="button" class="exam-start-link pdf-view-btn">👁️ عرض مباشر</button>
+            <a class="exam-start-link pdf-dl-btn" href="${pdfUrls.downloadUrl}" download="${String(exam.file).split("/").pop()}">⬇ تحميل PDF</a>
+          </div>`;
+      } else {
+        const attrs = [];
+        if (meta.newTab || isExternalUrl(exam.file)) attrs.push('target="_blank" rel="noopener"');
+        if (meta.download && !isExternalUrl(exam.file)) attrs.push("download");
+        actionHtml = `<a class="exam-start-link" href="${safeHref}" ${attrs.join(" ")}>${meta.btn}</a>`;
       }
-      const lesson = LESSONS.find((l) => l.id === state.lastId);
-      if (!lesson) {
-        card.classList.remove("show");
-        return;
-      }
-      const gTitle = GRADE_CFG[lesson.grade].title;
-      document.getElementById("resumeTitle").textContent = `${lesson.title} — ${gTitle}`;
-      document.getElementById("resumeLink").href = lesson.href;
-      card.classList.add("show");
-    }
 
-    function renderProgress() {
-      ["prep3", "prep2"].forEach((gKey) => {
-        const list = LESSONS.filter((l) => l.grade === gKey);
-        const done = list.filter((l) => state.doneIds.has(l.id)).length;
-        const pct = list.length ? Math.round((done / list.length) * 100) : 0;
-        const suffix = gKey === "prep3" ? "Prep3" : "Prep2";
-        document.getElementById("miniFill" + suffix).style.width = pct + "%";
-        document.getElementById("miniPct" + suffix).textContent = pct + "%";
+      card.innerHTML = `
+        <div class="exam-top-row">
+          <div class="exam-badges">
+            ${showGradeBadge ? `<span class="e-badge e-badge-grade">${exam.grade}</span>` : ""}
+            <span class="e-badge e-badge-br">${brMeta.icon} ${brMeta.label}</span>
+            ${meta.badge ? `<span class="e-badge ${meta.badgeClass}">${meta.badge}</span>` : ""}
+            <span class="e-badge e-badge-count">${exam.count || meta.def}</span>
+          </div>
+          <button type="button" class="done-btn">${isDone ? "✓ منجز" : "○ تم"}</button>
+        </div>
+        <h4 class="exam-title">${exam.title}</h4>
+        ${exam.desc ? `<p class="exam-desc">${exam.desc}</p>` : ""}
+        ${actionHtml}
+      `;
+
+      card.querySelector(".done-btn").addEventListener("click", () => {
+        if (state.doneSet.has(exam.file)) state.doneSet.delete(exam.file);
+        else state.doneSet.add(exam.file);
+        saveDone();
+        renderExams();
+        renderGlobalSearch();
       });
 
-      const activeList = LESSONS.filter((l) => l.grade === state.grade);
-      const activeDone = activeList.filter((l) => state.doneIds.has(l.id)).length;
-      const pct = activeList.length ? Math.round((activeDone / activeList.length) * 100) : 0;
-      const solvedQuestions = activeDone * 40;
-      const totalQuestions = activeList.length * 40;
-
-      document.getElementById("rankBadge").textContent = getRank(pct);
-      document.getElementById("progressNums").innerHTML =
-        `أنجزت <strong>${activeDone}</strong> من <strong>${activeList.length}</strong> اختباراً (${pct}%)`;
-      document.getElementById("progressFill").style.width = pct + "%";
-      document.getElementById("progressTip").textContent = activeDone > 0
-        ? `ممتاز! راجعت ما يعادل ${solvedQuestions} من أصل ${totalQuestions} سؤالاً في ${GRADE_CFG[state.grade].title}.`
-        : `اضغط على زر «✓ تم» في أي درس بعد إنهائه لحساب تقدمك في ${GRADE_CFG[state.grade].title}.`;
-      document.getElementById("resetProgressBtn").classList.toggle("show", activeDone > 0);
-    }
-
-    function renderGradeTabs() {
-      document.querySelectorAll(".grade-card-btn").forEach((btn) => {
-        const active = btn.dataset.grade === state.grade;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-selected", active ? "true" : "false");
-      });
-    }
-
-    function renderBranchStrip() {
-      const strip = document.getElementById("branchScroll");
-      const gradeLessons = LESSONS.filter((l) => l.grade === state.grade);
-      const order = GRADE_CFG[state.grade].branchOrder;
-
-      let html = `<button type="button" class="branch-chip ${state.branch === "all" ? "active" : ""}" data-branch="all">📚 الكل (${gradeLessons.length})</button>`;
-
-      order.forEach((bKey) => {
-        const items = gradeLessons.filter((l) => l.branch === bKey);
-        if (!items.length) return;
-        const icon = BRANCH_ICONS[bKey] || "📘";
-        html += `<button type="button" class="branch-chip ${state.branch === bKey ? "active" : ""}" data-branch="${bKey}">${icon} ${items[0].branchLabel} (${items.length})</button>`;
-      });
-
-      strip.innerHTML = html;
-      strip.querySelectorAll(".branch-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          state.branch = chip.dataset.branch;
-          renderBranchStrip();
-          renderCatalog();
+      if (cType === "pdf") {
+        card.querySelector(".pdf-view-btn").addEventListener("click", () => {
+          saveLastOpened(exam);
+          renderResumeStrip();
+          openPdfViewer(exam.title, exam.file);
         });
+        card.querySelector(".pdf-dl-btn").addEventListener("click", () => {
+          saveLastOpened(exam);
+          renderResumeStrip();
+        });
+      } else {
+        card.querySelector(".exam-start-link").addEventListener("click", () => {
+          saveLastOpened(exam);
+        });
+      }
+      return card;
+    }
+
+    // ===== Renderers =====
+    function renderGrades() {
+      const grid = $("gradesGrid");
+      grid.innerHTML = "";
+      GRADES.forEach(g => {
+        const items = EXAMS.filter(e => e.grade === g.id);
+        const cnt = items.length;
+        const card = document.createElement("article");
+        card.className = `grade-card ${g.theme}`;
+        card.innerHTML = `
+          <div class="grade-card-top">
+            <div class="grade-emoji-box">${g.emoji}</div>
+            <span class="stage-pill">${g.stage}</span>
+          </div>
+          <div class="grade-card-body">
+            <h3 class="grade-card-title">${g.id}</h3>
+            <p class="grade-card-sub">${g.sub}</p>
+            <div class="grade-meta-row">
+              <span class="grade-count-badge">${cnt} ${cnt === 1 ? "اختبار" : cnt === 2 ? "اختباران" : "اختباراً وملفاً"}</span>
+              <button type="button" class="grade-enter-btn">دخول ←</button>
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", () => selectGrade(g.id, true));
+        grid.appendChild(card);
       });
     }
 
-    function renderCatalog() {
-      const root = document.getElementById("catalogRoot");
-      const emptyEl = document.getElementById("emptyState");
-      const normQ = normalizeArabic(state.query);
+    function renderResumeStrip() {
+      const strip = $("resumeStrip");
+      const last = getLastOpened();
+      const match = last && EXAMS.find(e => e.file === last.file);
+      if (!match) { strip.classList.add("hidden"); return; }
+      $("resumeTitle").textContent = "⚡ أكمل من حيث توقفت: " + match.title;
+      $("resumeMeta").textContent = `${match.grade} • ${detectBranch(match)}`;
+      const link = $("resumeLink");
+      link.onclick = null;
+      if (detectContentType(match) === "pdf") {
+        link.href = "#";
+        link.textContent = "👁️ فتح الملزمة ←";
+        link.onclick = (ev) => { ev.preventDefault(); openPdfViewer(match.title, match.file); };
+      } else {
+        link.href = encodeFilePath(match.file);
+        link.textContent = "متابعة الاختبار ←";
+      }
+      strip.classList.remove("hidden");
+    }
 
-      const filtered = LESSONS.filter((l) => {
-        if (l.grade !== state.grade) return false;
-        if (state.branch !== "all" && l.branch !== state.branch) return false;
-        const isDone = state.doneIds.has(l.id);
-        if (state.status === "done" && !isDone) return false;
-        if (state.status === "todo" && isDone) return false;
-        if (normQ) {
-          const hay = normalizeArabic(`${l.title} ${l.subtitle} ${l.branchLabel}`);
-          if (!hay.includes(normQ)) return false;
+    function renderExams() {
+      const hasGrade = Boolean(state.selectedGrade);
+      $("heroBanner").classList.toggle("compact", hasGrade);
+      $("gradesSection").classList.toggle("hidden", hasGrade);
+      $("examsPanel").classList.toggle("hidden", !hasGrade);
+      if (!hasGrade) return;
+
+      // Quick grade bar
+      const qBar = $("quickGradeBar");
+      qBar.innerHTML = "";
+      GRADES.forEach(g => {
+        const cnt = EXAMS.filter(e => e.grade === g.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "qg-btn" + (state.selectedGrade === g.id ? " active" : "");
+        btn.innerHTML = `<span>${g.emoji} ${g.id}</span><span class="qg-cnt">${cnt}</span>`;
+        btn.addEventListener("click", () => selectGrade(g.id, false));
+        qBar.appendChild(btn);
+      });
+
+      const gradeItems = EXAMS.filter(e => e.grade === state.selectedGrade);
+      const doneCnt = gradeItems.filter(e => state.doneSet.has(e.file)).length;
+      const pct = gradeItems.length ? Math.round((doneCnt / gradeItems.length) * 100) : 0;
+      $("gpRank").textContent = getRank(pct);
+      $("gpNums").textContent = `أنجزت ${doneCnt} من ${gradeItems.length} (${pct}%)`;
+      $("gpFill").style.width = pct + "%";
+
+      // Branch tabs (show active branches + always show الكل)
+      const bBar = $("branchTabsBar");
+      bBar.innerHTML = "";
+      const visibleBranches = BRANCHES.filter(br => br.id === "الكل" || gradeItems.some(e => matchesBranch(e, br.id)));
+      if (!visibleBranches.some(b => b.id === state.selectedBranch)) state.selectedBranch = "الكل";
+
+      visibleBranches.forEach(br => {
+        const cnt = gradeItems.filter(e => matchesBranch(e, br.id)).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `branch-tab ${br.cls}${state.selectedBranch === br.id ? " active" : ""}`;
+        btn.innerHTML = `<span>${br.icon} ${br.label}</span><span class="b-cnt">${cnt}</span>`;
+        btn.addEventListener("click", () => { state.selectedBranch = br.id; renderExams(); });
+        bBar.appendChild(btn);
+      });
+
+      const nq = normalizeAr(state.query);
+      const filtered = gradeItems.filter(e => {
+        if (!matchesBranch(e, state.selectedBranch)) return false;
+        if (nq) {
+          const hay = normalizeAr(`${e.title} ${detectBranch(e)} ${e.desc || ""} ${(e.topics || []).join(" ")}`);
+          if (!hay.includes(nq)) return false;
         }
         return true;
       });
 
+      $("panelTitle").textContent = state.selectedBranch === "الكل"
+        ? `دروس واختبارات ${state.selectedGrade}`
+        : `${state.selectedBranch} — ${state.selectedGrade}`;
+
+      const grid = $("examsGrid");
+      grid.innerHTML = "";
       if (!filtered.length) {
-        root.innerHTML = "";
-        emptyEl.classList.add("show");
-        if (state.status === "done" && !state.query) {
-          document.getElementById("emptyTitle").textContent = "لم تُعلّم أي اختبار كـ «منجز» بعد";
-          document.getElementById("emptyDesc").textContent = "بعد انتهائك من أي اختبار اضغط على زر «✓ تم» في بطاقته ليظهر هنا.";
-        } else if (state.status === "todo" && !state.query) {
-          document.getElementById("emptyTitle").textContent = "أحسنت! أنهيت جميع اختبارات هذا القسم 🏆";
-          document.getElementById("emptyDesc").textContent = "يمكنك المراجعة مرة أخرى بالضغط على «الكل».";
-        } else {
-          document.getElementById("emptyTitle").textContent = "لا توجد دروس مطابقة لبحثك";
-          document.getElementById("emptyDesc").textContent = "جرّب كلمة أخرى أو اضغط «عرض جميع الدروس».";
-        }
+        grid.innerHTML = `<div class="empty-box"><h3>لا توجد نتائج مطابقة</h3><p>جرّب مسح كلمة البحث أو اختيار تبويب «الكل».</p></div>`;
         return;
       }
-
-      emptyEl.classList.remove("show");
-
-      const order = GRADE_CFG[state.grade].branchOrder;
-      let html = "";
-      let seq = 0;
-
-      order.forEach((bKey) => {
-        const items = filtered.filter((l) => l.branch === bKey);
-        if (!items.length) return;
-        const bLabel = items[0].branchLabel;
-        const icon = BRANCH_ICONS[bKey] || "📘";
-        const doneInBranch = items.filter((l) => state.doneIds.has(l.id)).length;
-        const groupKey = `${state.grade}_${bKey}`;
-        const isCollapsed = state.collapsed.has(groupKey) && !normQ && state.branch === "all";
-
-        const cardsHtml = items.map((item) => {
-          seq += 1;
-          const numStr = String(seq).padStart(2, "0");
-          const isDone = state.doneIds.has(item.id);
-
-          return `
-            <a class="lesson-card b-${item.branch} ${isDone ? "is-done" : ""}" href="${item.href}" data-lesson-id="${item.id}">
-              <div class="card-top">
-                <div class="card-num-badge">
-                  <span class="lesson-num">${numStr}</span>
-                  <span class="q-chip">📝 ${item.questions} سؤالاً</span>
-                </div>
-                <button type="button" class="done-toggle" data-toggle-done="${item.id}" aria-pressed="${isDone ? "true" : "false"}">
-                  ${isDone ? "✓ منجز" : "○ تم"}
-                </button>
-              </div>
-              <div class="card-body">
-                <div class="lesson-title">${item.title}</div>
-                <div class="lesson-sub">${item.subtitle}</div>
-              </div>
-              <div class="card-footer">
-                <span class="branch-mini-label">${icon} ${item.branchLabel}</span>
-                <span class="start-pill">ابدأ الاختبار ←</span>
-              </div>
-            </a>
-          `;
-        }).join("");
-
-        html += `
-          <section class="branch-section b-${bKey} ${isCollapsed ? "collapsed" : ""}" data-group="${groupKey}">
-            <button type="button" class="branch-header" data-toggle-group="${groupKey}" aria-expanded="${isCollapsed ? "false" : "true"}">
-              <span class="branch-head-right">
-                <span class="branch-icon-box" aria-hidden="true">${icon}</span>
-                <span class="branch-name">${bLabel}</span>
-              </span>
-              <span class="branch-meta">
-                <span class="branch-counter">${doneInBranch}/${items.length} منجز</span>
-                <span class="branch-chevron" aria-hidden="true">▾</span>
-              </span>
-            </button>
-            <div class="cards-grid">${cardsHtml}</div>
-          </section>
-        `;
-      });
-
-      root.innerHTML = html;
-
-      root.querySelectorAll(".lesson-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          state.lastId = card.dataset.lessonId;
-          persist();
-        });
-      });
-
-      root.querySelectorAll("[data-toggle-done]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const id = btn.dataset.toggleDone;
-          if (state.doneIds.has(id)) {
-            state.doneIds.delete(id);
-          } else {
-            state.doneIds.add(id);
-          }
-          persist();
-          renderProgress();
-          renderCatalog();
-        });
-      });
-
-      root.querySelectorAll("[data-toggle-group]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const gKey = btn.dataset.toggleGroup;
-          if (state.collapsed.has(gKey)) {
-            state.collapsed.delete(gKey);
-          } else {
-            state.collapsed.add(gKey);
-          }
-          renderCatalog();
-        });
-      });
+      filtered.forEach(ex => grid.appendChild(buildExamCard(ex, false)));
     }
 
+    function selectGrade(gradeId, shouldScroll = true, branch = null) {
+      if (state.selectedGrade !== gradeId) {
+        state.query = "";
+        $("searchInput").value = "";
+        state.selectedBranch = branch || "الكل";
+      } else if (branch) {
+        state.selectedBranch = branch;
+      }
+      state.selectedGrade = gradeId;
+      saveGrade(gradeId);
+      const slug = GRADE_TO_SLUG[gradeId];
+      if (slug && window.location.hash.toLowerCase() !== "#admin") {
+        try { history.replaceState(null, "", "#" + slug); } catch (e) {}
+      }
+      renderExams();
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showGradesHome() {
+      state.selectedGrade = null;
+      state.selectedBranch = "الكل";
+      state.query = "";
+      $("searchInput").value = "";
+      try {
+        if (window.location.hash && window.location.hash.toLowerCase() !== "#admin") {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+      renderGrades();
+      renderExams();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderGlobalSearch() {
+      const nq = normalizeAr(state.globalQuery);
+      $("globalSearchClear").classList.toggle("hidden", !nq);
+      const panel = $("globalResultsPanel");
+      const grid = $("globalResultsGrid");
+      if (!nq) { panel.classList.add("hidden"); grid.innerHTML = ""; return; }
+      const matches = EXAMS.filter(e => normalizeAr(`${e.title} ${e.grade} ${detectBranch(e)} ${e.desc || ""} ${(e.topics || []).join(" ")}`).includes(nq));
+      $("globalResultsTitle").textContent = `نتائج البحث الشامل عن «${state.globalQuery.trim()}» (${matches.length})`;
+      grid.innerHTML = "";
+      if (!matches.length) {
+        grid.innerHTML = `<div class="empty-box"><h3>لا توجد دروس مطابقة</h3><p>جرّب كلمة أخرى مثل: نحو، قراءة، دين، المشتقات، الشرط.</p></div>`;
+      } else {
+        matches.forEach(ex => grid.appendChild(buildExamCard(ex, true)));
+      }
+      panel.classList.remove("hidden");
+    }
+
+    // ===== Random Challenge =====
     function pickRandomChallenge() {
-      const gradeItems = LESSONS.filter((l) => l.grade === state.grade);
-      const unfinished = gradeItems.filter((l) => !state.doneIds.has(l.id));
-      const pool = unfinished.length ? unfinished : gradeItems;
+      const poolAll = EXAMS.filter(e => e.grade === state.selectedGrade && detectContentType(e) === "exam");
+      if (!poolAll.length) return;
+      const todo = poolAll.filter(e => !state.doneSet.has(e.file));
+      const pool = todo.length ? todo : poolAll;
       const chosen = pool[Math.floor(Math.random() * pool.length)];
-
-      const icon = BRANCH_ICONS[chosen.branch] || "🎯";
-      document.getElementById("modalBranch").textContent = `${icon} ${chosen.branchLabel} • ${GRADE_CFG[chosen.grade].title}`;
-      document.getElementById("modalTitle").textContent = chosen.title;
-      document.getElementById("modalSub").textContent = `${chosen.subtitle} — ${chosen.questions} سؤالاً تفاعلياً`;
-
-      const startLink = document.getElementById("modalStartLink");
-      startLink.href = chosen.href;
-      startLink.onclick = () => {
-        state.lastId = chosen.id;
-        persist();
-      };
-
-      document.getElementById("challengeModal").classList.add("open");
+      $("chBranch").textContent = `${detectBranch(chosen)} • ${chosen.grade}`;
+      $("chTitle").textContent = chosen.title;
+      $("chSub").textContent = chosen.desc || `${chosen.count || "اختبار تفاعلي"} — تصحيح فوري`;
+      $("chGoLink").href = encodeFilePath(chosen.file);
+      $("chGoLink").onclick = () => saveLastOpened(chosen);
+      $("challengeModal").classList.remove("hidden");
     }
 
-    document.querySelectorAll(".grade-card-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (state.grade === btn.dataset.grade) return;
-        state.grade = btn.dataset.grade;
-        state.branch = "all";
-        persist();
-        renderGradeTabs();
-        renderBranchStrip();
-        renderProgress();
-        renderCatalog();
+    // ===== GitHub Direct Admin =====
+    function toBase64Bytes(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    }
+    function toBase64Utf8(str) { return toBase64Bytes(new TextEncoder().encode(str)); }
+    function fromBase64Utf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+    function getToken() { try { return localStorage.getItem(GH_TOKEN_KEY) || ""; } catch (e) { return ""; } }
+    function setToken(tok) { try { tok ? localStorage.setItem(GH_TOKEN_KEY, tok) : localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {} }
+    function setStatus(msg, type = "") {
+      const el = $("adminStatus");
+      el.textContent = msg;
+      el.className = "status-banner" + (type ? " " + type : "");
+      el.classList.remove("hidden");
+    }
+    function refreshGhUI() {
+      const ok = Boolean(getToken());
+      $("ghCard").classList.toggle("connected", ok);
+      $("ghSetupArea").classList.toggle("hidden", ok);
+      $("ghDisconnectBtn").classList.toggle("hidden", !ok);
+      $("ghStatusText").textContent = ok
+        ? "✓ متصل بـ GitHub — الإضافة والحذف يُنشران مباشرة"
+        : "🔒 اربط مفتاح GitHub مرة واحدة للتعديل والنشر المباشر";
+    }
+    async function ghFetch(path, opts = {}) {
+      const safePath = encodeURIComponent(path).replace(/%2F/g, "/");
+      const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${safePath}`;
+      return fetch(url, Object.assign({ cache: "no-store" }, opts, {
+        headers: Object.assign({ Accept: "application/vnd.github+json", Authorization: `Bearer ${getToken()}` }, opts.headers || {})
+      }));
+    }
+    async function ghGetFile(path) {
+      const res = await ghFetch(path, { method: "GET" });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`خطأ اتصال (${res.status})`);
+      return res.json();
+    }
+    async function ghPutBase64(path, b64, msg) {
+      const ex = await ghGetFile(path);
+      const body = { message: msg, content: b64 };
+      if (ex && ex.sha) body.sha = ex.sha;
+      const res = await ghFetch(path, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error(`فشل الرفع (${res.status})`);
+      return res.json();
+    }
+    async function ghDeleteFile(path, msg) {
+      const ex = await ghGetFile(path);
+      if (!ex || !ex.sha) return false;
+      const res = await ghFetch(path, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: msg, sha: ex.sha }) });
+      return res.ok;
+    }
+    function buildExamsCodeBlock() {
+      return `/*EXAMS_START*/\nlet EXAMS = ${JSON.stringify(EXAMS, null, 2)};\n/*EXAMS_END*/`;
+    }
+    function replaceExamsBlock(src) {
+      const s = src.indexOf("/*EXAMS_START*/"), e = src.indexOf("/*EXAMS_END*/");
+      if (s === -1 || e === -1 || e <= s) return null;
+      return src.slice(0, s) + buildExamsCodeBlock() + src.slice(e + "/*EXAMS_END*/".length);
+    }
+    function buildCleanLocalHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.setAttribute("data-theme", "light");
+      ["gradesGrid", "quickGradeBar", "branchTabsBar", "examsGrid", "globalResultsGrid", "adminList", "shareLinksGrid"].forEach(id => {
+        const el = clone.querySelector("#" + id); if (el) el.innerHTML = "";
       });
-    });
-
-    document.querySelectorAll(".status-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.status = btn.dataset.status;
-        document.querySelectorAll(".status-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        renderCatalog();
+      ["examsPanel", "globalResultsPanel", "globalSearchClear", "resumeStrip", "adminModal", "pdfModal", "challengeModal", "adminStatus"].forEach(id => {
+        const el = clone.querySelector("#" + id); if (el) el.classList.add("hidden");
       });
-    });
+      const sc = clone.querySelector("#mainScript");
+      if (sc) { const rep = replaceExamsBlock(sc.textContent); if (rep) sc.textContent = rep; }
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+    async function syncIndexToGh(msg) {
+      const remote = await ghGetFile("index.html");
+      let html = remote && remote.content ? replaceExamsBlock(fromBase64Utf8(remote.content)) : null;
+      if (!html) html = buildCleanLocalHtml();
+      await ghPutBase64("index.html", toBase64Utf8(html), msg);
+    }
+    function injectBackBtn(html) {
+      if (html.includes('href="index.html"') || html.includes("href='index.html'")) return html;
+      const btn = '\n<a href="index.html" style="position:fixed;bottom:14px;left:14px;z-index:9999;background:#0D223D;color:#FDE68A;border:2px solid #D4A137;padding:8px 14px;border-radius:999px;font-weight:900;text-decoration:none;">🏠 العودة للمنصة</a>\n';
+      const idx = html.toLowerCase().lastIndexOf("</body>");
+      return idx !== -1 ? html.slice(0, idx) + btn + html.slice(idx) : html + btn;
+    }
 
-    const searchInput = document.getElementById("searchInput");
-    const searchClearBtn = document.getElementById("searchClearBtn");
-    searchInput.addEventListener("input", (e) => {
-      state.query = e.target.value;
-      searchClearBtn.classList.toggle("show", state.query.trim().length > 0);
-      renderCatalog();
-    });
+    function renderAdminList() {
+      const list = $("adminList");
+      const fGrade = $("adminGradeFilter").value;
+      const pairs = EXAMS.map((ex, idx) => ({ ex, idx })).filter(p => fGrade === "all" || p.ex.grade === fGrade);
+      $("adminTotalBadge").textContent = `${pairs.length} / ${EXAMS.length}`;
+      list.innerHTML = "";
+      pairs.forEach(({ ex, idx }) => {
+        const row = document.createElement("div");
+        row.className = "admin-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-size:0.86rem; font-weight:800;">${idx + 1}. ${ex.title} <span style="color:var(--teal); font-size:0.76rem;">(${ex.grade} • ${detectBranch(ex)})</span></div>
+            <div style="font-size:0.74rem; color:var(--muted); direction:ltr;">${ex.file}</div>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="btn-mini edit-btn">تعديل</button>
+            <button type="button" class="btn-del">حذف</button>
+          </div>
+        `;
+        row.querySelector(".edit-btn").addEventListener("click", () => {
+          $("fTitle").value = ex.title || "";
+          $("fGrade").value = ex.grade || "الصف الثالث الإعدادي";
+          $("fBranch").value = ex.branch || detectBranch(ex);
+          $("fType").value = ex.type || "auto";
+          $("fCount").value = ex.count || "";
+          $("fFile").value = ex.file || "";
+          $("fDesc").value = ex.desc || "";
+          setStatus(`جاري تعديل «${ex.title}» — اضغط نشر بعد التعديل.`, "ok");
+        });
+        row.querySelector(".btn-del").addEventListener("click", async () => {
+          if (!confirm(`حذف «${ex.title}»؟`)) return;
+          const removed = EXAMS.splice(idx, 1)[0];
+          renderAdminList(); renderGrades(); renderExams();
+          if (getToken()) {
+            try {
+              setStatus("جاري الحذف من المنصة...");
+              if ($("deleteFileFromGh").checked && !isExternalUrl(removed.file) && removed.file !== "index.html") {
+                await ghDeleteFile(removed.file, `حذف: ${removed.file}`).catch(() => {});
+              }
+              await syncIndexToGh(`حذف: ${removed.title}`);
+              setStatus("✓ تم الحذف والتحديث على GitHub.", "ok");
+            } catch (err) {
+              EXAMS.splice(idx, 0, removed);
+              renderAdminList(); renderGrades(); renderExams();
+              setStatus("✕ " + err.message, "err");
+            }
+          }
+        });
+        list.appendChild(row);
+      });
+    }
 
-    searchClearBtn.addEventListener("click", () => {
-      state.query = "";
-      searchInput.value = "";
-      searchClearBtn.classList.remove("show");
-      searchInput.focus();
-      renderCatalog();
-    });
+    function renderAdminShareLinks() {
+      const wrap = $("shareLinksGrid");
+      wrap.innerHTML = "";
+      const base = /^https?:\/\//i.test(window.location.href)
+        ? window.location.origin + window.location.pathname
+        : "https://mahmoudmatter2027.github.io/exams/";
+      Object.entries(GRADE_SLUGS).forEach(([slug, name]) => {
+        const url = `${base}#${slug}`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-outline btn-sm";
+        btn.textContent = `📋 ${name}`;
+        btn.addEventListener("click", () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => setStatus(`✓ تم نسخ رابط ${name}`, "ok"));
+        });
+        wrap.appendChild(btn);
+      });
+    }
 
-    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-      state.branch = "all";
-      state.status = "all";
-      state.query = "";
-      searchInput.value = "";
-      searchClearBtn.classList.remove("show");
-      document.querySelectorAll(".status-btn").forEach((b) => b.classList.toggle("active", b.dataset.status === "all"));
-      renderBranchStrip();
-      renderCatalog();
-    });
+    function openTeacherPanel() {
+      refreshGhUI();
+      renderAdminShareLinks();
+      renderAdminList();
+      $("adminModal").classList.remove("hidden");
+    }
 
-    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+    // ===== Visitor Counter (GoatCounter + 450 baseline) =====
+    async function initVisitorCounter() {
+      let cached = VISITOR_OFFSET;
+      try {
+        const s = parseInt(localStorage.getItem(VISITOR_CACHE_KEY) || "0", 10);
+        if (!isNaN(s) && s > VISITOR_OFFSET) cached = s;
+      } catch (e) {}
+      $("visitorCountNum").textContent = cached.toLocaleString("en-US");
+
+      const fetchOne = async (p) => {
+        try {
+          const r = await fetch(`https://${GOAT_SITE}.goatcounter.com/counter/${p}.json`, { cache: "no-store" });
+          if (!r.ok) return null;
+          const d = await r.json();
+          const n = parseInt(String((d && d.count) || "0").replace(/[^\d]/g, ""), 10);
+          return isNaN(n) ? null : n;
+        } catch (e) { return null; }
+      };
+      const update = async () => {
+        const [a, b, c] = await Promise.all([fetchOne("%2Fexams"), fetchOne("%2Fexams%2Findex.html"), fetchOne("TOTAL")]);
+        if (a === null && b === null && c === null) return;
+        const total = VISITOR_OFFSET + Math.max((a || 0) + (b || 0), c || 0);
+        $("visitorCountNum").textContent = total.toLocaleString("en-US");
+        try { localStorage.setItem(VISITOR_CACHE_KEY, String(total)); } catch (e) {}
+      };
+      setTimeout(update, 400);
+      setTimeout(update, 3000);
+    }
+
+    // ===== Events =====
+    $("topBrandHome").addEventListener("click", showGradesHome);
+    $("showAllGradesBtn").addEventListener("click", showGradesHome);
+    $("themeToggleBtn").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
-      persist();
+      try { localStorage.setItem(KEYS.theme, state.theme); } catch (e) {}
       applyTheme();
     });
+    $("globalSearchInput").addEventListener("input", e => { state.globalQuery = e.target.value; renderGlobalSearch(); });
+    $("globalSearchClear").addEventListener("click", () => { state.globalQuery = ""; $("globalSearchInput").value = ""; renderGlobalSearch(); });
+    $("closeGlobalResultsBtn").addEventListener("click", () => { state.globalQuery = ""; $("globalSearchInput").value = ""; renderGlobalSearch(); });
+    $("searchInput").addEventListener("input", e => { state.query = e.target.value; renderExams(); });
 
-    document.getElementById("resetProgressBtn").addEventListener("click", () => {
-      const gradeIds = LESSONS.filter((l) => l.grade === state.grade).map((l) => l.id);
-      gradeIds.forEach((id) => state.doneIds.delete(id));
-      persist();
-      renderProgress();
-      renderCatalog();
+    $("randomChallengeBtn").addEventListener("click", pickRandomChallenge);
+    $("chRerollBtn").addEventListener("click", pickRandomChallenge);
+    $("chCloseBtn").addEventListener("click", () => $("challengeModal").classList.add("hidden"));
+    $("challengeModal").addEventListener("click", e => { if (e.target === $("challengeModal")) $("challengeModal").classList.add("hidden"); });
+
+    $("pdfFrame").addEventListener("load", () => { if ($("pdfFrame").src !== "about:blank") $("pdfLoading").classList.add("hidden"); });
+    $("pdfReloadBtn").addEventListener("click", loadPdfFrame);
+    $("pdfSwitchModeBtn").addEventListener("click", () => { currentPdfMode = currentPdfMode === "native" ? "google" : "native"; loadPdfFrame(); });
+    $("closePdfBtn").addEventListener("click", closePdfViewer);
+    $("pdfModal").addEventListener("click", e => { if (e.target === $("pdfModal")) closePdfViewer(); });
+
+    // Admin events
+    let taps = 0, tapTimer = null;
+    $("secretFooterBrand").addEventListener("click", () => {
+      taps++; clearTimeout(tapTimer);
+      if (taps >= 5) { taps = 0; openTeacherPanel(); }
+      else tapTimer = setTimeout(() => { taps = 0; }, 2400);
+    });
+    $("closeAdminBtn").addEventListener("click", () => $("adminModal").classList.add("hidden"));
+    $("adminGradeFilter").addEventListener("change", renderAdminList);
+    $("ghConnectBtn").addEventListener("click", async () => {
+      const tok = $("ghTokenInput").value.trim();
+      if (!tok) return setStatus("ألصق مفتاح GitHub أولاً.", "err");
+      setToken(tok);
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`, { headers: { Authorization: `Bearer ${tok}` } });
+        if (!res.ok) throw new Error("المفتاح غير صحيح.");
+        $("ghTokenInput").value = "";
+        refreshGhUI();
+        setStatus("✓ تم الربط بنجاح!", "ok");
+      } catch (err) { setToken(""); refreshGhUI(); setStatus("✕ " + err.message, "err"); }
+    });
+    $("ghDisconnectBtn").addEventListener("click", () => { setToken(""); refreshGhUI(); setStatus("تم فصل المفتاح."); });
+
+    $("dropZone").addEventListener("click", () => $("filePicker").click());
+    $("filePicker").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const safe = sanitizeFileName(file.name);
+      const isHtml = /\.(html|htm)$/i.test(file.name);
+      $("fFile").value = safe;
+      $("selectedFileChip").textContent = safe;
+      $("dropZone").classList.add("has-file");
+      if (!$("fTitle").value.trim()) $("fTitle").value = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+      const reader = new FileReader();
+      if (isHtml) {
+        reader.onload = () => { state.pendingIsHtml = true; state.pendingFileText = String(reader.result || ""); state.pendingFileBase64 = ""; };
+        reader.readAsText(file, "UTF-8");
+      } else {
+        reader.onload = () => { state.pendingIsHtml = false; state.pendingFileText = ""; state.pendingFileBase64 = toBase64Bytes(new Uint8Array(reader.result)); };
+        reader.readAsArrayBuffer(file);
+      }
     });
 
-    const modal = document.getElementById("challengeModal");
-    document.getElementById("randomChallengeBtn").addEventListener("click", pickRandomChallenge);
-    document.getElementById("modalRerollBtn").addEventListener("click", pickRandomChallenge);
-    document.getElementById("modalCloseBtn").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
+    $("addExamBtn").addEventListener("click", async () => {
+      const title = $("fTitle").value.trim();
+      const rawFile = $("fFile").value.trim();
+      if (!title || !rawFile) return setStatus("يرجى إدخال العنوان والملف أو الرابط.", "err");
+      const file = isExternalUrl(rawFile) ? rawFile : sanitizeFileName(rawFile);
+      const type = detectContentType(file, $("fType").value);
+      const entry = { title, grade: $("fGrade").value, count: $("fCount").value.trim() || "40 سؤالاً", desc: $("fDesc").value.trim(), topics: [], file };
+      if (type !== "exam") entry.type = type;
+      const br = $("fBranch").value;
+      entry.branch = br !== "auto" ? br : detectBranch(entry);
+
+      const idx = EXAMS.findIndex(e => e.file === file);
+      if (idx >= 0) EXAMS[idx] = entry; else EXAMS.push(entry);
+
+      if (getToken()) {
+        try {
+          if (!isExternalUrl(file) && state.pendingIsHtml && state.pendingFileText) {
+            const htmlOut = $("autoInjectBackBtn").checked ? injectBackBtn(state.pendingFileText) : state.pendingFileText;
+            await ghPutBase64(file, toBase64Utf8(htmlOut), `إضافة: ${title}`);
+          } else if (!isExternalUrl(file) && state.pendingFileBase64) {
+            await ghPutBase64(file, state.pendingFileBase64, `إضافة: ${title}`);
+          }
+          await syncIndexToGh(`تحديث المنصة: ${title}`);
+          setStatus("✓ تم النشر على المنصة بنجاح!", "ok");
+        } catch (err) { setStatus("✕ " + err.message, "err"); }
+      } else {
+        setStatus("✓ تمت الإضافة في المعاينة. حمّل index.html المحدّث أو اربط GitHub.", "ok");
+      }
+      renderAdminList(); renderGrades(); renderExams();
     });
 
-    const scrollTopBtn = document.getElementById("scrollTopBtn");
-    window.addEventListener("scroll", () => {
-      scrollTopBtn.classList.toggle("show", window.scrollY > 340);
-    }, { passive: true });
-    scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    $("downloadIndexBtn").addEventListener("click", () => {
+      const blob = new Blob([buildCleanLocalHtml()], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    });
+    $("copyCodeBtn").addEventListener("click", () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(buildExamsCodeBlock()).then(() => setStatus("✓ تم النسخ.", "ok"));
+    });
 
-    loadState();
+    // Scroll to top
+    window.addEventListener("scroll", () => $("scrollTopBtn").classList.toggle("show", window.scrollY > 320), { passive: true });
+    $("scrollTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Hash routing + saved grade
+    function applyRoute() {
+      const h = (window.location.hash || "").replace(/^#/, "").trim().toLowerCase();
+      if (h === "admin") { openTeacherPanel(); return; }
+      if (h && GRADE_SLUGS[h.split("/")[0]]) {
+        selectGrade(GRADE_SLUGS[h.split("/")[0]], false);
+        return;
+      }
+      const saved = getSavedGrade();
+      if (saved) selectGrade(saved, false);
+      else renderExams();
+    }
+    window.addEventListener("hashchange", applyRoute);
+
+    // Boot
+    loadPrefs();
     applyTheme();
-    renderGradeTabs();
-    renderBranchStrip();
-    renderProgress();
-    renderResumeBanner();
-    renderCatalog();
+    $("teacherAvatar").src = AVATAR_SRC;
+    $("miniAvatar").src = AVATAR_SRC;
+    $("dynamicFavicon").href = AVATAR_SRC;
+    $("dynamicAppleIcon").href = AVATAR_SRC;
+    renderGrades();
+    renderResumeStrip();
+    applyRoute();
+    initVisitorCounter();
   </script>
-  <script data-goatcounter="https://mahmoudmatter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://mahmoudmatter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
