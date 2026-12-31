@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064E3B" />
+  <title>امتحان الوحدة الثالثة والشامل (الأحاديث والمفردات) | الصف الأول الثانوي — منصة الأستاذ محمود مطر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #064E3B;
+      --primary-dark: #022C22;
+      --primary-mid: #0F766E;
+      --gold: #D4A137;
+      --gold-bright: #F0C45C;
+      --gold-soft: #FEF7E6;
+      --bg: #F2F7F5;
+      --card: #FFFFFF;
+      --card-alt: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #D6E4DF;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --ok-border: #86EFAC;
+      --no: #B91C1C;
+      --no-bg: #FEE2E2;
+      --no-border: #FCA5A5;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(6, 78, 59, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #071311;
+      --card: #0E1F1C;
+      --card-alt: #132925;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #1E3A34;
+      --gold-soft: rgba(212, 161, 55, 0.16);
+      --ok: #4ADE80;
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-border: rgba(74, 222, 128, 0.45);
+      --no: #F87171;
+      --no-bg: rgba(185, 28, 28, 0.22);
+      --no-border: rgba(248, 113, 113, 0.45);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Cairo", "Segoe UI", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, color 0.2s;
+    }
+    button, a { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 10px 14px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 14px rgba(2, 44, 34, 0.25);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .brand-title { font-size: 0.95rem; font-weight: 900; line-height: 1.25; }
+    .brand-sub { font-size: 0.72rem; color: #CCFBF1; font-weight: 600; }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .top-btn.home { background: #16A34A; border-color: rgba(134,239,172,0.55); }
+    .top-btn.submit { background: var(--gold); color: var(--primary-dark); border-color: var(--gold-bright); }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .pill.warn { background: #DC2626; border-color: #FCA5A5; }
+
+    .container {
+      max-width: 980px;
+      width: 100%;
+      margin: 18px auto 38px;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* Start Screen */
+    .start-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .kicker {
+      background: var(--gold-soft);
+      color: #92400E;
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+    [data-theme="dark"] .kicker { color: #FDE68A; }
+    .start-hero h1 { font-size: clamp(1.25rem, 3.6vw, 1.8rem); font-weight: 900; color: var(--text); line-height: 1.35; }
+    .start-hero p { font-size: 0.92rem; color: var(--muted); max-width: 640px; font-weight: 600; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin: 8px 0;
+    }
+    .meta-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .meta-box strong { display: block; font-size: 1.15rem; font-weight: 900; color: var(--primary-mid); }
+    [data-theme="dark"] .meta-box strong { color: #5EEAD4; }
+    .meta-box span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin: 6px 0 10px;
+    }
+    .mode-card {
+      text-align: right;
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .mode-card.active {
+      border-color: var(--primary-mid);
+      background: rgba(15, 118, 110, 0.08);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .mode-card strong { display: block; font-size: 0.95rem; font-weight: 900; color: var(--text); margin-bottom: 3px; }
+    .mode-card span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.15s, transform 0.12s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--primary-dark); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-lg { width: 100%; max-width: 360px; padding: 13px 24px; font-size: 1.02rem; }
+
+    /* Exam Progress & Question */
+    .prog-wrap { margin-bottom: 14px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+    .prog-track { height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-mid), var(--gold)); transition: width 0.25s; }
+
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+    .badge-num { background: var(--primary); color: #fff; }
+    .badge-branch { background: rgba(15, 118, 110, 0.14); color: var(--primary-mid); }
+    [data-theme="dark"] .badge-branch { color: #5EEAD4; }
+
+    .q-text { font-size: clamp(1.04rem, 2.5vw, 1.22rem); font-weight: 900; color: var(--text); line-height: 1.65; margin-bottom: 14px; }
+
+    .opts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary-mid); background: rgba(15,118,110,0.06); }
+    .opt-btn.selected { border-color: var(--primary-mid); background: rgba(15,118,110,0.12); box-shadow: 0 0 0 2px rgba(15,118,110,0.16); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-key { background: var(--primary-mid); border-color: var(--primary-mid); color: #fff; }
+    .opt-btn.correct .opt-key { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .opt-btn.wrong .opt-key { background: var(--no); border-color: var(--no); color: #fff; }
+
+    .instant-fb {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .instant-fb.ok { background: var(--ok-bg); border: 1.5px solid var(--ok-border); color: var(--text); }
+    .instant-fb.no { background: var(--no-bg); border: 1.5px solid var(--no-border); color: var(--text); }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Question Grid Navigator */
+    .q-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .q-dot.cur { border: 2px solid var(--gold); color: var(--text); }
+    .q-dot.ans { background: var(--primary-mid); border-color: var(--primary-mid); color: #fff; }
+    .q-dot.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .q-dot.no { background: var(--no); border-color: var(--no); color: #fff; }
+
+    /* Results & Review */
+    .score-box {
+      text-align: center;
+      padding: 22px 16px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-mid));
+      color: #fff;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .score-big { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 900; color: var(--gold-bright); line-height: 1.2; }
+    .score-msg { font-size: 1rem; font-weight: 800; margin-top: 6px; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .f-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .f-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .rev-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-right: 5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .rev-card.ok { border-right-color: var(--ok); }
+    .rev-card.no { border-right-color: var(--no); }
+    .rev-card.skip { border-right-color: var(--gold); }
+    .rev-q { font-size: 0.96rem; font-weight: 900; margin: 6px 0 8px; }
+    .rev-line { font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
+    .rev-line.ok { color: var(--ok); }
+    .rev-line.no { color: var(--no); }
+    .rev-reason {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .footer {
+      background: var(--primary-dark);
+      color: #CBD5E1;
+      border-top: 3px solid var(--gold);
+      padding: 14px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: auto;
+    }
+    .footer strong { color: var(--gold-bright); }
+
+    @media (max-width: 640px) {
+      .meta-grid { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .card { padding: 15px; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">🕌 تربية إسلامية</span>
+        <div>
+          <div class="brand-title">امتحان الوحدة الثالثة والشامل (الأحاديث والمفردات)</div>
+          <div class="brand-sub">الصف الأول الثانوي • منصة الأستاذ محمود مطر التعليمية</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="answeredPill" class="pill hidden">0 / 40</span>
+        <span id="timerPill" class="pill hidden">⏱️ 30:00</span>
+        <button id="topSubmitBtn" type="button" class="top-btn submit hidden">إنهاء وتصحيح</button>
+        <button id="themeBtn" type="button" class="top-btn" aria-label="الوضع الليلي">🌙</button>
+        <a class="top-btn home" href="index.html#sec1">🏠 العودة للمنصة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card start-hero">
+      <span class="kicker">🕌 التربية الدينية الإسلامية • الصف الأول الثانوي</span>
+      <h1>امتحان الوحدة الثالثة والشامل (الأحاديث والمفردات)</h1>
+      <p>اختبار تفاعلي شامل للوحدة الثالثة ومراجعة المنهج بالكامل: الاستعداد ليوم القيامة وسورة الحشر، صلاتا الاستسقاء والاستخارة، الرسول ﷺ صاحبًا، إتقان العمل، والأحاديث والمفردات</p>
+
+      <div class="meta-grid">
+        <div class="meta-box"><strong>40 سؤالاً</strong><span>اختيار من متعدد</span></div>
+        <div class="meta-box"><strong>متوازن 100%</strong><span>أ • ب • ج • د</span></div>
+        <div class="meta-box"><strong>تعليل فوري</strong><span>لكل سؤال</span></div>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card active" data-mode="study">
+          <strong>⚡ وضع التدريب والمذاكرة</strong>
+          <span>تصحيح فوري وتعليل وتغذية راجعة بعد كل سؤال مباشرة.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam">
+          <strong>⏱️ وضع الامتحان الرسمي</strong>
+          <span>محاكاة لامتحان نصف العام بمؤقت 30 دقيقة وتقرير نهائي مفصل.</span>
+        </button>
+      </div>
+
+      <button type="button" id="startBtn" class="btn btn-primary btn-lg">ابدأ الاختبار الآن ←</button>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section id="examScreen" class="hidden">
+      <div class="prog-wrap">
+        <div class="prog-meta">
+          <span id="progLabel">السؤال 1 من 40</span>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="q-badges">
+          <span id="qNumBadge" class="badge badge-num">سؤال 1</span>
+          <span id="qBranchBadge" class="badge badge-branch">—</span>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="optsWrap" class="opts"></div>
+        <div id="instantFb" class="instant-fb hidden"></div>
+
+        <div class="nav-row">
+          <button type="button" id="prevBtn" class="btn btn-outline">→ السابق</button>
+          <button type="button" id="finishBtn" class="btn btn-gold">إنهاء وعرض النتيجة ✓</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">التالي ←</button>
+        </div>
+
+        <div id="qMap" class="q-map" aria-label="خريطة الأسئلة"></div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="hidden">
+      <div class="score-box">
+        <div>النتيجة النهائية — امتحان الوحدة الثالثة والشامل (الأحاديث والمفردات)</div>
+        <div id="scoreBig" class="score-big">0 / 40</div>
+        <div id="scoreMsg" class="score-msg"></div>
+        <div style="margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="retryBtn" class="btn btn-gold">🔄 إعادة الاختبار</button>
+          <a class="btn btn-outline" style="background:#fff;color:#064E3B;" href="index.html#sec1">🏠 العودة للمنصة</a>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="f-tab active" data-f="all">الكل (40)</button>
+        <button type="button" class="f-tab" data-f="wrong">الأخطاء والمتروك فقط</button>
+        <button type="button" class="f-tab" data-f="correct">الإجابات الصحيحة</button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • التربية الدينية الإسلامية • الصف الأول الثانوي • واتساب: 01224418718
+  </footer>
+
+  <script>
+    const ALL_QUESTIONS = [
+  {
+    "id": 1,
+    "branch": "الاستعداد للقيامة",
+    "q": "الآية (١٨) من سورة الحشر ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ﴾ تكرر الأمر بالتقوى؛ ليدل على:",
+    "options": [
+      "تخصيص التقوى بيوم الجمعة وحده فقط",
+      "الاكتفاء بالخوف القلبي دون العمل الصالح",
+      "تأجيل التوبة النصوح حتى الكِبر والهرم",
+      "عظم أهميتها للآخرة"
+    ],
+    "ans": 3,
+    "reason": "تأكيد تقوى الله مرتين في آية واحدة يبرز أهميتها في إعداد العبد للقاء ربه، و«لغدٍ» أي ليوم القيامة."
+  },
+  {
+    "id": 2,
+    "branch": "الاستعداد للقيامة",
+    "q": "وصف الله يوم القيامة بقوله ﴿لِغَدٍ﴾ في سورة الحشر يُشعر المؤمن بـ:",
+    "options": [
+      "تساوي أهل الطاعة وأهل المعصية دائمًا",
+      "تأخر يوم القيامة آلاف السنين القادمة",
+      "قرب يوم القيامة وحتميته",
+      "تحديد موعد قيام الساعة بدقة للناس"
+    ],
+    "ans": 2,
+    "reason": "التعبير عن يوم القيامة بالغد إشعار بقربه وأنه آت لا محالة."
+  },
+  {
+    "id": 3,
+    "branch": "الاستعداد للقيامة",
+    "q": "أول منازل الآخرة الذي يجب على المسلم أن يستعد له بصالح الأعمال قبل دخوله هو:",
+    "options": [
+      "الصراط المستقيم",
+      "الحوض المورود",
+      "الميزان الأكبر",
+      "القبر"
+    ],
+    "ans": 3,
+    "reason": "القبر أول منازل الآخرة، والاستعداد له يكون بالتقوى والعمل الصالح."
+  },
+  {
+    "id": 4,
+    "branch": "الاستعداد للقيامة",
+    "q": "في الحديث النبوي: «اغتنم خمسًا قبل خمس»، ذُكرت النعم الخمس بالترتيب:",
+    "options": [
+      "شبابك، صحتك، غناك، فراغك، حياتك",
+      "صيامك، صلاتك، زكاتك، حجك، صدقتك",
+      "مالك، علمك، قوتك، بيتك، أسرتك كلها",
+      "طفولتك، دراستك، عملك، سفرك، راحتك"
+    ],
+    "ans": 0,
+    "reason": "شبابك قبل هرمك، وصحتك قبل سقمك، وغناك قبل فقرك، وفراغك قبل شغلك، وحياتك قبل موتك."
+  },
+  {
+    "id": 5,
+    "branch": "الاستعداد للقيامة",
+    "q": "من علامات الساعة الصغرى التي وردت في حديث جبريل عليه السلام في صحيح مسلم:",
+    "options": [
+      "تطاول رعاء الشاء في البنيان",
+      "طلوع الشمس من مغربها في آخر الزمان",
+      "ظهور الدخان الذي يغشى الناس جميعًا",
+      "خروج الدابة التي تكلم الناس في الأرض"
+    ],
+    "ans": 0,
+    "reason": "ذكر حديث جبريل من أشراط الساعة: أن تلد الأمة ربتها، وأن ترى الحفاة العراة رعاء الشاء يتطاولون في البنيان."
+  },
+  {
+    "id": 6,
+    "branch": "الاستعداد للقيامة",
+    "q": "الحكمة الإلهية من إخفاء موعد قيام الساعة عن البشر والملائكة ﴿قُلْ إِنَّمَا عِلْمُهَا عِندَ رَبِّي﴾:",
+    "options": [
+      "ليتساوى العاصي والمطيع في الحياة الدنيا",
+      "بقاء الإنسان في استعداد دائم",
+      "لأن للساعة علامات كبرى فقط دون صغرى",
+      "ليطمئن الناس ويهملوا العمل الصالح بالكلية"
+    ],
+    "ans": 1,
+    "reason": "خبّأ الله موعدها ليبقى المسلم دائمًا في يقظة ومراقبة وتوبة واستعداد للقاء الله."
+  },
+  {
+    "id": 7,
+    "branch": "الاستعداد للقيامة",
+    "q": "معنى ﴿فَلَوْلَا إِذَا بَلَغَتِ الْحُلْقُومَ وَأَنتُمْ حِينَئِذٍ تَنظُرُونَ﴾ يوضّح:",
+    "options": [
+      "أن الموت يصيب الضعفاء فقط دون الأقوياء",
+      "قدرة الطب الحديث على تأخير الأجل دائمًا",
+      "عجز الإنسان عن رد الموت",
+      "إمكانية فرار اليهود من الموت بالمال الوفير"
+    ],
+    "ans": 2,
+    "reason": "يقف البشر عاجزين أمام قدرة الله إذا بلغت الروح الحلقوم، والآية تؤكد ضعف الإنسان أمام الموت."
+  },
+  {
+    "id": 8,
+    "branch": "الاستعداد للقيامة",
+    "q": "ضرب الله تعالى مثل إنزال القرآن على جبل فيخشع ويتصدع في سورة الحشر؛ من أجل:",
+    "options": [
+      "الإخبار بأن القرآن نزل على جبل سيناء قديمًا",
+      "بيان عظمة القرآن للتفكر",
+      "بيان أن الجبال ألين من الماء والتراب معًا",
+      "دعوة الناس لسكنى الجبال والتعبد فيها دائمًا"
+    ],
+    "ans": 1,
+    "reason": "قال تعالى: ﴿وَتِلْكَ الْأَمْثَالُ نَضْرِبُهَا لِلنَّاسِ لَعَلَّهُمْ يَتَفَكَّرُونَ﴾؛ فواجبنا الخشوع والتدبر عند سماعه."
+  },
+  {
+    "id": 9,
+    "branch": "الاستعداد للقيامة",
+    "q": "أكمل ردّ القرآن على اليهود الذين كرهوا الموت وحرصوا على الهروب منه: ﴿قُلْ إِنَّ الْمَوْتَ الَّذِي تَفِرُّونَ مِنْهُ ......﴾:",
+    "options": [
+      "فَإِنَّهُ يُؤَخَّرُ لَكُمْ دَائِمًا",
+      "فَإِنَّهُ بَعِيدٌ عَنكُمْ جِدًّا",
+      "فَإِنَّهُ مُلَاقِيكُمْ",
+      "فَإِنَّهُ لَا يُصِيبُكُمْ أَبَدًا"
+    ],
+    "ans": 2,
+    "reason": "الموت حتمي لا مفر منه، وملاقاة الله قادمة لا محالة."
+  },
+  {
+    "id": 10,
+    "branch": "الدعاء والصلة بالله",
+    "q": "المقصود بـ (صلاة الاستسقاء) في الإسلام هو:",
+    "options": [
+      "التضرع لطلب المطر عند الجدب",
+      "شكر الله بعد انتهاء شهر رمضان المبارك",
+      "الدعاء للميت بأربع تكبيرات دون ركوع",
+      "طلب خير الأمرين في الأمور المباحة فقط"
+    ],
+    "ans": 0,
+    "reason": "صلاة الاستسقاء سنة مؤكدة عند انقطاع المطر وحدوث الجدب وشدة العطش."
+  },
+  {
+    "id": 11,
+    "branch": "الدعاء والصلة بالله",
+    "q": "كيفية أداء صلاة الاستسقاء عند الشافعية والحنابلة (كصلاة العيدين):",
+    "options": [
+      "ركعتان بسبع تكبيرات ثم خمس جهرًا",
+      "ركعة واحدة فقط تُصلى قبل شروق الشمس",
+      "أربع ركعات جهرية متصلة بدون خطبة بعدها",
+      "ركعتان بتكبيرة واحدة في كل ركعة سرًّا فقط"
+    ],
+    "ans": 0,
+    "reason": "عند الشافعية والحنابلة كالعيدين (7 في الأولى و5 في الثانية جهرًا مع خطبتين)، وعند الأحناف والمالكية كسائر الصلوات."
+  },
+  {
+    "id": 12,
+    "branch": "الدعاء والصلة بالله",
+    "q": "يُستحب أن يخرج المسلمون لصلاة الاستسقاء بصحبة:",
+    "options": [
+      "الرجال البالغين دون الصبيان والضعفاء أبدًا",
+      "أهل الخطابة والشعر دون عامة الناس بالمدينة",
+      "الأغنياء وأصحاب التجارة والشهرة فقط",
+      "أهل الاستقامة والضعفاء والصبيان"
+    ],
+    "ans": 3,
+    "reason": "يُستحب اصطحاب أهل الاستقامة والعجزة والضعفاء والصبيان لأنهم أقرب لإجابة الدعاء وأرقّ قلوبًا."
+  },
+  {
+    "id": 13,
+    "branch": "الدعاء والصلة بالله",
+    "q": "في دعاء الاستسقاء المأثور عن أنس بن مالك رضي الله عنه قال النبي ﷺ عند كثرة المطر:",
+    "options": [
+      "اللهم أتمم لنا نورنا واغفر لنا ذنوبنا",
+      "اللهم حوالينا ولا علينا",
+      "اللهم إني أستخيرك بعلمك وأستقدرك بقدرتك",
+      "اللهم انزع المطر عن الأرض كلها تمامًا"
+    ],
+    "ans": 1,
+    "reason": "دعا النبي ﷺ: «اللهم أغثنا»، فلما كثر المطر دعا: «اللهم حوالينا ولا علينا»."
+  },
+  {
+    "id": 14,
+    "branch": "الدعاء والصلة بالله",
+    "q": "معنى كلمة (الْقَانِطِينَ) في دعاء الاستسقاء «اللهم اسقنا الغيث ولا تجعلنا من القانطين»:",
+    "options": [
+      "الخاشعين في صلاتهم ودعائهم",
+      "المسرفين في استهلاك الماء",
+      "المستعجلين في الخروج للعمل",
+      "اليائسين من رحمة الله"
+    ],
+    "ans": 3,
+    "reason": "القانطين أي اليائسين من رحمة الله وفضله، والغيث هو المطر النافع."
+  },
+  {
+    "id": 15,
+    "branch": "الدعاء والصلة بالله",
+    "q": "حكم (صلاة الاستخارة) ومجالها الصحيح في الشريعة الإسلامية:",
+    "options": [
+      "واجبة وتكون في الأمور العقدية فقط",
+      "فرض كفاية وتكون في الأمور التعبدية",
+      "مسنونة وفي الأمور المباحة",
+      "مكروهة في السفر والزواج والتجارة كلها"
+    ],
+    "ans": 2,
+    "reason": "الاستخارة سنة في الأمور المباحة (كالزواج والسفر والعمل) ولا تكون في الفرائض أو المحرمات."
+  },
+  {
+    "id": 16,
+    "branch": "الدعاء والصلة بالله",
+    "q": "الوقت الذي يُؤدّي فيه المسلم صلاة الاستخارة ركعتين من غير الفريضة هو:",
+    "options": [
+      "بعد صلاة الفجر مباشرة قبل الشروق فقط",
+      "أي وقت إلا أوقات النهي",
+      "في وقت الظهيرة عند استواء الشمس فقط",
+      "في ليلة الجمعة من كل أسبوع حصريًا"
+    ],
+    "ans": 1,
+    "reason": "تُصلى الاستخارة في أي وقت مباح للتنفل بعيدًا عن الأوقات التي يُحرم أو يُنهى عن التنفل فيها."
+  },
+  {
+    "id": 17,
+    "branch": "الدعاء والصلة بالله",
+    "q": "بعد أداء ركعتَي الاستخارة والدعاء المأثور، يفعل المستخير:",
+    "options": [
+      "يترك الأمر كله مهما كان نافعًا ومباحًا",
+      "عكس ما يميل إليه قلبه تمامًا دائمًا",
+      "ينتظر رؤية منام صريح ولا يعمل قبلها أبدًا",
+      "ما ينشرح له صدره دون هوى"
+    ],
+    "ans": 3,
+    "reason": "تدريبات الكتاب المدرسي: يفعل المستخير ما ينشرح به صدره متوكلاً على الله مع الاستشارة."
+  },
+  {
+    "id": 18,
+    "branch": "الدعاء والصلة بالله",
+    "q": "الصحابي الذي روى حديث «كان النبي ﷺ يعلمنا الاستخارة في الأمور كلها كما يعلمنا السورة من القرآن» هو:",
+    "options": [
+      "أبو هريرة عبد الرحمن بن صخر",
+      "جابر بن عبد الله",
+      "أبو موسى الأشعري رضي الله عنه",
+      "جرير بن عبد الله البجلي"
+    ],
+    "ans": 1,
+    "reason": "رواه البخاري عن جابر بن عبد الله رضي الله عنهما، مما يدل على عظم شأن الاستخارة."
+  },
+  {
+    "id": 19,
+    "branch": "الرسول صاحبًا",
+    "q": "المقصود بـ (الصاحب) في درس (الرسول ﷺ صاحبًا) هو:",
+    "options": [
+      "الصديق الذي تطمئن له وتطلعه على سرك",
+      "الجار الذي يسكن في حي آخر بعيد عن بيتك",
+      "الشريك التجاري في البيع والشراء والربح فقط",
+      "الزميل الذي تقابله مصادفة في الطريق العام"
+    ],
+    "ans": 0,
+    "reason": "الصاحب هو الصديق الذي تطمئن إليه وتطلعه على سرك، وجمع خليل: أخلاء."
+  },
+  {
+    "id": 20,
+    "branch": "الرسول صاحبًا",
+    "q": "من حقوق الصاحب على صاحبه كما حدّدها المنهج الدراسي:",
+    "options": [
+      "مقاطعته عند حاجته الشديدة إلى المساعدة",
+      "إفشاء أسراره أمام الآخرين بقصد المزاح",
+      "الأمانة والمعاونة على الخير",
+      "معاونته على الظلم بدعوى الصداقة الوثيقة"
+    ],
+    "ans": 2,
+    "reason": "حقوق الصحبة: الأمانة وعدم الخيانة، والمعاونة على الخير وتجنب الشر، والمساعدة عند الحاجة."
+  },
+  {
+    "id": 21,
+    "branch": "الرسول صاحبًا",
+    "q": "الصحابي الصغير الذي رفض النبي ﷺ مشاركته في القتال يوم غزوة أُحد رحمةً به لأن عمره لم يتجاوز ١٤ عامًا:",
+    "options": [
+      "زيد بن حارثة رضي الله عنه",
+      "خالد بن الوليد المخزومي",
+      "أبو بكر الصديق رضي الله عنه",
+      "عبد الله بن عمر"
+    ],
+    "ans": 3,
+    "reason": "من مظاهر رحمة النبي ﷺ بأصحابه رفضه مشاركة الضعيف والمريض وصغير السن كابن عمر في أُحد."
+  },
+  {
+    "id": 22,
+    "branch": "الرسول صاحبًا",
+    "q": "المواقف العملية التي شارك فيها النبي ﷺ أصحابه العمل بتواضع دون تعالٍ تشمل:",
+    "options": [
+      "الامتناع عن الأعمال اليدوية الشاقة دائمًا",
+      "بناء المسجد وحفر الخندق وجمع الحطب",
+      "الاكتفاء بالمشاركة في أوقات السفر الطويل فقط",
+      "الجلوس للمراقبة وتوجيه الأوامر دون عمل"
+    ],
+    "ans": 1,
+    "reason": "شاركهم ﷺ في بناء مسجده وفي حفر الخندق وفي إعداد الطعام بجمع الحطب بنفسه."
+  },
+  {
+    "id": 23,
+    "branch": "الرسول صاحبًا",
+    "q": "الصحابي الذي قال عنه النبي ﷺ: «ولو كنت متخذًا خليلاً لاتخذتُ ...... خليلاً» هو:",
+    "options": [
+      "عمر بن الخطاب الفاروق",
+      "عثمان بن عفان ذو النورين",
+      "أبو بكر الصديق",
+      "علي بن أبي طالب الهاشمي"
+    ],
+    "ans": 2,
+    "reason": "قال ﷺ: «ما لأحد عندنا يد إلا وقد كافيناه بها ما خلا أبا بكر...»، وقال له في الغار: «ما ظنك باثنين الله ثالثهما»."
+  },
+  {
+    "id": 24,
+    "branch": "الرسول صاحبًا",
+    "q": "نستنتج من قول النبي ﷺ «المؤمن الذي يخالط الناس ويصبر على أذاهم خير من الذي لا يخالطهم»:",
+    "options": [
+      "الإسلام دين تجمع وألفة لا عزلة",
+      "وجوب مصاحبة الأشرار والفاسدين بصفة دائمة",
+      "عدم جواز الخلوة للعبادة والذكر في البيت",
+      "تحريم السكن المنفرد في كل الأحوال تمامًا"
+    ],
+    "ans": 0,
+    "reason": "تدريبات الكتاب المدرسي: الإسلام دين تجمع وألفة وتعاون إيجابي لا دين عزلة واستيحاش."
+  },
+  {
+    "id": 25,
+    "branch": "الرسول صاحبًا",
+    "q": "حقّقت صحبة النبي ﷺ لأصحابه في واقعهم وتاريخ الإسلام:",
+    "options": [
+      "توسيع تجارتهم المادية فقط دون أثر أخلاقي",
+      "عزلتهم التامة عن سائر الأمم المجاورة كلها",
+      "تغيير لغتهم العربية إلى لغات أخرى كثيرة",
+      "إقامة المجتمع الفاضل وتحوّل واقعهم"
+    ],
+    "ans": 3,
+    "reason": "تدريبات الكتاب المدرسي: حققت صحبته جميع ما سبق (تحوّلاً في واقعهم، وإقامة المجتمع الفاضل، ومدح الله لهم)."
+  },
+  {
+    "id": 26,
+    "branch": "الرسول صاحبًا",
+    "q": "قوله تعالى ﴿الْأَخِلَّاءُ يَوْمَئِذٍ بَعْضُهُمْ لِبَعْضٍ عَدُوٌّ إِلَّا الْمُتَّقِينَ﴾ يبيّن أن الصداقة الباقية هي التي تقوم على:",
+    "options": [
+      "التقوى والإيمان الصادق",
+      "القرابة والنسب وحدهما دون التزام بالدين",
+      "المصالح المادية المؤقتة في الحياة الدنيا",
+      "التجمع المستمر على اللهو والغيبة واللغط"
+    ],
+    "ans": 0,
+    "reason": "تنقلب كل صداقة قائمة على المعصية إلى عداوة يوم القيامة إلا صحبة المتقين الصالحين."
+  },
+  {
+    "id": 27,
+    "branch": "العمل الصالح",
+    "q": "المصطلح الذي يُعبّر عن «القيام بالعمل كاملاً وملازمته ومحاولة إجادته وتحسينه والإبداع فيه» هو:",
+    "options": [
+      "صلاة الاستسقاء",
+      "صلاة الاستخارة",
+      "التواكل الدائم",
+      "إتقان العمل"
+    ],
+    "ans": 3,
+    "reason": "إجادة العمل وإتقانه والإبداع فيه تتطلب أن ينتقد المرء عمله فينمي نواحي الجودة ويزيل مواطن الضعف."
+  },
+  {
+    "id": 28,
+    "branch": "العمل الصالح",
+    "q": "تتكامل العلاقة بين العمل والعقيدة لدى المسلم في ثلاث مراحل متصلة هي:",
+    "options": [
+      "تأخير العمل أولاً والاستعجال أثناءه وتركه آخره",
+      "إخلاص النية والاستعانة بالله وشكره",
+      "طلب الأجر المادي أولاً والسرعة أثناءه والراحة آخره",
+      "العمل للشهرة أولاً والاعتماد على النفس فقط آخره"
+    ],
+    "ans": 1,
+    "reason": "المسلم يخلص النية لله في أول العمل، ويستعين به خلال العمل، ويشكره في آخر العمل."
+  },
+  {
+    "id": 29,
+    "branch": "الأحاديث والمفردات",
+    "q": "معنى قوله ﷺ «الطُّهُورُ شَطْرُ الْإِيمَانِ» في ملحق الأحاديث:",
+    "options": [
+      "الوضوء يغني عن الصلاة كلها",
+      "الطهارة ربع الإيمان فقط",
+      "الطهارة نصف الإيمان",
+      "الغسل واجب في كل يوم"
+    ],
+    "ans": 2,
+    "reason": "الطهور شطر الإيمان أي الطهارة الحسية والمعنوية نصف الإيمان."
+  },
+  {
+    "id": 30,
+    "branch": "الأحاديث والمفردات",
+    "q": "قوله ﷺ «المسلمُ مَن سَلِمَ المسلمونَ من لسانِهِ ويدِهِ، والمهاجرُ مَن هجرَ ما نهى اللهُ عنه» يدل على:",
+    "options": [
+      "أن الهجرة لا تكون إلا بالسفر لمكة فقط",
+      "قصر الإسلام على العبادات القلبية وحدها دائمًا",
+      "حفظ الناس من الأذى قولاً وفعلاً",
+      "جواز السخرية باللسان ما لم تمتد اليد بالأذى"
+    ],
+    "ans": 2,
+    "reason": "جمع الحديث بين طهارة اللسان وطهارة اليد والبعد عن كل ما نهى الله عنه."
+  },
+  {
+    "id": 31,
+    "branch": "الأحاديث والمفردات",
+    "q": "في قوله ﷺ «لا يظلمه ولا يخذله ولا يحقره»، معنى (لا يخذله) و(لا يحقره):",
+    "options": [
+      "لا يترك نصرته — لا يستهين به",
+      "لا يزوره مريضًا — لا يسلم عليه مطلقًا",
+      "لا يكلمه أبدًا — لا يسافر معه بعيدًا",
+      "لا يشاركه التجارة — لا يقرضه مالاً"
+    ],
+    "ans": 0,
+    "reason": "لا يخذله أي لا يترك نصرته ومعونته، ولا يحقره أي لا يستهين به أو يقلل من شأنه."
+  },
+  {
+    "id": 32,
+    "branch": "الأحاديث والمفردات",
+    "q": "قال ﷺ: «يحرم من الرضاع ما يحرم من النسب»، يُستفاد من هذا الحديث أن:",
+    "options": [
+      "الرضاع لا يترتب عليه أي تحريم في الزواج أبدًا",
+      "الرضاع يُحرّم نظائر المحرمات بالنسب",
+      "أخت الإنسان من الرضاع يحل له الزواج بها شرعًا",
+      "التحريم بالرضاع مؤقت يزول تلقائيًا بعد البلوغ"
+    ],
+    "ans": 1,
+    "reason": "المحرمات من النساء تحريمًا مؤبدًا تكون بثلاثة أسباب: النسب، والمصاهرة، والرضاع."
+  },
+  {
+    "id": 33,
+    "branch": "الأحاديث والمفردات",
+    "q": "قال ﷺ في حديث تربية الأولاد على الصلاة: «مروا أولادكم بالصلاة وهم أبناء ...... واضربوهم عليها وهم أبناء ......»:",
+    "options": [
+      "خمس — سبع سنين",
+      "ست — تسع سنين",
+      "سبع — عشر",
+      "عشر — خمس عشرة سنة"
+    ],
+    "ans": 2,
+    "reason": "تؤمر الذرية بالصلاة في سن السابعة للتعويد، ويُشدَّد عليها تأديبًا غير مبرح في العاشرة مع التفريق في المضاجع."
+  },
+  {
+    "id": 34,
+    "branch": "الأحاديث والمفردات",
+    "q": "قوله ﷺ للصحابي الذي وهب أحد أبنائه دون إخوته: «فلا تُشهدني إذًا؛ فإني لا أشهد على جَور»، معنى (جَور):",
+    "options": [
+      "كرم وعطاء واسع للابن",
+      "ظلم وميل عن العدل",
+      "هدية مستحبة وواجبة للولد",
+      "عقد صحيح لا عيب فيه أبدًا"
+    ],
+    "ans": 1,
+    "reason": "الجور هو الظلم، وفيه نهي صريح عن تفضيل بعض الأبناء في العطية دون مسوغ شرعي."
+  },
+  {
+    "id": 35,
+    "branch": "الأحاديث والمفردات",
+    "q": "قوله ﷺ «لا تُزوِّجُ المرأةُ المرأةَ، ولا تُزوِّجُ المرأةُ نفسَها» يستدل به على اشتراط:",
+    "options": [
+      "الوليّ في عقد الزواج",
+      "تأجيل الصداق كله بعد العقد بسنوات",
+      "منع المرأة من إبداء رأيها في الخاطب",
+      "تحديد حدّ أعلى للمهر في العقد"
+    ],
+    "ans": 0,
+    "reason": "يؤكد الحديث أهمية وجود الوليّ في عقد النكاح صيانةً للمرأة وحفظًا لحقوقها مع ضرورة رضاها."
+  },
+  {
+    "id": 36,
+    "branch": "الأحاديث والمفردات",
+    "q": "المعنى الصحيح لكلمة (تَرَدَّىٰ) في المفردات المقررة بالوحدة الثالثة:",
+    "options": [
+      "هلك ووقع في النار",
+      "تاب ورجع سريعًا إلى طاعة الله",
+      "نجا وفاز بالجنة والنعيم الدائم",
+      "ارتفع شأنه بين الناس جميعًا"
+    ],
+    "ans": 0,
+    "reason": "تردّى: هلك ووقع في النار، وأيان مرساها: متى تقوم الساعة، وذكراها: استحضارها."
+  },
+  {
+    "id": 37,
+    "branch": "الأحاديث والمفردات",
+    "q": "المعنى الصحيح لعبارتَي (يَسْلُبُهُمُ الذُّبَابُ) و(لَا يَسْتَنقِذُوهُ) في دليل عجز الأصنام:",
+    "options": [
+      "يطير حولها — تصنع مثله بقدرتها الكاملة",
+      "يختطف منها — لا تسترده لعجزها",
+      "يقع عليها — تطرده بقوتها الذاتية فورًا",
+      "يحفظها من الأذى — تستفيد من وجوده معها"
+    ],
+    "ans": 1,
+    "reason": "فيها برهان قرآني قاطع على عجز الآلهة المزعومة، فكيف تُعبد وهي لا تسترد ما يختطفه الذباب منها!"
+  },
+  {
+    "id": 38,
+    "branch": "الأحاديث والمفردات",
+    "q": "المعنى الصحيح لكلمة (عَاقِبَةَ أَمْرِي) في دعاء صلاة الاستخارة المأثور:",
+    "options": [
+      "مخالفة رأي أصحابي المقربين",
+      "بداية ومقدمة عملي كله",
+      "خاتمة ونهاية أمري",
+      "صعوبة ومشقة سعيي الدائم"
+    ],
+    "ans": 2,
+    "reason": "يدعو المستخير أن يقدر الله له الخير في دينه ومعاشه وعاقبة (خاتمة ونهاية) أمره."
+  },
+  {
+    "id": 39,
+    "branch": "الأحاديث والمفردات",
+    "q": "النصيحة التربوية الصحيحة لمن يذهب إلى المسجد ورائحة الطعام النفاذة تنبعث من فمه:",
+    "options": [
+      "الدخول للمسجد دون اكتراث بإيذاء المصلين حوله",
+      "الجلوس في الصف الأول ورفع الصوت بالتلاوة",
+      "ترك صلاة الجماعة طوال الأسبوع كله تمامًا",
+      "تنظيف الفم قبل الذهاب للمسجد"
+    ],
+    "ans": 3,
+    "reason": "النظافة في الإسلام تشمل طيب الرائحة واستخدام السواك أو الفرشاة والمعجون قبل حضور الجماعة."
+  },
+  {
+    "id": 40,
+    "branch": "الأحاديث والمفردات",
+    "q": "التحذير العلمي الذي نبّه إليه الكتاب المدرسي بخصوص عبارة (خذوا نصف دينكم من هذه الحميراء) هو:",
+    "options": [
+      "قول ثابت صحيح عن الإمام مالك في الموطأ",
+      "آية قرآنية كريمة نزلت في سورة الأحزاب",
+      "حديث متفق عليه رواه البخاري ومسلم معًا",
+      "لا يصح وحُكم عليه بالوضع"
+    ],
+    "ans": 3,
+    "reason": "نبّه الكتاب المدرسي (ص 32) إلى أن هذا اللفظ لا يصح عن النبي ﷺ، مع ثبوت مكانة السيدة عائشة وعلمها العظيم بالأدلة الصحيحة."
+  }
+];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const state = {
+      mode: "study",
+      idx: 0,
+      answers: {},
+      timerId: null,
+      secondsLeft: 30 * 60,
+      revFilter: "all"
+    };
+    const $ = (id) => document.getElementById(id);
+
+    // Theme
+    (function initTheme() {
+      try {
+        const t = localStorage.getItem("mm_theme_v2");
+        if (t === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          $("themeBtn").textContent = "☀️";
+        }
+      } catch (e) {}
+    })();
+    $("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      $("themeBtn").textContent = cur === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem("mm_theme_v2", cur); } catch (e) {}
+    });
+
+    document.querySelectorAll(".mode-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-card").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    function startExam() {
+      state.idx = 0;
+      state.answers = {};
+      state.secondsLeft = 30 * 60;
+      clearInterval(state.timerId);
+
+      $("startScreen").classList.add("hidden");
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("answeredPill").classList.remove("hidden");
+      $("topSubmitBtn").classList.remove("hidden");
+
+      if (state.mode === "exam") {
+        $("timerPill").classList.remove("hidden");
+        updateTimerUI();
+        state.timerId = setInterval(() => {
+          state.secondsLeft--;
+          updateTimerUI();
+          if (state.secondsLeft <= 0) submitExam();
+        }, 1000);
+      } else {
+        $("timerPill").classList.add("hidden");
+      }
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.max(0, Math.floor(state.secondsLeft / 60))).padStart(2, "0");
+      const s = String(Math.max(0, state.secondsLeft % 60)).padStart(2, "0");
+      $("timerPill").textContent = `⏱️ ${m}:${s}`;
+      $("timerPill").classList.toggle("warn", state.secondsLeft <= 180);
+    }
+
+    function renderQuestion() {
+      const q = ALL_QUESTIONS[state.idx];
+      const total = ALL_QUESTIONS.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      $("answeredPill").textContent = `${answeredCount} / ${total}`;
+      $("progLabel").textContent = `السؤال ${state.idx + 1} من ${total}`;
+      $("progPct").textContent = `${pct}%`;
+      $("progFill").style.width = `${pct}%`;
+
+      $("qNumBadge").textContent = `سؤال ${state.idx + 1}`;
+      $("qBranchBadge").textContent = q.branch;
+      $("qText").textContent = q.q;
+
+      const chosen = state.answers[q.id];
+      const showStudyResult = state.mode === "study" && chosen !== undefined;
+
+      $("optsWrap").innerHTML = q.options.map((opt, oIdx) => {
+        let cls = "opt-btn";
+        if (showStudyResult) {
+          if (oIdx === q.ans) cls += " correct";
+          else if (oIdx === chosen) cls += " wrong";
+        } else if (oIdx === chosen) {
+          cls += " selected";
+        }
+        return `
+          <button type="button" class="${cls}" data-opt="${oIdx}">
+            <span class="opt-key">${LETTERS[oIdx]}</span>
+            <span>${opt}</span>
+          </button>`;
+      }).join("");
+
+      $("optsWrap").querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.opt);
+          if (state.mode === "study" && state.answers[q.id] !== undefined) return;
+          state.answers[q.id] = picked;
+          renderQuestion();
+        });
+      });
+
+      const fb = $("instantFb");
+      if (showStudyResult) {
+        const isOk = chosen === q.ans;
+        fb.className = "instant-fb " + (isOk ? "ok" : "no");
+        fb.innerHTML = isOk
+          ? `✅ <strong>إجابة صحيحة!</strong> — ${q.reason}`
+          : `❌ <strong>الإجابة الصحيحة: (${LETTERS[q.ans]}) ${q.options[q.ans]}</strong> — ${q.reason}`;
+      } else {
+        fb.className = "instant-fb hidden";
+      }
+
+      $("prevBtn").disabled = state.idx === 0;
+      $("nextBtn").disabled = state.idx === total - 1;
+
+      $("qMap").innerHTML = ALL_QUESTIONS.map((item, i) => {
+        let cls = "q-dot";
+        if (i === state.idx) cls += " cur";
+        const a = state.answers[item.id];
+        if (a !== undefined) {
+          if (state.mode === "study") cls += (a === item.ans ? " ok" : " no");
+          else cls += " ans";
+        }
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join("");
+
+      $("qMap").querySelectorAll(".q-dot").forEach(dot => {
+        dot.addEventListener("click", () => { state.idx = Number(dot.dataset.jump); renderQuestion(); });
+      });
+    }
+
+    function submitExam() {
+      clearInterval(state.timerId);
+      let correct = 0;
+      ALL_QUESTIONS.forEach(q => { if (state.answers[q.id] === q.ans) correct++; });
+      const total = ALL_QUESTIONS.length;
+      const pct = Math.round((correct / total) * 100);
+
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("resultsScreen").classList.remove("hidden");
+
+      $("scoreBig").textContent = `${correct} / ${total} (${pct}%)`;
+      $("scoreMsg").textContent = pct >= 90
+        ? "🏆 ممتاز! أداء رائع ومستوى متفوق — بارك الله فيك!"
+        : pct >= 75
+        ? "⭐ جيد جداً! راجع الأخطاء القليلة لتصل للدرجة النهائية."
+        : pct >= 55
+        ? "📘 بداية جيدة! راجع التعليلات بالأسفل وأعد المحاولة لتثبيت المعلومة."
+        : "💪 لا تتوقف! راجع الأسئلة وتعليلاتها جيداً ثم أعد الاختبار وستتحسن فوراً.";
+
+      // Auto-mark completed in platform localStorage
+      try {
+        const done = new Set(JSON.parse(localStorage.getItem("mm_done_items_v2") || "[]"));
+        done.add("Deen_Exam3_Unit3_Comprehensive_Sec1_Platform.html");
+        localStorage.setItem("mm_done_items_v2", JSON.stringify([...done]));
+      } catch (e) {}
+
+      renderReview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = ALL_QUESTIONS.filter(q => {
+        const a = state.answers[q.id];
+        if (state.revFilter === "correct") return a === q.ans;
+        if (state.revFilter === "wrong") return a !== q.ans;
+        return true;
+      });
+      if (!items.length) {
+        list.innerHTML = `<div class="card" style="text-align:center;font-weight:800;">🎉 لا توجد عناصر في هذا التبويب!</div>`;
+        return;
+      }
+      list.innerHTML = items.map(q => {
+        const a = state.answers[q.id];
+        const status = a === undefined ? "skip" : (a === q.ans ? "ok" : "no");
+        const statusLbl = status === "ok" ? "✅ صحيحة" : (status === "no" ? "❌ خاطئة" : "⚪ لم تُجب");
+        return `
+          <div class="rev-card ${status}">
+            <div class="q-badges">
+              <span class="badge badge-num">سؤال ${q.id}</span>
+              <span class="badge badge-branch">${q.branch}</span>
+              <span class="badge" style="margin-right:auto;">${statusLbl}</span>
+            </div>
+            <div class="rev-q">${q.q}</div>
+            ${a !== undefined ? `<div class="rev-line ${status}">إجابتك: (${LETTERS[a]}) ${q.options[a]}</div>` : `<div class="rev-line">لم تختر إجابة</div>`}
+            ${status !== "ok" ? `<div class="rev-line ok">الإجابة الصحيحة: (${LETTERS[q.ans]}) ${q.options[q.ans]}</div>` : ""}
+            <div class="rev-reason">💡 <strong>التعليل:</strong> ${q.reason}</div>
+          </div>`;
+      }).join("");
+    }
+
+    $("startBtn").addEventListener("click", startExam);
+    $("retryBtn").addEventListener("click", startExam);
+    $("prevBtn").addEventListener("click", () => { if (state.idx > 0) { state.idx--; renderQuestion(); } });
+    $("nextBtn").addEventListener("click", () => { if (state.idx < ALL_QUESTIONS.length - 1) { state.idx++; renderQuestion(); } });
+    $("finishBtn").addEventListener("click", submitExam);
+    $("topSubmitBtn").addEventListener("click", submitExam);
+    document.querySelectorAll(".f-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.revFilter = tab.dataset.f;
+        document.querySelectorAll(".f-tab").forEach(t => t.classList.toggle("active", t === tab));
+        renderReview();
+      });
+    });
+  </script>
+  <script data-goatcounter="https://mahmoudmatter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

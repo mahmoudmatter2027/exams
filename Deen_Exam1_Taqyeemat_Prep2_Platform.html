@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064E3B" />
+  <title>امتحان التقييمات الأسبوعية الشامل (الأسابيع ١–١٣) | الصف الثاني الإعدادي — منصة الأستاذ محمود مطر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #064E3B;
+      --primary-dark: #022C22;
+      --primary-mid: #0F766E;
+      --gold: #D4A137;
+      --gold-bright: #F0C45C;
+      --gold-soft: #FEF7E6;
+      --bg: #F2F7F5;
+      --card: #FFFFFF;
+      --card-alt: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #D6E4DF;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --ok-border: #86EFAC;
+      --no: #B91C1C;
+      --no-bg: #FEE2E2;
+      --no-border: #FCA5A5;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(6, 78, 59, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #071311;
+      --card: #0E1F1C;
+      --card-alt: #132925;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #1E3A34;
+      --gold-soft: rgba(212, 161, 55, 0.16);
+      --ok: #4ADE80;
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-border: rgba(74, 222, 128, 0.45);
+      --no: #F87171;
+      --no-bg: rgba(185, 28, 28, 0.22);
+      --no-border: rgba(248, 113, 113, 0.45);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Cairo", "Segoe UI", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, color 0.2s;
+    }
+    button, a { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 10px 14px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 14px rgba(2, 44, 34, 0.25);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .brand-title { font-size: 0.95rem; font-weight: 900; line-height: 1.25; }
+    .brand-sub { font-size: 0.72rem; color: #CCFBF1; font-weight: 600; }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .top-btn.home { background: #16A34A; border-color: rgba(134,239,172,0.55); }
+    .top-btn.submit { background: var(--gold); color: var(--primary-dark); border-color: var(--gold-bright); }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .pill.warn { background: #DC2626; border-color: #FCA5A5; }
+
+    .container {
+      max-width: 980px;
+      width: 100%;
+      margin: 18px auto 38px;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* Start Screen */
+    .start-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .kicker {
+      background: var(--gold-soft);
+      color: #92400E;
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+    [data-theme="dark"] .kicker { color: #FDE68A; }
+    .start-hero h1 { font-size: clamp(1.25rem, 3.6vw, 1.8rem); font-weight: 900; color: var(--text); line-height: 1.35; }
+    .start-hero p { font-size: 0.92rem; color: var(--muted); max-width: 640px; font-weight: 600; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin: 8px 0;
+    }
+    .meta-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .meta-box strong { display: block; font-size: 1.15rem; font-weight: 900; color: var(--primary-mid); }
+    [data-theme="dark"] .meta-box strong { color: #5EEAD4; }
+    .meta-box span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin: 6px 0 10px;
+    }
+    .mode-card {
+      text-align: right;
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .mode-card.active {
+      border-color: var(--primary-mid);
+      background: rgba(15, 118, 110, 0.08);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .mode-card strong { display: block; font-size: 0.95rem; font-weight: 900; color: var(--text); margin-bottom: 3px; }
+    .mode-card span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.15s, transform 0.12s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--primary-dark); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-lg { width: 100%; max-width: 360px; padding: 13px 24px; font-size: 1.02rem; }
+
+    /* Exam Progress & Question */
+    .prog-wrap { margin-bottom: 14px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+    .prog-track { height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-mid), var(--gold)); transition: width 0.25s; }
+
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+    .badge-num { background: var(--primary); color: #fff; }
+    .badge-branch { background: rgba(15, 118, 110, 0.14); color: var(--primary-mid); }
+    [data-theme="dark"] .badge-branch { color: #5EEAD4; }
+
+    .q-text { font-size: clamp(1.04rem, 2.5vw, 1.22rem); font-weight: 900; color: var(--text); line-height: 1.65; margin-bottom: 14px; }
+
+    .opts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary-mid); background: rgba(15,118,110,0.06); }
+    .opt-btn.selected { border-color: var(--primary-mid); background: rgba(15,118,110,0.12); box-shadow: 0 0 0 2px rgba(15,118,110,0.16); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-key { background: var(--primary-mid); border-color: var(--primary-mid); color: #fff; }
+    .opt-btn.correct .opt-key { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .opt-btn.wrong .opt-key { background: var(--no); border-color: var(--no); color: #fff; }
+
+    .instant-fb {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .instant-fb.ok { background: var(--ok-bg); border: 1.5px solid var(--ok-border); color: var(--text); }
+    .instant-fb.no { background: var(--no-bg); border: 1.5px solid var(--no-border); color: var(--text); }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Question Grid Navigator */
+    .q-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .q-dot.cur { border: 2px solid var(--gold); color: var(--text); }
+    .q-dot.ans { background: var(--primary-mid); border-color: var(--primary-mid); color: #fff; }
+    .q-dot.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .q-dot.no { background: var(--no); border-color: var(--no); color: #fff; }
+
+    /* Results & Review */
+    .score-box {
+      text-align: center;
+      padding: 22px 16px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-mid));
+      color: #fff;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .score-big { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 900; color: var(--gold-bright); line-height: 1.2; }
+    .score-msg { font-size: 1rem; font-weight: 800; margin-top: 6px; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .f-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .f-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .rev-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-right: 5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .rev-card.ok { border-right-color: var(--ok); }
+    .rev-card.no { border-right-color: var(--no); }
+    .rev-card.skip { border-right-color: var(--gold); }
+    .rev-q { font-size: 0.96rem; font-weight: 900; margin: 6px 0 8px; }
+    .rev-line { font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
+    .rev-line.ok { color: var(--ok); }
+    .rev-line.no { color: var(--no); }
+    .rev-reason {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .footer {
+      background: var(--primary-dark);
+      color: #CBD5E1;
+      border-top: 3px solid var(--gold);
+      padding: 14px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: auto;
+    }
+    .footer strong { color: var(--gold-bright); }
+
+    @media (max-width: 640px) {
+      .meta-grid { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .card { padding: 15px; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">🕌 تربية إسلامية</span>
+        <div>
+          <div class="brand-title">امتحان التقييمات الأسبوعية الشامل (الأسابيع ١–١٣)</div>
+          <div class="brand-sub">الصف الثاني الإعدادي • منصة الأستاذ محمود مطر التعليمية</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="answeredPill" class="pill hidden">0 / 40</span>
+        <span id="timerPill" class="pill hidden">⏱️ 30:00</span>
+        <button id="topSubmitBtn" type="button" class="top-btn submit hidden">إنهاء وتصحيح</button>
+        <button id="themeBtn" type="button" class="top-btn" aria-label="الوضع الليلي">🌙</button>
+        <a class="top-btn home" href="index.html#prep2">🏠 العودة للمنصة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card start-hero">
+      <span class="kicker">🕌 التربية الدينية الإسلامية • الصف الثاني الإعدادي</span>
+      <h1>امتحان التقييمات الأسبوعية الشامل (الأسابيع ١–١٣)</h1>
+      <p>اختبار تفاعلي شامل يغطي جميع تقييمات الفصل الدراسي الأول في التربية الدينية الإسلامية (سورتا المنافقون والجمعة، العقيدة، التجويد، العبادات، السير، والأخلاق)</p>
+
+      <div class="meta-grid">
+        <div class="meta-box"><strong>40 سؤالاً</strong><span>اختيار من متعدد</span></div>
+        <div class="meta-box"><strong>متوازن 100%</strong><span>أ • ب • ج • د</span></div>
+        <div class="meta-box"><strong>تعليل فوري</strong><span>لكل سؤال</span></div>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card active" data-mode="study">
+          <strong>⚡ وضع التدريب والمذاكرة</strong>
+          <span>تصحيح فوري وتعليل وتغذية راجعة بعد كل سؤال مباشرة.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam">
+          <strong>⏱️ وضع الامتحان الرسمي</strong>
+          <span>محاكاة لامتحان نصف العام بمؤقت 30 دقيقة وتقرير نهائي مفصل.</span>
+        </button>
+      </div>
+
+      <button type="button" id="startBtn" class="btn btn-primary btn-lg">ابدأ الاختبار الآن ←</button>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section id="examScreen" class="hidden">
+      <div class="prog-wrap">
+        <div class="prog-meta">
+          <span id="progLabel">السؤال 1 من 40</span>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="q-badges">
+          <span id="qNumBadge" class="badge badge-num">سؤال 1</span>
+          <span id="qBranchBadge" class="badge badge-branch">—</span>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="optsWrap" class="opts"></div>
+        <div id="instantFb" class="instant-fb hidden"></div>
+
+        <div class="nav-row">
+          <button type="button" id="prevBtn" class="btn btn-outline">→ السابق</button>
+          <button type="button" id="finishBtn" class="btn btn-gold">إنهاء وعرض النتيجة ✓</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">التالي ←</button>
+        </div>
+
+        <div id="qMap" class="q-map" aria-label="خريطة الأسئلة"></div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="hidden">
+      <div class="score-box">
+        <div>النتيجة النهائية — امتحان التقييمات الأسبوعية الشامل (الأسابيع ١–١٣)</div>
+        <div id="scoreBig" class="score-big">0 / 40</div>
+        <div id="scoreMsg" class="score-msg"></div>
+        <div style="margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="retryBtn" class="btn btn-gold">🔄 إعادة الاختبار</button>
+          <a class="btn btn-outline" style="background:#fff;color:#064E3B;" href="index.html#prep2">🏠 العودة للمنصة</a>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="f-tab active" data-f="all">الكل (40)</button>
+        <button type="button" class="f-tab" data-f="wrong">الأخطاء والمتروك فقط</button>
+        <button type="button" class="f-tab" data-f="correct">الإجابات الصحيحة</button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • التربية الدينية الإسلامية • الصف الثاني الإعدادي • واتساب: 01224418718
+  </footer>
+
+  <script>
+    const ALL_QUESTIONS = [
+  {
+    "id": 1,
+    "branch": "تقييم الأسبوع ١",
+    "q": "اسم الله تعالى (الغني) هو الخالق البارئ المدبر الذي لا يحتاج إلى:",
+    "options": [
+      "الملائكة المقربين فقط",
+      "أغنياء الناس فقط",
+      "شيء من خلقه أبدًا",
+      "الأنبياء والرسل فقط"
+    ],
+    "ans": 2,
+    "reason": "اسم الله الغني دال على الكمال المطلق، فالله لا يحتاج إلى شيء بينما كل الخلق في حاجة دائمة إليه."
+  },
+  {
+    "id": 2,
+    "branch": "تقييم الأسبوع ١",
+    "q": "ورد اسم الله تعالى (الغني) في دعاء النبي ﷺ عند طلب:",
+    "options": [
+      "الشفاء من الأمراض",
+      "النصر في الغزوات",
+      "البركة في التجارة",
+      "الغيث ونزول المطر"
+    ],
+    "ans": 3,
+    "reason": "قال النبي ﷺ في الاستسقاء: «اللهم أنت الله لا إله إلا أنت الغني ونحن الفقراء، أنزل علينا الغيث»."
+  },
+  {
+    "id": 3,
+    "branch": "تقييم الأسبوع ١",
+    "q": "نزلت سورة (المنافقون) في أحداث غزوة:",
+    "options": [
+      "بدر الكبرى",
+      "الأحزاب والخندق",
+      "أحد الثانية",
+      "بني المصطلق"
+    ],
+    "ans": 3,
+    "reason": "نزلت سورة المنافقون عقب غزوة بني المصطلق حين أراد عبد الله بن أبي بن سلول إثارة الفتنة."
+  },
+  {
+    "id": 4,
+    "branch": "تقييم الأسبوع ١",
+    "q": "أكمل قوله تعالى في سورة فاطر: ﴿يَا أَيُّهَا النَّاسُ أَنتُمُ ...... إِلَى اللَّهِ وَاللَّهُ هُوَ ...... الْحَمِيدُ﴾:",
+    "options": [
+      "الْفُقَرَاءُ — الْغَنِيُّ",
+      "الْمُحْتَاجُونَ — الْكَرِيمُ",
+      "الْعِبَادُ — الْعَزِيزُ",
+      "الضُّعَفَاءُ — الْقَوِيُّ"
+    ],
+    "ans": 0,
+    "reason": "قال تعالى: ﴿يَا أَيُّهَا النَّاسُ أَنتُمُ الْفُقَرَاءُ إِلَى اللَّهِ ۖ وَاللَّهُ هُوَ الْغَنِيُّ الْحَمِيدُ﴾ [فاطر: 15]."
+  },
+  {
+    "id": 5,
+    "branch": "تقييم الأسبوع ٢",
+    "q": "المعنى الصحيح لقوله تعالى ﴿فَصَدُّوا عَن سَبِيلِ اللَّهِ﴾ في سورة المنافقون هو:",
+    "options": [
+      "توقفوا عن أداء الصلاة فقط",
+      "منعوا غيرهم عن طريق الحق",
+      "أعرضوا عن الإيمان وحدهم",
+      "أقبلوا على الطاعة الظاهرة"
+    ],
+    "ans": 1,
+    "reason": "«فصدوا» تعني صدّوا ومنعوا أنفسهم وغيرهم عن سبيل الله وطريق الحق."
+  },
+  {
+    "id": 6,
+    "branch": "تقييم الأسبوع ٢",
+    "q": "تُفخَّم اللام في لفظ الجلالة (الله) إذا جاء قبلها حرف:",
+    "options": [
+      "ساكن بعد كسرة",
+      "مفتوح أو مضموم",
+      "مكسور كسرًا أصليًا",
+      "مكسور كسرًا عارضًا"
+    ],
+    "ans": 1,
+    "reason": "تُفخَّم لام لفظ الجلالة بعد الفتح أو الضم مثل (رسولُ الله)، وترقَّق بعد الكسر مثل (بسمِ الله)."
+  },
+  {
+    "id": 7,
+    "branch": "تقييم الأسبوع ٢",
+    "q": "حكم الألف المدية من حيث التفخيم والترقيق في علم التجويد أنها:",
+    "options": [
+      "مرققة دائمًا في كل المواضع",
+      "مفخمة دائمًا في كل الكلمات",
+      "تتبع ما قبلها تفخيمًا وترقيقًا",
+      "تتبع الحرف الذي يأتي بعدها"
+    ],
+    "ans": 2,
+    "reason": "الألف المدية تتبع ما قبلها، فتفخم بعد المفخم مثل (القارعة) وترقق بعد المرقق مثل (الحاقة)."
+  },
+  {
+    "id": 8,
+    "branch": "تقييم الأسبوع ٢",
+    "q": "حكم الراء الساكنة المسبوقة بكسر أصلي وليس بعدها حرف استعلاء هو:",
+    "options": [
+      "الترقيق",
+      "التفخيم الواجب",
+      "الإقلاب بغنة",
+      "الإدغام الكامل"
+    ],
+    "ans": 0,
+    "reason": "ترقَّق الراء إذا كانت مكسورة أو ساكنة وما قبلها مكسور مثل (يصبرْ)."
+  },
+  {
+    "id": 9,
+    "branch": "تقييم الأسبوع ٣",
+    "q": "مدة نية الإقامة في السفر التي يستمر معها قصر الصلاة الرباعية عند جمهور الفقهاء (وفق المنهج):",
+    "options": [
+      "أسبوعان كاملان",
+      "ثلاثة أيام فأقل",
+      "عشرة أيام فأقل",
+      "خمسة أيام فأقل"
+    ],
+    "ans": 1,
+    "reason": "وفق المنهج المقرر، يُشترط لقصر الصلاة ألا تزيد نية الإقامة على ثلاثة أيام مع مسافة 81 كم فأكثر."
+  },
+  {
+    "id": 10,
+    "branch": "تقييم الأسبوع ٣",
+    "q": "يجمع الحاج صلاتَي الظهر والعصر جمع تقديم يوم عرفة في مسجد:",
+    "options": [
+      "المزدلفة",
+      "قباء",
+      "الخيف",
+      "نمرة"
+    ],
+    "ans": 3,
+    "reason": "يجمع الحاج الظهر والعصر جمع تقديم في مسجد نمرة بعرفة، والمغرب والعشاء جمع تأخير بمزدلفة."
+  },
+  {
+    "id": 11,
+    "branch": "تقييم الأسبوع ٣",
+    "q": "عدد حروف التفخيم الدائم المجموعة في عبارة (خُصَّ ضَغْطٍ قِظْ) هو:",
+    "options": [
+      "ثمانية أحرف",
+      "ستة أحرف",
+      "سبعة أحرف",
+      "خمسة أحرف"
+    ],
+    "ans": 2,
+    "reason": "حروف التفخيم الدائم (الاستعلاء) سبعة أحرف: (خ، ص، ض، غ، ط، ق، ظ) مجموعة في «خص ضغط قظ»."
+  },
+  {
+    "id": 12,
+    "branch": "تقييم الأسبوع ٣",
+    "q": "من عجز عن أداء الصلاة قائمًا بسبب مرض يشق معه القيام:",
+    "options": [
+      "يصلي جالسًا أو مضطجعًا ولا تسقط",
+      "يكتفي بالذكر والاستغفار بدلاً منها",
+      "يؤخرها جميعًا لآخر الشهر الهجري",
+      "تسقط عنه الصلاة حتى يشفى تمامًا"
+    ],
+    "ans": 0,
+    "reason": "لا تسقط الصلاة عن المريض، بل أباح الإسلام له أن يصلي جالسًا فإن لم يستطع فعلى جنب (مضطجعًا)."
+  },
+  {
+    "id": 13,
+    "branch": "تقييم الأسبوع ٤",
+    "q": "أسّست وثيقة المدينة مبدأ المواطنة والتعايش بين سكان المدينة على أساس:",
+    "options": [
+      "التعاقد والعدل وتقاسم الحقوق",
+      "النسب القبلي والمكانة الأسرية",
+      "القرابة والانتماء لقبيلة واحدة",
+      "الثروة المالية والتجارة فقط"
+    ],
+    "ans": 0,
+    "reason": "قامت وثيقة المدينة على التعاقد والمواطنة والمساواة في الحقوق والواجبات وحماية المدينة."
+  },
+  {
+    "id": 14,
+    "branch": "تقييم الأسبوع ٤",
+    "q": "شهدت السيدة فاطمة الزهراء رضي الله عنها في طفولتها حصار قريش للمسلمين في:",
+    "options": [
+      "مدينة الطائف",
+      "حصون خيبر",
+      "وادي حنين",
+      "شِعب أبي طالب"
+    ],
+    "ans": 3,
+    "reason": "شهدت السيدة فاطمة حصار المسلمين في شعب أبي طالب وتعلمت الصبر والثبات."
+  },
+  {
+    "id": 15,
+    "branch": "تقييم الأسبوع ٤",
+    "q": "جعل النبي ﷺ فداء بعض أسرى غزوة بدر الذين يجيدون القراءة والكتابة:",
+    "options": [
+      "بناء البيوت والأسواق بالمدينة",
+      "تعليم المسلمين القراءة والكتابة",
+      "إبعادهم الفوري خارج الجزيرة",
+      "دفع أموال طائلة من الذهب فقط"
+    ],
+    "ans": 1,
+    "reason": "تشجيعًا للعلم جعل النبي ﷺ فداء بعض أسرى بدر تعليم عشرة من أبناء المسلمين القراءة والكتابة."
+  },
+  {
+    "id": 16,
+    "branch": "تقييم الأسبوع ٤",
+    "q": "أبناء السيدة فاطمة الزهراء رضي الله عنها الأربعة هم:",
+    "options": [
+      "الحسن وسعد وفاطمة وأم كلثوم",
+      "الحسن والحسين وعبد الله وزينب",
+      "الحسن والحسين وزينب وأم كلثوم",
+      "الحسين وعبد الرحمن وزينب ورقية"
+    ],
+    "ans": 2,
+    "reason": "أنجبت السيدة فاطمة من علي بن أبي طالب: الحسن والحسين وزينب وأم كلثوم رضي الله عنهم."
+  },
+  {
+    "id": 17,
+    "branch": "تقييم الأسبوع ٥",
+    "q": "لحقت السيدة فاطمة الزهراء رضي الله عنها بأبيها النبي ﷺ بعد وفاته بـ:",
+    "options": [
+      "ثلاث سنوات في السنة ١٤ هـ",
+      "شهور قليلة في السنة ١١ هـ",
+      "خمس سنوات في السنة ١٦ هـ",
+      "سنة كاملة في السنة ١٢ هـ"
+    ],
+    "ans": 1,
+    "reason": "توفيت السيدة فاطمة بعد أبيها بستة أشهر (شهور قليلة) في السنة الحادية عشرة للهجرة."
+  },
+  {
+    "id": 18,
+    "branch": "تقييم الأسبوع ٥",
+    "q": "من الأمراض الباطنة التي يطهر المسلم قلبه منها بتهذيب النفس:",
+    "options": [
+      "الزهد والقناعة",
+      "الصبر واليقين",
+      "الحسد والكبر",
+      "الحلم والحياء"
+    ],
+    "ans": 2,
+    "reason": "تهذيب النفس هو تطهير القلب من الأمراض الباطنة كالحسد والكبر والحقد والغضب."
+  },
+  {
+    "id": 19,
+    "branch": "تقييم الأسبوع ٥",
+    "q": "أثر تهذيب النفوس والارتقاء بالأخلاق على المجتمع المسلم هو:",
+    "options": [
+      "كثرة الخصومات والانقسامات",
+      "العزلة والابتعاد عن الناس",
+      "زرع المحبة وتقليل النزاعات",
+      "تفكك الروابط الأسرية"
+    ],
+    "ans": 2,
+    "reason": "تهذيب النفوس ينشر المودة والمحبة ويقوي العلاقات ويحد من النزاعات."
+  },
+  {
+    "id": 20,
+    "branch": "تقييم الأسبوع ٧",
+    "q": "المعنى الصحيح لكلمة ﴿أَسْفَارًا﴾ في قوله تعالى ﴿كَمَثَلِ الْحِمَارِ يَحْمِلُ أَسْفَارًا﴾:",
+    "options": [
+      "أموالاً كثيرة من الذهب",
+      "أمتعة ثقيلة للتجارة فقط",
+      "رحلات طويلة في الصحراء",
+      "كتبًا ثقيلة لا ينتفع بها"
+    ],
+    "ans": 3,
+    "reason": "«أسفارًا» جمع سِفر وهو الكتاب الكبير؛ شُبّه من عُلم التوراة ولم يعمل بها بالحمار يحمل كتبًا لا يفهمها."
+  },
+  {
+    "id": 21,
+    "branch": "تقييم الأسبوع ٧",
+    "q": "المقصود بلفظ ﴿الْأُمِّيِّينَ﴾ في قوله تعالى ﴿هُوَ الَّذِي بَعَثَ فِي الْأُمِّيِّينَ رَسُولًا مِّنْهُمْ﴾:",
+    "options": [
+      "العرب الذين لم يسبق لهم كتاب سماوي",
+      "المنافقون الذين سكنوا المدينة",
+      "قبائل الفرس والروم في الشام",
+      "أهل الكتاب من اليهود والنصارى"
+    ],
+    "ans": 0,
+    "reason": "الأميون هم العرب الذين لم يكن عندهم كتاب سماوي قبل نزول القرآن الكريم."
+  },
+  {
+    "id": 22,
+    "branch": "تقييم الأسبوع ٧",
+    "q": "من أسماء الله الحسنى الواردة في الآية الأولى من سورة الجمعة:",
+    "options": [
+      "الرحيم والغفور والتواب والودود",
+      "الرزاق والوهاب والفتاح والعليم",
+      "السميع والبصير والخبير واللطيف",
+      "الملك والقدوس والعزيز والحكيم"
+    ],
+    "ans": 3,
+    "reason": "افتتحت سورة الجمعة بقوله تعالى: ﴿يُسَبِّحُ لِلَّهِ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ الْمَلِكِ الْقُدُّوسِ الْعَزِيزِ الْحَكِيمِ﴾."
+  },
+  {
+    "id": 23,
+    "branch": "تقييم الأسبوع ٨",
+    "q": "حكم النون الساكنة في قوله تعالى ﴿مَنْ آمَنَ﴾ هو:",
+    "options": [
+      "إدغام بغنة",
+      "إظهار حلقي",
+      "إقلاب إلى ميم",
+      "إخفاء حقيقي"
+    ],
+    "ans": 1,
+    "reason": "وقع بعد النون الساكنة حرف الهمزة وهو من حروف الإظهار الحلقي الستة (ء، هـ، ع، ح، غ، خ)."
+  },
+  {
+    "id": 24,
+    "branch": "تقييم الأسبوع ٨",
+    "q": "حكم النون الساكنة في قوله تعالى ﴿مِن رَّبِّكُمْ﴾ هو:",
+    "options": [
+      "إدغام بغير غنة",
+      "إظهار حلقي واضح",
+      "إخفاء حقيقي بغنة",
+      "إدغام بغنة كاملة"
+    ],
+    "ans": 0,
+    "reason": "جاء بعد النون الساكنة حرف الراء، والإدغام بغير غنة يكون في حرفي (اللام والراء)."
+  },
+  {
+    "id": 25,
+    "branch": "تقييم الأسبوع ٨",
+    "q": "عدد أحكام النون الساكنة والتنوين في علم التجويد هو:",
+    "options": [
+      "ستة أحكام",
+      "خمسة أحكام",
+      "ثلاثة أحكام",
+      "أربعة أحكام"
+    ],
+    "ans": 3,
+    "reason": "أحكام النون الساكنة والتنوين أربعة: الإظهار الحلقي، والإدغام، والإقلاب، والإخفاء."
+  },
+  {
+    "id": 26,
+    "branch": "تقييم الأسبوع ٨",
+    "q": "إذا اجتمعت النون الساكنة وحرف الإدغام في كلمة واحدة (مثل: دُنْيا، صِنْوان) فإن الحكم:",
+    "options": [
+      "يُطبق الإقلاب إلى ميم مخفاة",
+      "يُطبق الإخفاء بغير غنة",
+      "لا يُطبق الإدغام بل يُظهر الحرف",
+      "يُطبق الإدغام بغنة وجوبًا"
+    ],
+    "ans": 2,
+    "reason": "يُشترط للإدغام أن يكون في كلمتين؛ فإذا اجتمعا في كلمة واحدة وجب الإظهار المطلق."
+  },
+  {
+    "id": 27,
+    "branch": "تقييم الأسبوع ٩",
+    "q": "الحكمة الأساسية من مشروعية صلاة الكسوف والخسوف هي:",
+    "options": [
+      "إشعار المؤمن بعظمة الله ودعوته للتوبة",
+      "شكر الله على انتهاء شهر رمضان",
+      "الاختيار بين أمرين من أمور الدنيا",
+      "طلب نزول المطر عند اشتداد الجدب"
+    ],
+    "ans": 0,
+    "reason": "صلاة الكسوف والخسوف تذكّر العباد بعظمة الله وقدرته وتدعوهم للتوبة والرجوع إليه."
+  },
+  {
+    "id": 28,
+    "branch": "تقييم الأسبوع ٩",
+    "q": "تؤدى صلاة الاستخارة في الإسلام بغرض:",
+    "options": [
+      "التوبة عند حدوث كسوف الشمس",
+      "طلب التوفيق والاختيار بين أمرين",
+      "قيام ليالي شهر رمضان المبارك",
+      "طلب الغيث عند تأخر المطر"
+    ],
+    "ans": 1,
+    "reason": "يصلي المسلم صلاة الاستخارة ركعتين ثم يدعو الله ليوفقه لخير الأمرين في الأمور المباحة."
+  },
+  {
+    "id": 29,
+    "branch": "تقييم الأسبوع ٩",
+    "q": "معنى كلمة (حَجِيجُهُ) في قوله ﷺ «أَلَا مَنْ ظَلَمَ مُعَاهِدًا... فَأَنَا حَجِيجُهُ يَوْمَ الْقِيَامَةِ»:",
+    "options": [
+      "شفيعه عند الحساب والجزاء",
+      "خصمه والمدافع عن المظلوم ضده",
+      "صاحبه ورفيقه في الجنة",
+      "معلمه ومرشده في الدنيا"
+    ],
+    "ans": 1,
+    "reason": "«حجيجه» أي خصمه المحاجّ له والمطالب بحق المعاهَد المظلوم يوم القيامة."
+  },
+  {
+    "id": 30,
+    "branch": "تقييم الأسبوع ١٠",
+    "q": "أكمل قول عمر بن الخطاب رضي الله عنه: «لولا نجد عند أحد علمًا وجدناه عند ......»:",
+    "options": [
+      "السيدة سودة رضي الله عنها",
+      "السيدة أم سلمة رضي الله عنها",
+      "السيدة حفصة رضي الله عنها",
+      "السيدة عائشة رضي الله عنها"
+    ],
+    "ans": 3,
+    "reason": "يدل قول عمر رضي الله عنه على سعة علم أم المؤمنين عائشة وفقهها؛ فقد روت 2210 أحاديث."
+  },
+  {
+    "id": 31,
+    "branch": "تقييم الأسبوع ١٠",
+    "q": "معنى (انْتَقَصَهُ) في حديث النهي عن ظلم المعاهدين من أهل الكتاب:",
+    "options": [
+      "أكرمه عند زيارته للمدينة",
+      "أعانه على عمله وتجارته",
+      "قلّل من حقوقه أو عابه",
+      "زاد في حقوقه وعطائه"
+    ],
+    "ans": 2,
+    "reason": "«انتقصه» أي قلّل من حقه أو انتقص من كرامته؛ وهو محرم في الإسلام."
+  },
+  {
+    "id": 32,
+    "branch": "تقييم الأسبوع ١٠",
+    "q": "اتخذ النبي ﷺ موقفًا حازمًا وحاسب يهود بني قريظة بعد غزوة الأحزاب بسبب:",
+    "options": [
+      "خيانتهم للعهد ومظاهرتهم للأحزاب",
+      "امتناعهم عن السفر إلى الشام",
+      "رفضهم التجارة مع أهل المدينة",
+      "خلافهم المالي مع أهل مكة"
+    ],
+    "ans": 0,
+    "reason": "كان العايش السلمي مكفولاً بميثاق المدينة، لكن بني قريظة نقضوا العهد وتحالفوا مع العدو في الأحزاب."
+  },
+  {
+    "id": 33,
+    "branch": "تقييم الأسبوع ١١",
+    "q": "تُؤدّى صلاة التراويح في شهر رمضان المبارك:",
+    "options": [
+      "بعد صلاة العشاء فرادى أو جماعة",
+      "قبل صلاة المغرب في فضاء مفتوح",
+      "قبل صلاة العشاء في المسجد فقط",
+      "بعد صلاة الفجر ركعتين فقط"
+    ],
+    "ans": 0,
+    "reason": "تؤدى صلاة التراويح في ليالي رمضان بعد العشاء، وعدد ركعاتها من 8 إلى 20 ركعة."
+  },
+  {
+    "id": 34,
+    "branch": "تقييم الأسبوع ١١",
+    "q": "من الحروف التي تُدغم فيها النون الساكنة أو التنوين بغنة:",
+    "options": [
+      "الحاء",
+      "اللام",
+      "الميم",
+      "الراء"
+    ],
+    "ans": 2,
+    "reason": "حروف الإدغام بغنة أربعة مجموعة في كلمة (ينمو): الياء، النون، الميم، الواو."
+  },
+  {
+    "id": 35,
+    "branch": "تقييم الأسبوع ١١",
+    "q": "من ثمرات الإيمان بالقضاء والقدر في نفس المؤمن:",
+    "options": [
+      "الطمأنينة والسكينة والثبات",
+      "اليأس والقلق الدائم من الغد",
+      "السخط والتذمر عند الشدة",
+      "الكسل والتواكل وترك السعي"
+    ],
+    "ans": 0,
+    "reason": "الإيمان بالقدر يورث الطمأنينة والرضا مع الأخذ بالأسباب والتوكل على الله."
+  },
+  {
+    "id": 36,
+    "branch": "تقييم الأسبوع ١٢",
+    "q": "حكم النون الساكنة في قوله تعالى ﴿فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ﴾ هو:",
+    "options": [
+      "إقلاب إلى ميم",
+      "إدغام بغنة",
+      "إدغام بغير غنة",
+      "إظهار حلقي"
+    ],
+    "ans": 1,
+    "reason": "جاء بعد النون الساكنة حرف الياء، وهو من حروف الإدغام بغنة (ينمو)."
+  },
+  {
+    "id": 37,
+    "branch": "تقييم الأسبوع ١٢",
+    "q": "عندما هاجر النبي ﷺ إلى المدينة المنورة وأقام ركائز المجتمع أصبحت للمسلمين:",
+    "options": [
+      "عزلة تامة عن سائر القبائل",
+      "تجارة محصورة في سوق واحدة",
+      "قوة عسكرية دون نظام اجتماعي",
+      "دولة مستقرة قائمة على العدل"
+    ],
+    "ans": 3,
+    "reason": "شكلت الهجرة منعطفًا حاسمًا لبناء دولة إسلامية مستقرة قائمة على الإيمان والعلم والعدل."
+  },
+  {
+    "id": 38,
+    "branch": "تقييم الأسبوع ١٣",
+    "q": "المعنى الصحيح لقوله تعالى ﴿ثُمَّ اسْتَقَامُوا﴾ في سورة فصلت هو:",
+    "options": [
+      "قاموا للصلاة في المسجد فقط",
+      "تمسكوا بالحق وتجنبوا الباطل",
+      "أحسنوا إلى أقاربهم وحدهم",
+      "أقاموا في بلادهم دون سفر"
+    ],
+    "ans": 1,
+    "reason": "الاستقامة هي التمسك بعقيدة التوحيد والعمل بالحق وتجنب الباطل في كل شؤون الحياة."
+  },
+  {
+    "id": 39,
+    "branch": "تقييم الأسبوع ١٣",
+    "q": "عدد الصحابة الذين بقوا مع النبي ﷺ في المسجد حين قدمت القافلة في سبب نزول سورة الجمعة:",
+    "options": [
+      "عشرون رجلاً",
+      "ثلاثة عشر رجلاً",
+      "أربعون رجلاً",
+      "اثنا عشر رجلاً"
+    ],
+    "ans": 3,
+    "reason": "لما قدمت قافلة الطعام انفضّ الناس إليها ولم يبق مع النبي ﷺ في المسجد إلا اثنا عشر رجلاً."
+  },
+  {
+    "id": 40,
+    "branch": "تقييم الأسبوع ١٣",
+    "q": "المعنى الصحيح لقوله تعالى ﴿انفَضُّوا إِلَيْهَا﴾ في سورة الجمعة هو:",
+    "options": [
+      "تجمعوا وتحلقوا حول المنبر",
+      "تركوا تجارتهم وأقبلوا للذكر",
+      "تفرقوا وذهبوا إليها بسرعة",
+      "سكتوا وأنصتوا للخطبة بخشوع"
+    ],
+    "ans": 2,
+    "reason": "«انفضوا إليها» أي تفرقوا من حول الخطبة وذهبوا مسرعين إلى القافلة والتجارة."
+  }
+];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const state = {
+      mode: "study",
+      idx: 0,
+      answers: {},
+      timerId: null,
+      secondsLeft: 30 * 60,
+      revFilter: "all"
+    };
+    const $ = (id) => document.getElementById(id);
+
+    // Theme
+    (function initTheme() {
+      try {
+        const t = localStorage.getItem("mm_theme_v2");
+        if (t === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          $("themeBtn").textContent = "☀️";
+        }
+      } catch (e) {}
+    })();
+    $("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      $("themeBtn").textContent = cur === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem("mm_theme_v2", cur); } catch (e) {}
+    });
+
+    document.querySelectorAll(".mode-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-card").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    function startExam() {
+      state.idx = 0;
+      state.answers = {};
+      state.secondsLeft = 30 * 60;
+      clearInterval(state.timerId);
+
+      $("startScreen").classList.add("hidden");
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("answeredPill").classList.remove("hidden");
+      $("topSubmitBtn").classList.remove("hidden");
+
+      if (state.mode === "exam") {
+        $("timerPill").classList.remove("hidden");
+        updateTimerUI();
+        state.timerId = setInterval(() => {
+          state.secondsLeft--;
+          updateTimerUI();
+          if (state.secondsLeft <= 0) submitExam();
+        }, 1000);
+      } else {
+        $("timerPill").classList.add("hidden");
+      }
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.max(0, Math.floor(state.secondsLeft / 60))).padStart(2, "0");
+      const s = String(Math.max(0, state.secondsLeft % 60)).padStart(2, "0");
+      $("timerPill").textContent = `⏱️ ${m}:${s}`;
+      $("timerPill").classList.toggle("warn", state.secondsLeft <= 180);
+    }
+
+    function renderQuestion() {
+      const q = ALL_QUESTIONS[state.idx];
+      const total = ALL_QUESTIONS.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      $("answeredPill").textContent = `${answeredCount} / ${total}`;
+      $("progLabel").textContent = `السؤال ${state.idx + 1} من ${total}`;
+      $("progPct").textContent = `${pct}%`;
+      $("progFill").style.width = `${pct}%`;
+
+      $("qNumBadge").textContent = `سؤال ${state.idx + 1}`;
+      $("qBranchBadge").textContent = q.branch;
+      $("qText").textContent = q.q;
+
+      const chosen = state.answers[q.id];
+      const showStudyResult = state.mode === "study" && chosen !== undefined;
+
+      $("optsWrap").innerHTML = q.options.map((opt, oIdx) => {
+        let cls = "opt-btn";
+        if (showStudyResult) {
+          if (oIdx === q.ans) cls += " correct";
+          else if (oIdx === chosen) cls += " wrong";
+        } else if (oIdx === chosen) {
+          cls += " selected";
+        }
+        return `
+          <button type="button" class="${cls}" data-opt="${oIdx}">
+            <span class="opt-key">${LETTERS[oIdx]}</span>
+            <span>${opt}</span>
+          </button>`;
+      }).join("");
+
+      $("optsWrap").querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.opt);
+          if (state.mode === "study" && state.answers[q.id] !== undefined) return;
+          state.answers[q.id] = picked;
+          renderQuestion();
+        });
+      });
+
+      const fb = $("instantFb");
+      if (showStudyResult) {
+        const isOk = chosen === q.ans;
+        fb.className = "instant-fb " + (isOk ? "ok" : "no");
+        fb.innerHTML = isOk
+          ? `✅ <strong>إجابة صحيحة!</strong> — ${q.reason}`
+          : `❌ <strong>الإجابة الصحيحة: (${LETTERS[q.ans]}) ${q.options[q.ans]}</strong> — ${q.reason}`;
+      } else {
+        fb.className = "instant-fb hidden";
+      }
+
+      $("prevBtn").disabled = state.idx === 0;
+      $("nextBtn").disabled = state.idx === total - 1;
+
+      $("qMap").innerHTML = ALL_QUESTIONS.map((item, i) => {
+        let cls = "q-dot";
+        if (i === state.idx) cls += " cur";
+        const a = state.answers[item.id];
+        if (a !== undefined) {
+          if (state.mode === "study") cls += (a === item.ans ? " ok" : " no");
+          else cls += " ans";
+        }
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join("");
+
+      $("qMap").querySelectorAll(".q-dot").forEach(dot => {
+        dot.addEventListener("click", () => { state.idx = Number(dot.dataset.jump); renderQuestion(); });
+      });
+    }
+
+    function submitExam() {
+      clearInterval(state.timerId);
+      let correct = 0;
+      ALL_QUESTIONS.forEach(q => { if (state.answers[q.id] === q.ans) correct++; });
+      const total = ALL_QUESTIONS.length;
+      const pct = Math.round((correct / total) * 100);
+
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("resultsScreen").classList.remove("hidden");
+
+      $("scoreBig").textContent = `${correct} / ${total} (${pct}%)`;
+      $("scoreMsg").textContent = pct >= 90
+        ? "🏆 ممتاز! أداء رائع ومستوى متفوق — بارك الله فيك!"
+        : pct >= 75
+        ? "⭐ جيد جداً! راجع الأخطاء القليلة لتصل للدرجة النهائية."
+        : pct >= 55
+        ? "📘 بداية جيدة! راجع التعليلات بالأسفل وأعد المحاولة لتثبيت المعلومة."
+        : "💪 لا تتوقف! راجع الأسئلة وتعليلاتها جيداً ثم أعد الاختبار وستتحسن فوراً.";
+
+      // Auto-mark completed in platform localStorage
+      try {
+        const done = new Set(JSON.parse(localStorage.getItem("mm_done_items_v2") || "[]"));
+        done.add("Deen_Exam1_Taqyeemat_Prep2_Platform.html");
+        localStorage.setItem("mm_done_items_v2", JSON.stringify([...done]));
+      } catch (e) {}
+
+      renderReview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = ALL_QUESTIONS.filter(q => {
+        const a = state.answers[q.id];
+        if (state.revFilter === "correct") return a === q.ans;
+        if (state.revFilter === "wrong") return a !== q.ans;
+        return true;
+      });
+      if (!items.length) {
+        list.innerHTML = `<div class="card" style="text-align:center;font-weight:800;">🎉 لا توجد عناصر في هذا التبويب!</div>`;
+        return;
+      }
+      list.innerHTML = items.map(q => {
+        const a = state.answers[q.id];
+        const status = a === undefined ? "skip" : (a === q.ans ? "ok" : "no");
+        const statusLbl = status === "ok" ? "✅ صحيحة" : (status === "no" ? "❌ خاطئة" : "⚪ لم تُجب");
+        return `
+          <div class="rev-card ${status}">
+            <div class="q-badges">
+              <span class="badge badge-num">سؤال ${q.id}</span>
+              <span class="badge badge-branch">${q.branch}</span>
+              <span class="badge" style="margin-right:auto;">${statusLbl}</span>
+            </div>
+            <div class="rev-q">${q.q}</div>
+            ${a !== undefined ? `<div class="rev-line ${status}">إجابتك: (${LETTERS[a]}) ${q.options[a]}</div>` : `<div class="rev-line">لم تختر إجابة</div>`}
+            ${status !== "ok" ? `<div class="rev-line ok">الإجابة الصحيحة: (${LETTERS[q.ans]}) ${q.options[q.ans]}</div>` : ""}
+            <div class="rev-reason">💡 <strong>التعليل:</strong> ${q.reason}</div>
+          </div>`;
+      }).join("");
+    }
+
+    $("startBtn").addEventListener("click", startExam);
+    $("retryBtn").addEventListener("click", startExam);
+    $("prevBtn").addEventListener("click", () => { if (state.idx > 0) { state.idx--; renderQuestion(); } });
+    $("nextBtn").addEventListener("click", () => { if (state.idx < ALL_QUESTIONS.length - 1) { state.idx++; renderQuestion(); } });
+    $("finishBtn").addEventListener("click", submitExam);
+    $("topSubmitBtn").addEventListener("click", submitExam);
+    document.querySelectorAll(".f-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.revFilter = tab.dataset.f;
+        document.querySelectorAll(".f-tab").forEach(t => t.classList.toggle("active", t === tab));
+        renderReview();
+      });
+    });
+  </script>
+  <script data-goatcounter="https://mahmoudmatter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

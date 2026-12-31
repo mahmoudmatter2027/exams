@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064E3B" />
+  <title>امتحان الوحدة الثانية (الزواج والرسول زوجًا والمجادلة) | الصف الأول الثانوي — منصة الأستاذ محمود مطر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #064E3B;
+      --primary-dark: #022C22;
+      --primary-mid: #0F766E;
+      --gold: #D4A137;
+      --gold-bright: #F0C45C;
+      --gold-soft: #FEF7E6;
+      --bg: #F2F7F5;
+      --card: #FFFFFF;
+      --card-alt: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #D6E4DF;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --ok-border: #86EFAC;
+      --no: #B91C1C;
+      --no-bg: #FEE2E2;
+      --no-border: #FCA5A5;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(6, 78, 59, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #071311;
+      --card: #0E1F1C;
+      --card-alt: #132925;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #1E3A34;
+      --gold-soft: rgba(212, 161, 55, 0.16);
+      --ok: #4ADE80;
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-border: rgba(74, 222, 128, 0.45);
+      --no: #F87171;
+      --no-bg: rgba(185, 28, 28, 0.22);
+      --no-border: rgba(248, 113, 113, 0.45);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Cairo", "Segoe UI", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, color 0.2s;
+    }
+    button, a { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 10px 14px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 14px rgba(2, 44, 34, 0.25);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .brand-title { font-size: 0.95rem; font-weight: 900; line-height: 1.25; }
+    .brand-sub { font-size: 0.72rem; color: #CCFBF1; font-weight: 600; }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .top-btn.home { background: #16A34A; border-color: rgba(134,239,172,0.55); }
+    .top-btn.submit { background: var(--gold); color: var(--primary-dark); border-color: var(--gold-bright); }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .pill.warn { background: #DC2626; border-color: #FCA5A5; }
+
+    .container {
+      max-width: 980px;
+      width: 100%;
+      margin: 18px auto 38px;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* Start Screen */
+    .start-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .kicker {
+      background: var(--gold-soft);
+      color: #92400E;
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+    [data-theme="dark"] .kicker { color: #FDE68A; }
+    .start-hero h1 { font-size: clamp(1.25rem, 3.6vw, 1.8rem); font-weight: 900; color: var(--text); line-height: 1.35; }
+    .start-hero p { font-size: 0.92rem; color: var(--muted); max-width: 640px; font-weight: 600; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin: 8px 0;
+    }
+    .meta-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .meta-box strong { display: block; font-size: 1.15rem; font-weight: 900; color: var(--primary-mid); }
+    [data-theme="dark"] .meta-box strong { color: #5EEAD4; }
+    .meta-box span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin: 6px 0 10px;
+    }
+    .mode-card {
+      text-align: right;
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .mode-card.active {
+      border-color: var(--primary-mid);
+      background: rgba(15, 118, 110, 0.08);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .mode-card strong { display: block; font-size: 0.95rem; font-weight: 900; color: var(--text); margin-bottom: 3px; }
+    .mode-card span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.15s, transform 0.12s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--primary-dark); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-lg { width: 100%; max-width: 360px; padding: 13px 24px; font-size: 1.02rem; }
+
+    /* Exam Progress & Question */
+    .prog-wrap { margin-bottom: 14px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+    .prog-track { height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-mid), var(--gold)); transition: width 0.25s; }
+
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+    .badge-num { background: var(--primary); color: #fff; }
+    .badge-branch { background: rgba(15, 118, 110, 0.14); color: var(--primary-mid); }
+    [data-theme="dark"] .badge-branch { color: #5EEAD4; }
+
+    .q-text { font-size: clamp(1.04rem, 2.5vw, 1.22rem); font-weight: 900; color: var(--text); line-height: 1.65; margin-bottom: 14px; }
+
+    .opts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary-mid); background: rgba(15,118,110,0.06); }
+    .opt-btn.selected { border-color: var(--primary-mid); background: rgba(15,118,110,0.12); box-shadow: 0 0 0 2px rgba(15,118,110,0.16); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-key { background: var(--primary-mid); border-color: var(--primary-mid); color: #fff; }
+    .opt-btn.correct .opt-key { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .opt-btn.wrong .opt-key { background: var(--no); border-color: var(--no); color: #fff; }
+
+    .instant-fb {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .instant-fb.ok { background: var(--ok-bg); border: 1.5px solid var(--ok-border); color: var(--text); }
+    .instant-fb.no { background: var(--no-bg); border: 1.5px solid var(--no-border); color: var(--text); }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Question Grid Navigator */
+    .q-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .q-dot.cur { border: 2px solid var(--gold); color: var(--text); }
+    .q-dot.ans { background: var(--primary-mid); border-color: var(--primary-mid); color: #fff; }
+    .q-dot.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .q-dot.no { background: var(--no); border-color: var(--no); color: #fff; }
+
+    /* Results & Review */
+    .score-box {
+      text-align: center;
+      padding: 22px 16px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-mid));
+      color: #fff;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .score-big { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 900; color: var(--gold-bright); line-height: 1.2; }
+    .score-msg { font-size: 1rem; font-weight: 800; margin-top: 6px; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .f-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .f-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .rev-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-right: 5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .rev-card.ok { border-right-color: var(--ok); }
+    .rev-card.no { border-right-color: var(--no); }
+    .rev-card.skip { border-right-color: var(--gold); }
+    .rev-q { font-size: 0.96rem; font-weight: 900; margin: 6px 0 8px; }
+    .rev-line { font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
+    .rev-line.ok { color: var(--ok); }
+    .rev-line.no { color: var(--no); }
+    .rev-reason {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .footer {
+      background: var(--primary-dark);
+      color: #CBD5E1;
+      border-top: 3px solid var(--gold);
+      padding: 14px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: auto;
+    }
+    .footer strong { color: var(--gold-bright); }
+
+    @media (max-width: 640px) {
+      .meta-grid { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .card { padding: 15px; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">🕌 تربية إسلامية</span>
+        <div>
+          <div class="brand-title">امتحان الوحدة الثانية (الزواج والرسول زوجًا والمجادلة)</div>
+          <div class="brand-sub">الصف الأول الثانوي • منصة الأستاذ محمود مطر التعليمية</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="answeredPill" class="pill hidden">0 / 40</span>
+        <span id="timerPill" class="pill hidden">⏱️ 30:00</span>
+        <button id="topSubmitBtn" type="button" class="top-btn submit hidden">إنهاء وتصحيح</button>
+        <button id="themeBtn" type="button" class="top-btn" aria-label="الوضع الليلي">🌙</button>
+        <a class="top-btn home" href="index.html#sec1">🏠 العودة للمنصة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card start-hero">
+      <span class="kicker">🕌 التربية الدينية الإسلامية • الصف الأول الثانوي</span>
+      <h1>امتحان الوحدة الثانية (الزواج والرسول زوجًا والمجادلة)</h1>
+      <p>اختبار تفاعلي شامل للوحدة الثانية بالصف الأول الثانوي: أحكام الزواج والمحرمات، الرسول ﷺ زوجًا وأمهات المؤمنين، سورة المجادلة والظهار، ونزول القرآن والمكي والمدني</p>
+
+      <div class="meta-grid">
+        <div class="meta-box"><strong>40 سؤالاً</strong><span>اختيار من متعدد</span></div>
+        <div class="meta-box"><strong>متوازن 100%</strong><span>أ • ب • ج • د</span></div>
+        <div class="meta-box"><strong>تعليل فوري</strong><span>لكل سؤال</span></div>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card active" data-mode="study">
+          <strong>⚡ وضع التدريب والمذاكرة</strong>
+          <span>تصحيح فوري وتعليل وتغذية راجعة بعد كل سؤال مباشرة.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam">
+          <strong>⏱️ وضع الامتحان الرسمي</strong>
+          <span>محاكاة لامتحان نصف العام بمؤقت 30 دقيقة وتقرير نهائي مفصل.</span>
+        </button>
+      </div>
+
+      <button type="button" id="startBtn" class="btn btn-primary btn-lg">ابدأ الاختبار الآن ←</button>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section id="examScreen" class="hidden">
+      <div class="prog-wrap">
+        <div class="prog-meta">
+          <span id="progLabel">السؤال 1 من 40</span>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="q-badges">
+          <span id="qNumBadge" class="badge badge-num">سؤال 1</span>
+          <span id="qBranchBadge" class="badge badge-branch">—</span>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="optsWrap" class="opts"></div>
+        <div id="instantFb" class="instant-fb hidden"></div>
+
+        <div class="nav-row">
+          <button type="button" id="prevBtn" class="btn btn-outline">→ السابق</button>
+          <button type="button" id="finishBtn" class="btn btn-gold">إنهاء وعرض النتيجة ✓</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">التالي ←</button>
+        </div>
+
+        <div id="qMap" class="q-map" aria-label="خريطة الأسئلة"></div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="hidden">
+      <div class="score-box">
+        <div>النتيجة النهائية — امتحان الوحدة الثانية (الزواج والرسول زوجًا والمجادلة)</div>
+        <div id="scoreBig" class="score-big">0 / 40</div>
+        <div id="scoreMsg" class="score-msg"></div>
+        <div style="margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="retryBtn" class="btn btn-gold">🔄 إعادة الاختبار</button>
+          <a class="btn btn-outline" style="background:#fff;color:#064E3B;" href="index.html#sec1">🏠 العودة للمنصة</a>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="f-tab active" data-f="all">الكل (40)</button>
+        <button type="button" class="f-tab" data-f="wrong">الأخطاء والمتروك فقط</button>
+        <button type="button" class="f-tab" data-f="correct">الإجابات الصحيحة</button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • التربية الدينية الإسلامية • الصف الأول الثانوي • واتساب: 01224418718
+  </footer>
+
+  <script>
+    const ALL_QUESTIONS = [
+  {
+    "id": 1,
+    "branch": "الزواج في الإسلام",
+    "q": "قال ﷺ: «من رزقه الله امرأة صالحة فقد أعانه على شطر دينه»، المراد بـ (شطر دينه):",
+    "options": [
+      "ثلث دينه كله",
+      "ربع دينه فقط",
+      "سائر أعماله كلها",
+      "نصف دينه"
+    ],
+    "ans": 3,
+    "reason": "الشطر هو النصف؛ فالزواج الصالح يعين المسلم على نصف دينه بالعفة والسكينة والطاعة."
+  },
+  {
+    "id": 2,
+    "branch": "الزواج في الإسلام",
+    "q": "حكم الزواج في الإسلام في الحالات العادية، وحكمه عند غلبة الغريزة وخوف الوقوع في الحرام:",
+    "options": [
+      "مكروه للشباب الصغار وواجب للشيوخ الكبار",
+      "سنة مؤكدة عاديًا وواجب عند الخوف",
+      "مباح عاديًا ومستحب فقط عند خوف الحرام",
+      "فرض عين على كل شاب غير قادر ماليًا أبدًا"
+    ],
+    "ans": 1,
+    "reason": "الزواج في الأحوال العادية سنة مؤكدة، ويصبح واجبًا عند غلبة الغريزة وخوف الفتنة."
+  },
+  {
+    "id": 3,
+    "branch": "الزواج في الإسلام",
+    "q": "في قوله تعالى ﴿وَلَا تَنكِحُوا مَا نَكَحَ آبَاؤُكُم مِّنَ النِّسَاءِ﴾، معنى (نَكَحَ) و(فَاحِشَةً) و(سَاءَ سَبِيلًا) على الترتيب:",
+    "options": [
+      "تزوج — قبح وزنا — يغضب الله",
+      "خطب — ظلم وعدوان — يؤدي للفرقة والنزاع",
+      "باع — كذب وافتراء — يؤدي للفقر والضيق",
+      "اشترى — زور وبهتان — يؤدي للمرض والضعف"
+    ],
+    "ans": 0,
+    "reason": "نكح: تزوج، فاحشة: قبح وزنا، وساء سبيلاً: طريقًا قبيحًا يؤدي إلى غضب الله، وزواج أرملة الأب حرام بالمصاهرة."
+  },
+  {
+    "id": 4,
+    "branch": "الزواج في الإسلام",
+    "q": "المقصود بـ (الإيجاب والقبول) كركن أساسي في عقد الزواج الشرعي:",
+    "options": [
+      "كتابة ورقة عرفية سرية دون ولي ولا شهود",
+      "اتفاق الأهل على المهر دون أخذ رضا الفتاة",
+      "قول الولي زوجتك وقول الزوج قبلت",
+      "تقديم الهدايا في فترة الخطبة قبل العقد فقط"
+    ],
+    "ans": 2,
+    "reason": "الإيجاب من ولي الزوجة (زوجتك ابنتي) والقبول من الزوج (قبلت)، أو العكس بتوافق ورضا."
+  },
+  {
+    "id": 5,
+    "branch": "الزواج في الإسلام",
+    "q": "الحكمة الأساسية من اشتراط شاهدَي عدلٍ وإعلان عقد الزواج في الإسلام:",
+    "options": [
+      "منع الزوجة من زيارة أهلها بعد الزواج مطلقًا",
+      "صيانة الحقوق والنسب من الجحود",
+      "زيادة تكاليف الزواج والمفاخرة أمام الناس",
+      "إلزام الزوج بدفع مهر مرتفع ومؤجل كبير جدًا"
+    ],
+    "ans": 1,
+    "reason": "قال ﷺ: «لا نكاح إلا بولي وشاهدي عدل»؛ حفظًا للحقوق والأنساب وتمييزًا للنكاح عن السفاح."
+  },
+  {
+    "id": 6,
+    "branch": "الزواج في الإسلام",
+    "q": "موقف الإسلام من تحديد حدّ أعلى للمهر والمغالاة في المهور أنه:",
+    "options": [
+      "ألغى المهر تمامًا وجعله غير واجب في العقد",
+      "شجّع على المغالاة لإثبات قدرة الزوج المالية",
+      "لم يحدد حدًّا أعلى ونهى عن المغالاة",
+      "حدد حدًّا أعلى ثابتًا لا يجوز تجاوزه أبدًا"
+    ],
+    "ans": 2,
+    "reason": "راعى الإسلام اختلاف أحوال الناس فلم يحدد حدًّا أعلى، ونهى عن المغالاة؛ «أعظم النساء بركة أيسرهن مئونة»."
+  },
+  {
+    "id": 7,
+    "branch": "الزواج في الإسلام",
+    "q": "متى تحرم ابنة الزوجة (الربيبة) على زوج أمها تحريمًا مؤبدًا، ومتى تحلّ له؟",
+    "options": [
+      "تحرم بالدخول بالأم وتحلّ قبله",
+      "تحلّ له بعد طلاق الأم حتى لو دخل بها سابقًا",
+      "تحرم عليه تحريمًا مؤقتًا فقط دون أي تأبيد",
+      "تحرم بمجرد العقد على الأم في كل الأحوال"
+    ],
+    "ans": 0,
+    "reason": "قاعدة المصاهرة في القرآن: الربيبة تحرم بالدخول بالأم، وتحلّ إن فارق الأم قبل الدخول بها."
+  },
+  {
+    "id": 8,
+    "branch": "الزواج في الإسلام",
+    "q": "يجوز للرجل شرعًا أن يتزوج أخت زوجته في حالة واحدة هي:",
+    "options": [
+      "إذا سافرت زوجته الأولى لبلد آخر مدة طويلة",
+      "إذا وافقت زوجته على الجمع بينهما معًا دائمًا",
+      "إذا تزوجهما معًا في عقد واحد بموافقة الولي",
+      "إذا ماتت أو طلقها وانقضت عدتها"
+    ],
+    "ans": 3,
+    "reason": "الجمع بين الأختين محرم تحريمًا مؤقتًا، فيزول المانع بوفاة الزوجة أو طلاقها وانتهاء عدتها."
+  },
+  {
+    "id": 9,
+    "branch": "الزواج في الإسلام",
+    "q": "الحكمة الشرعية من التحريم المؤقت (عدم الجمع بين المرأة وأختها أو عمتها أو خالتها):",
+    "options": [
+      "منع توارث الأقارب فيما بينهم بالكلية في الميراث",
+      "تحديد النسل بين العائلات الكبيرة دون غيرها",
+      "الاحتراز عن قطع الرحم والغيرة",
+      "تقليل عدد أفراد الأسرة المسلمة في المجتمع كله"
+    ],
+    "ans": 2,
+    "reason": "حرم الإسلام الجمع بين القريبتين صونًا لصلة الرحم ومنعًا للبغضاء والغيرة بين الأهل."
+  },
+  {
+    "id": 10,
+    "branch": "الزواج في الإسلام",
+    "q": "حكم زواج الرجل بزوجة عمه المتوفى بعد انقضاء عدتها الشرعية هو:",
+    "options": [
+      "محرم تحريمًا مؤبدًا بسبب المصاهرة الشرعية",
+      "جائز شرعًا بعد عدتها",
+      "محرم تحريمًا مؤبدًا بسبب النسب والقرابة",
+      "باطل باتفاق جميع الفقهاء والعلماء في الأمة"
+    ],
+    "ans": 1,
+    "reason": "زوجة العم ليست من المحرمات بنسب ولا مصاهرة ولا رضاع، فيجوز الزواج بها بعد انتهاء عدتها."
+  },
+  {
+    "id": 11,
+    "branch": "الزواج في الإسلام",
+    "q": "حكم (زواج المتعة) و(الجمع بين أختين في عقد واحد) في شريعة الإسلام:",
+    "options": [
+      "جائز للضرورة والسفر الطويل خارج البلاد",
+      "مكروه كراهة تنزيه خفيفة فقط دون بطلان",
+      "صحيح تمامًا إذا وُجد فيه شاهدان عدلان",
+      "باطل وفاسد باتفاق العلماء"
+    ],
+    "ans": 3,
+    "reason": "زواج المتعة باطل باتفاق أهل السنة، وكذلك الجمع بين الأختين في عقد واحد يفسد العقد."
+  },
+  {
+    "id": 12,
+    "branch": "الزواج في الإسلام",
+    "q": "حكم الخلوة بالمخطوبة قبل إبرام عقد الزواج الشرعي:",
+    "options": [
+      "لا تجوز قبل العقد",
+      "تجوز قبل العقد وبعده دون أي فرق شرعي",
+      "تجوز بمجرد قراءة الفاتحة واتفاق الأهل",
+      "تُستحب ليتعرف الخاطبان على طباعهما جيدًا"
+    ],
+    "ans": 0,
+    "reason": "تجوز الخلوة بعد العقد الشرعي فقط، أما قبل العقد فالمخطوبة أجنبية عن خاطبها."
+  },
+  {
+    "id": 13,
+    "branch": "الزواج في الإسلام",
+    "q": "في حديث «يا معشر الشباب من استطاع منكم الباءة فليتزوج... ومن لم يستطع فعليه بالصوم فإنه له وجاء»، معنى (الباءة) و(وجاء):",
+    "options": [
+      "القدرة على الزواج — وقاية للشهوة",
+      "موافقة الولي والشهود — تعجيل لموعد الزواج",
+      "المكان الواسع للسكن — عقوبة رادعة للشباب",
+      "العمر المناسب للعمل — زيادة في الرزق والمال"
+    ],
+    "ans": 0,
+    "reason": "الباءة: القدرة المادية والبدنية على الزواج، والوجاء: وقاية وكسر لحدة الشهوة."
+  },
+  {
+    "id": 14,
+    "branch": "الزواج في الإسلام",
+    "q": "حسب الكتاب المدرسي، الأفضلية عند اختيار الزوجة (تجنبًا لضعف الذرية والأمراض الوراثية) تكون:",
+    "options": [
+      "للغنية صاحبة المال فقط",
+      "للبعيدة",
+      "للقريبة من الدرجة الأولى",
+      "للصغيرة دون سن الرشد"
+    ],
+    "ans": 1,
+    "reason": "ذكرت تدريبات الكتاب المدرسي أن زواج الأقارب قد يؤدي أحيانًا لضعف الذرية، والأفضلية للبعيدة."
+  },
+  {
+    "id": 15,
+    "branch": "الرسول زوجًا",
+    "q": "المرحلة الزمنية التي عدّد فيها النبي ﷺ زوجاته لحكم تشريعية واجتماعية وسياسية كانت:",
+    "options": [
+      "قبل الهجرة مباشرة وهو في الأربعين عامًا",
+      "بعد تجاوزه سن الستين بعامين فقط",
+      "بعد الهجرة وبعد الخمسين",
+      "قبل البعثة في شبابه بمكة المكرمة"
+    ],
+    "ans": 2,
+    "reason": "قضى النبي ﷺ زهرة شبابه مع زوجة واحدة هي السيدة خديجة، ولم يعدّد إلا بعد الهجرة وبعد الخمسين."
+  },
+  {
+    "id": 16,
+    "branch": "الرسول زوجًا",
+    "q": "أول زوجات النبي ﷺ وأول من أسلم على الإطلاق والوحيدة التي شهدت معه حصار شعب أبي طالب هي:",
+    "options": [
+      "السيدة حفصة بنت عمر بن الخطاب",
+      "السيدة عائشة بنت أبي بكر الصديق",
+      "السيدة سودة بنت زمعة العامرية",
+      "السيدة خديجة بنت خويلد"
+    ],
+    "ans": 3,
+    "reason": "السيدة خديجة رضي الله عنها (الطاهرة، أم القاسم) ساندت النبي ﷺ بمالها ونفسها وتوفيت في عام الحزن."
+  },
+  {
+    "id": 17,
+    "branch": "الرسول زوجًا",
+    "q": "أم المؤمنين التي لُقّبت بـ (حارسة القرآن) لاحتفاظها بالنسخة الأصلية من المصحف بعد جمعه هي:",
+    "options": [
+      "السيدة عائشة بنت أبي بكر الصديق",
+      "السيدة أم سلمة هند بنت أبي أمية",
+      "السيدة زينب بنت جحش الأسدية",
+      "السيدة حفصة بنت عمر"
+    ],
+    "ans": 3,
+    "reason": "لُقبت السيدة حفصة بحارسة القرآن لاحتفاظها بالمصحف الذي جُمع في عهد أبي بكر رضي الله عنه."
+  },
+  {
+    "id": 18,
+    "branch": "الرسول زوجًا",
+    "q": "أم المؤمنين التي لُقبت بـ (المبرَّأة) لنزول براءتها من فوق سبع سماوات في سورة النور هي:",
+    "options": [
+      "السيدة زينب بنت خزيمة الهلالية",
+      "السيدة جويرية بنت الحارث الخزاعية",
+      "السيدة عائشة بنت أبي بكر",
+      "السيدة صفية بنت حييّ بن أخطب"
+    ],
+    "ans": 2,
+    "reason": "برّأ الله السيدة عائشة (أم عبد الله) في سورة النور، وكانت مرجعًا في الفقه والحديث."
+  },
+  {
+    "id": 19,
+    "branch": "الرسول زوجًا",
+    "q": "السبب الاجتماعي الذي لأجله تزوج النبي ﷺ السيدة سودة بنت زمعة بعد وفاة خديجة:",
+    "options": [
+      "كفالتها وصون دينها بعد ترملها",
+      "تأليف قلوب يهود بني قريظة في المدينة",
+      "عتق أسرى قبيلة بني المصطلق جميعًا",
+      "إبطال عادة التبني المنتشرة في الجاهلية"
+    ],
+    "ans": 0,
+    "reason": "رجعت من هجرة الحبشة أرملة بلا معيل، ولو عادت لأهلها لفتنوها عن دينها فكفلها النبي ﷺ وتزوجها."
+  },
+  {
+    "id": 20,
+    "branch": "الرسول زوجًا",
+    "q": "الصحابية التي ارتدّ زوجها في الحبشة فأرسل النبي ﷺ من يعقد له عليها هناك (ولزواجها حكمة سياسية بكسر شوكة أبي سفيان):",
+    "options": [
+      "ميمونة بنت الحارث الهلالية",
+      "رملة بنت أبي سفيان",
+      "زينب بنت خزيمة أم المساكين",
+      "صفية بنت حييّ بن أخطب"
+    ],
+    "ans": 1,
+    "reason": "كفلها النبي ﷺ بعد ارتداد زوجها في الحبشة، وكان لزواجه بها أثر سياسي في تخفيف عداوة أبي سفيان."
+  },
+  {
+    "id": 21,
+    "branch": "الرسول زوجًا",
+    "q": "أم المؤمنين التي كانت تُلقّب بـ (أم المساكين) وتزوجها النبي ﷺ في سن الستين بعد استشهاد زوجها في بدر:",
+    "options": [
+      "السيدة زينب بنت جحش الأسدية",
+      "السيدة سودة بنت زمعة العامرية",
+      "السيدة جويرية بنت الحارث الخزاعية",
+      "السيدة زينب بنت خزيمة"
+    ],
+    "ans": 3,
+    "reason": "لقبت زينب بنت خزيمة بأم المساكين لكثرة إنفاقها، وتوفيت بعد زواجها بالنبي ﷺ بسنتين."
+  },
+  {
+    "id": 22,
+    "branch": "الرسول زوجًا",
+    "q": "أم المؤمنين التي قيل عنها إنها «أيمن امرأة على قومها» لأن زواج النبي ﷺ بها كان سببًا في عتق أهلها وإسلامهم:",
+    "options": [
+      "السيدة جويرية بنت الحارث",
+      "السيدة حفصة بنت عمر بن الخطاب",
+      "السيدة ميمونة بنت الحارث الهلالية",
+      "السيدة خديجة بنت خويلد القرشية"
+    ],
+    "ans": 0,
+    "reason": "أعتق المسلمون أسرى بني المصطلق إكرامًا لأصهار النبي ﷺ فأسلم قومها أجمعون."
+  },
+  {
+    "id": 23,
+    "branch": "الرسول زوجًا",
+    "q": "أم المؤمنين التي نزلت فيها آية سورة الأحزاب ﴿فَلَمَّا قَضَىٰ زَيْدٌ مِّنْهَا وَطَرًا زَوَّجْنَاكَهَا﴾ لإبطال عادة التبني:",
+    "options": [
+      "السيدة زينب بنت خزيمة الهلالية",
+      "السيدة صفية بنت حييّ بن أخطب",
+      "السيدة زينب بنت جحش",
+      "السيدة أم سلمة بنت أبي أمية"
+    ],
+    "ans": 2,
+    "reason": "السيدة زينب بنت جحش (أم الحكم) أبطل الله بزواجها عادة التبني الجاهلية، وذُكر زوجها السابق زيد في القرآن."
+  },
+  {
+    "id": 24,
+    "branch": "الرسول زوجًا",
+    "q": "في قوله تعالى ﴿أَزْوَاجِ أَدْعِيَائِهِمْ﴾ و﴿وَتُخْفِي فِي نَفْسِكَ مَا اللَّهُ مُبْدِيهِ﴾، معنى (أدعيائهم) و(مبديه):",
+    "options": [
+      "كفار قريش ومكة — ناصحك به دومًا",
+      "أبناؤهم بالتبني — مظهره وكاشفه",
+      "أصدقاؤهم المقربون — مخبرك به سرًّا",
+      "أعداؤهم في الحرب — مؤجله لك زمنًا"
+    ],
+    "ans": 1,
+    "reason": "الأدعياء هم الأبناء بالتبني، ومبديه أي مظهره وكاشفه، وقضى منها وطرًا أي فرغ منها بطلاقها."
+  },
+  {
+    "id": 25,
+    "branch": "الرسول زوجًا",
+    "q": "أم المؤمنين التي كانت حفيدة نبي الله هارون وعمها موسى وزوجها محمد ﷺ وكان لزواجها أثر في تأليف القلوب:",
+    "options": [
+      "السيدة رملة بنت أبي سفيان الأموية",
+      "السيدة جويرية بنت الحارث المصطلقية",
+      "السيدة ميمونة بنت الحارث الهلالية",
+      "السيدة صفية بنت حييّ"
+    ],
+    "ans": 3,
+    "reason": "هي صفية بنت حييّ بن أخطب، تزوجها النبي ﷺ فكان زواجها سببًا في إبطال العداوة وتأليف القلوب."
+  },
+  {
+    "id": 26,
+    "branch": "الرسول زوجًا",
+    "q": "آخر زوجة تزوجها النبي ﷺ من أمهات المؤمنين رضي الله عنهن هي:",
+    "options": [
+      "السيدة سودة بنت زمعة العامرية",
+      "السيدة عائشة بنت أبي بكر الصديق",
+      "السيدة ميمونة بنت الحارث",
+      "السيدة خديجة بنت خويلد القرشية"
+    ],
+    "ans": 2,
+    "reason": "أول من تزوج بها النبي ﷺ هي السيدة خديجة، وآخر من تزوج بها السيدة ميمونة بنت الحارث."
+  },
+  {
+    "id": 27,
+    "branch": "الرسول زوجًا",
+    "q": "الفرق الجوهري بين التعدد قبل الإسلام والتعدد في شريعة الإسلام هو أن الإسلام:",
+    "options": [
+      "جعله فرضًا واجبًا على كل رجل قادر ماليًا",
+      "منعه تمامًا في حالات الحروب والضرورة",
+      "قيّده بأربع واشترط العدل",
+      "أباحه بلا عدد محدد ولا ضوابط شرعية"
+    ],
+    "ans": 2,
+    "reason": "كان التعدد قبل الإسلام شائعًا بلا حدّ ولا عدل، فقيده الإسلام بأربع كحد أقصى واشترط العدل والقدرة."
+  },
+  {
+    "id": 28,
+    "branch": "الرسول زوجًا",
+    "q": "الآية التي تثبت أن تعدد الزوجات كان سنةً لبعض الأنبياء قبل الإسلام كداود وسليمان هي:",
+    "options": [
+      "لَّا يَحِلُّ لَكَ النِّسَاءُ مِن بَعْدُ وَلَا أَن تَبَدَّلَ بِهِنَّ مِنْ أَزْوَاجٍ",
+      "وَلَقَدْ أَرْسَلْنَا رُسُلًا مِّن قَبْلِكَ وَجَعَلْنَا لَهُمْ أَزْوَاجًا",
+      "فَلَمَّا قَضَىٰ زَيْدٌ مِّنْهَا وَطَرًا زَوَّجْنَاكَهَا لِكَيْ لَا يَكُونَ حَرَجٌ",
+      "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ"
+    ],
+    "ans": 1,
+    "reason": "آية سورة الرعد (38) تبين أن تعدد الزوجات لم يكن بدعًا في الإسلام بل رافق أنبياء قبله."
+  },
+  {
+    "id": 29,
+    "branch": "سورة المجادلة",
+    "q": "سورة المجادلة سورة مدنية، تقع في صدر الجزء (٢٨)، وعدد آياتها:",
+    "options": [
+      "١٢ آية قصيرة",
+      "٢٢ آية",
+      "٤٠ آية قرآنية",
+      "٣٠ آية مدنية"
+    ],
+    "ans": 1,
+    "reason": "سورة المجادلة مدنية، وهي أول سورة في الجزء الثامن والعشرين وعدد آياتها 22 آية."
+  },
+  {
+    "id": 30,
+    "branch": "سورة المجادلة",
+    "q": "الصحابية الجليلة التي نزلت فيها سورة المجادلة وزوجها الذي ظاهر منها هما:",
+    "options": [
+      "خولة بنت ثعلبة وأوس بن الصامت",
+      "جويرية بنت الحارث وزيد بن حارثة",
+      "أسماء بنت أبي بكر والزبير بن العوام",
+      "فاطمة الزهراء وعلي بن أبي طالب"
+    ],
+    "ans": 0,
+    "reason": "ظاهر أوس بن الصامت من زوجته خولة بنت ثعلبة فجاءت تجادل النبي ﷺ وتشتكي إلى الله فنزلت السورة."
+  },
+  {
+    "id": 31,
+    "branch": "سورة المجادلة",
+    "q": "الفرق الدقيق بين تسمية السورة (المُجادِلة) بكسر الدال، و(المُجادَلة) بفتح الدال:",
+    "options": [
+      "بكسرها اسم فاعل وبفتحها مصدر",
+      "كلاهما يدل على الرجل الذي ظاهر من زوجته",
+      "لا يوجد أي فرق صرفي أو معنوي بينهما أبدًا",
+      "بكسرها مصدر للتحاور وبفتحها اسم للصحابي"
+    ],
+    "ans": 0,
+    "reason": "المجادِلة (بكسر الدال): المرأة التي جادلت، والمجادَلة (بفتح الدال): الحوار والمناقشة نفسها."
+  },
+  {
+    "id": 32,
+    "branch": "سورة المجادلة",
+    "q": "المقصود بـ (الظِّهار) وحكمه الشرعي في الإسلام:",
+    "options": [
+      "مراجعة الزوجة في العدة وحكمه مستحب دائمًا",
+      "الطلاق الثلاث في مجلس واحد وحكمه مباح",
+      "اليمين على ترك السفر وحكمه مكروه فقط",
+      "تشبيه الزوجة بالأم وحكمه حرام"
+    ],
+    "ans": 3,
+    "reason": "الظهار قول الرجل لزوجته: أنتِ عليَّ كظهر أمي، وقد حرّمه الإسلام ووصفه بالمنكر والزور وألغى كونه طلاقًا."
+  },
+  {
+    "id": 33,
+    "branch": "سورة المجادلة",
+    "q": "الترتيب الصحيح لكفارة الظهار في الشريعة الإسلامية هو:",
+    "options": [
+      "التخيير المطلق بين عتق رقبة أو صيام ثلاثة أيام",
+      "صيام شهر واحد فقط فإطعام ١٠ مساكين فعتق رقبة",
+      "إطعام ٦٠ مسكينًا أولاً فصيام شهرين فعتق رقبة",
+      "عتق رقبة فصيام شهرين فإطعام ٦٠ مسكينًا"
+    ],
+    "ans": 3,
+    "reason": "كفارة الظهار على الترتيب (لا التخيير): عتق رقبة مؤمنة، فإن عجز فصيام شهرين متتابعين، فإن عجز فإطعام 60 مسكينًا."
+  },
+  {
+    "id": 34,
+    "branch": "سورة المجادلة",
+    "q": "في سورة المجادلة، المعنى الصحيح لـ (تناجيتم) و(البرّ) و(تحشرون) على الترتيب:",
+    "options": [
+      "تخاصمتم — الصيام فقط — ترجعون للدنيا",
+      "تساررتم — الخير — تُجمعون",
+      "تجالستم — الصدقة فقط — تخرجون للسفر",
+      "تبايعتم — العدل فقط — تُبعثون في القبور"
+    ],
+    "ans": 1,
+    "reason": "نهت الآية عن التناجي بالإثم والعدوان وأمرت بالتناجي بالبر والتقوى."
+  },
+  {
+    "id": 35,
+    "branch": "سورة المجادلة",
+    "q": "الفرق بين النجوى المذمومة عند اليهود والمنافقين والنجوى المأمور بها للمؤمنين:",
+    "options": [
+      "نجواهم في البيوت فقط ونجوى المؤمنين في الأسواق",
+      "كلاهما محرّم مطلقًا في الشريعة الإسلامية كلها",
+      "نجواهم بالصوت المرتفع ونجوى المؤمنين بالإشارة فقط",
+      "نجواهم بالإثم ونجوى المؤمنين بالتقوى"
+    ],
+    "ans": 3,
+    "reason": "أباح الإسلام النجوى بالبر والتقوى والضرورة، وحرّم التناجي بالإثم والعدوان ومعصية الرسول ﷺ."
+  },
+  {
+    "id": 36,
+    "branch": "علوم القرآن",
+    "q": "الجمع الصحيح بين نزول القرآن جملةً في ليلة القدر ونزوله مفرّقًا (منجّمًا) أنه:",
+    "options": [
+      "نزل مفرّقًا للوح المحفوظ ثم جملةً على النبي ﷺ",
+      "نزل جملة للسماء الدنيا ثم مفرّقًا",
+      "نزل جملة واحدة في مكة ثم أُعيد نزوله بالمدينة",
+      "نزل مفرّقًا في رمضان واحد خلال ثلاثين يومًا فقط"
+    ],
+    "ans": 1,
+    "reason": "نزل جملة واحدة من اللوح المحفوظ إلى بيت العزة في السماء الدنيا ليلة القدر، ثم نزل منجّمًا على مدار 23 سنة."
+  },
+  {
+    "id": 37,
+    "branch": "علوم القرآن",
+    "q": "من أبرز الحِكم الإلهية في نزول القرآن الكريم مفرقًا (منجّمًا):",
+    "options": [
+      "تثبيت فؤاد النبي وتيسير الحفظ",
+      "إطالة زمن الدعوة في مكة المكرمة وحدها فقط",
+      "إرضاء كفار قريش والرد على عنادهم الدائم",
+      "تأخير تشريع العبادات إلى آخر عام بالمدينة"
+    ],
+    "ans": 0,
+    "reason": "نزل مفرقًا لتثبيت قلب النبي ﷺ وتيسير الحفظ والفهم ومواكبة الوقائع والتدرج في التشريع كتحريم الخمر والربا."
+  },
+  {
+    "id": 38,
+    "branch": "علوم القرآن",
+    "q": "الضابط الزمني الصحيح الذي اعتمده العلماء للتمييز بين القرآن المكي والقرآن المدني هو أن:",
+    "options": [
+      "كل سورة فيها نداء للمؤمنين يا أيها الذين آمنوا مكية",
+      "كل ما نزل بمكة مكي ولو كان بعد الهجرة بعشر سنين",
+      "المكي قبل الهجرة والمدني بعدها",
+      "كل سورة فيها تشريعات وأحكام فقهية فهي مكية"
+    ],
+    "ans": 2,
+    "reason": "الأشهر عند العلماء الضابط الزمني: ما نزل قبل الهجرة مكي، وما نزل بعد الهجرة مدني ولو نزل بغير المدينة، وكل سورة تذكر المنافقين مدنية."
+  },
+  {
+    "id": 39,
+    "branch": "علوم القرآن",
+    "q": "مما يميز القرآن الكريم عن (الحديث القدسي) أن القرآن الكريم:",
+    "options": [
+      "يجوز للجنب مسّه دون طهارة بخلاف الحديث القدسي",
+      "تجوز قراءته بالمعنى وتجوز الصلاة بالحديث القدسي",
+      "معجز ومتعبّد بتلاوته وتصح به الصلاة",
+      "معناه من الله تعالى ولفظه من اجتهاد النبي ﷺ"
+    ],
+    "ans": 2,
+    "reason": "القرآن لفظه ومعناه من الله، معجز، متعبد بتلاوته، لا تجوز قراءته بالمعنى، ولا تصح الصلاة إلا به، ويحرم مسه على المحدث."
+  },
+  {
+    "id": 40,
+    "branch": "سورة المجادلة",
+    "q": "ورد ذكر الظهار إجمالاً بالنفي قبل تفصيل كفارته في سورة المجادلة في سورة:",
+    "options": [
+      "الأحزاب",
+      "الحشر المدنية",
+      "الروم المكية",
+      "الأنعام المكية"
+    ],
+    "ans": 0,
+    "reason": "قال تعالى في سورة الأحزاب (4): ﴿وَمَا جَعَلَ أَزْوَاجَكُمُ اللَّائِي تُظَاهِرُونَ مِنْهُنَّ أُمَّهَاتِكُمْ﴾."
+  }
+];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const state = {
+      mode: "study",
+      idx: 0,
+      answers: {},
+      timerId: null,
+      secondsLeft: 30 * 60,
+      revFilter: "all"
+    };
+    const $ = (id) => document.getElementById(id);
+
+    // Theme
+    (function initTheme() {
+      try {
+        const t = localStorage.getItem("mm_theme_v2");
+        if (t === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          $("themeBtn").textContent = "☀️";
+        }
+      } catch (e) {}
+    })();
+    $("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      $("themeBtn").textContent = cur === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem("mm_theme_v2", cur); } catch (e) {}
+    });
+
+    document.querySelectorAll(".mode-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-card").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    function startExam() {
+      state.idx = 0;
+      state.answers = {};
+      state.secondsLeft = 30 * 60;
+      clearInterval(state.timerId);
+
+      $("startScreen").classList.add("hidden");
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("answeredPill").classList.remove("hidden");
+      $("topSubmitBtn").classList.remove("hidden");
+
+      if (state.mode === "exam") {
+        $("timerPill").classList.remove("hidden");
+        updateTimerUI();
+        state.timerId = setInterval(() => {
+          state.secondsLeft--;
+          updateTimerUI();
+          if (state.secondsLeft <= 0) submitExam();
+        }, 1000);
+      } else {
+        $("timerPill").classList.add("hidden");
+      }
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.max(0, Math.floor(state.secondsLeft / 60))).padStart(2, "0");
+      const s = String(Math.max(0, state.secondsLeft % 60)).padStart(2, "0");
+      $("timerPill").textContent = `⏱️ ${m}:${s}`;
+      $("timerPill").classList.toggle("warn", state.secondsLeft <= 180);
+    }
+
+    function renderQuestion() {
+      const q = ALL_QUESTIONS[state.idx];
+      const total = ALL_QUESTIONS.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      $("answeredPill").textContent = `${answeredCount} / ${total}`;
+      $("progLabel").textContent = `السؤال ${state.idx + 1} من ${total}`;
+      $("progPct").textContent = `${pct}%`;
+      $("progFill").style.width = `${pct}%`;
+
+      $("qNumBadge").textContent = `سؤال ${state.idx + 1}`;
+      $("qBranchBadge").textContent = q.branch;
+      $("qText").textContent = q.q;
+
+      const chosen = state.answers[q.id];
+      const showStudyResult = state.mode === "study" && chosen !== undefined;
+
+      $("optsWrap").innerHTML = q.options.map((opt, oIdx) => {
+        let cls = "opt-btn";
+        if (showStudyResult) {
+          if (oIdx === q.ans) cls += " correct";
+          else if (oIdx === chosen) cls += " wrong";
+        } else if (oIdx === chosen) {
+          cls += " selected";
+        }
+        return `
+          <button type="button" class="${cls}" data-opt="${oIdx}">
+            <span class="opt-key">${LETTERS[oIdx]}</span>
+            <span>${opt}</span>
+          </button>`;
+      }).join("");
+
+      $("optsWrap").querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.opt);
+          if (state.mode === "study" && state.answers[q.id] !== undefined) return;
+          state.answers[q.id] = picked;
+          renderQuestion();
+        });
+      });
+
+      const fb = $("instantFb");
+      if (showStudyResult) {
+        const isOk = chosen === q.ans;
+        fb.className = "instant-fb " + (isOk ? "ok" : "no");
+        fb.innerHTML = isOk
+          ? `✅ <strong>إجابة صحيحة!</strong> — ${q.reason}`
+          : `❌ <strong>الإجابة الصحيحة: (${LETTERS[q.ans]}) ${q.options[q.ans]}</strong> — ${q.reason}`;
+      } else {
+        fb.className = "instant-fb hidden";
+      }
+
+      $("prevBtn").disabled = state.idx === 0;
+      $("nextBtn").disabled = state.idx === total - 1;
+
+      $("qMap").innerHTML = ALL_QUESTIONS.map((item, i) => {
+        let cls = "q-dot";
+        if (i === state.idx) cls += " cur";
+        const a = state.answers[item.id];
+        if (a !== undefined) {
+          if (state.mode === "study") cls += (a === item.ans ? " ok" : " no");
+          else cls += " ans";
+        }
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join("");
+
+      $("qMap").querySelectorAll(".q-dot").forEach(dot => {
+        dot.addEventListener("click", () => { state.idx = Number(dot.dataset.jump); renderQuestion(); });
+      });
+    }
+
+    function submitExam() {
+      clearInterval(state.timerId);
+      let correct = 0;
+      ALL_QUESTIONS.forEach(q => { if (state.answers[q.id] === q.ans) correct++; });
+      const total = ALL_QUESTIONS.length;
+      const pct = Math.round((correct / total) * 100);
+
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("resultsScreen").classList.remove("hidden");
+
+      $("scoreBig").textContent = `${correct} / ${total} (${pct}%)`;
+      $("scoreMsg").textContent = pct >= 90
+        ? "🏆 ممتاز! أداء رائع ومستوى متفوق — بارك الله فيك!"
+        : pct >= 75
+        ? "⭐ جيد جداً! راجع الأخطاء القليلة لتصل للدرجة النهائية."
+        : pct >= 55
+        ? "📘 بداية جيدة! راجع التعليلات بالأسفل وأعد المحاولة لتثبيت المعلومة."
+        : "💪 لا تتوقف! راجع الأسئلة وتعليلاتها جيداً ثم أعد الاختبار وستتحسن فوراً.";
+
+      // Auto-mark completed in platform localStorage
+      try {
+        const done = new Set(JSON.parse(localStorage.getItem("mm_done_items_v2") || "[]"));
+        done.add("Deen_Exam2_Unit2_Sec1_Platform.html");
+        localStorage.setItem("mm_done_items_v2", JSON.stringify([...done]));
+      } catch (e) {}
+
+      renderReview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = ALL_QUESTIONS.filter(q => {
+        const a = state.answers[q.id];
+        if (state.revFilter === "correct") return a === q.ans;
+        if (state.revFilter === "wrong") return a !== q.ans;
+        return true;
+      });
+      if (!items.length) {
+        list.innerHTML = `<div class="card" style="text-align:center;font-weight:800;">🎉 لا توجد عناصر في هذا التبويب!</div>`;
+        return;
+      }
+      list.innerHTML = items.map(q => {
+        const a = state.answers[q.id];
+        const status = a === undefined ? "skip" : (a === q.ans ? "ok" : "no");
+        const statusLbl = status === "ok" ? "✅ صحيحة" : (status === "no" ? "❌ خاطئة" : "⚪ لم تُجب");
+        return `
+          <div class="rev-card ${status}">
+            <div class="q-badges">
+              <span class="badge badge-num">سؤال ${q.id}</span>
+              <span class="badge badge-branch">${q.branch}</span>
+              <span class="badge" style="margin-right:auto;">${statusLbl}</span>
+            </div>
+            <div class="rev-q">${q.q}</div>
+            ${a !== undefined ? `<div class="rev-line ${status}">إجابتك: (${LETTERS[a]}) ${q.options[a]}</div>` : `<div class="rev-line">لم تختر إجابة</div>`}
+            ${status !== "ok" ? `<div class="rev-line ok">الإجابة الصحيحة: (${LETTERS[q.ans]}) ${q.options[q.ans]}</div>` : ""}
+            <div class="rev-reason">💡 <strong>التعليل:</strong> ${q.reason}</div>
+          </div>`;
+      }).join("");
+    }
+
+    $("startBtn").addEventListener("click", startExam);
+    $("retryBtn").addEventListener("click", startExam);
+    $("prevBtn").addEventListener("click", () => { if (state.idx > 0) { state.idx--; renderQuestion(); } });
+    $("nextBtn").addEventListener("click", () => { if (state.idx < ALL_QUESTIONS.length - 1) { state.idx++; renderQuestion(); } });
+    $("finishBtn").addEventListener("click", submitExam);
+    $("topSubmitBtn").addEventListener("click", submitExam);
+    document.querySelectorAll(".f-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.revFilter = tab.dataset.f;
+        document.querySelectorAll(".f-tab").forEach(t => t.classList.toggle("active", t === tab));
+        renderReview();
+      });
+    });
+  </script>
+  <script data-goatcounter="https://mahmoudmatter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064E3B" />
+  <title>امتحان القرآن والحديث والعقيدة والتجويد | الصف الأول الإعدادي — منصة الأستاذ محمود مطر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #064E3B;
+      --primary-dark: #022C22;
+      --primary-mid: #0F766E;
+      --gold: #D4A137;
+      --gold-bright: #F0C45C;
+      --gold-soft: #FEF7E6;
+      --bg: #F2F7F5;
+      --card: #FFFFFF;
+      --card-alt: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #D6E4DF;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --ok-border: #86EFAC;
+      --no: #B91C1C;
+      --no-bg: #FEE2E2;
+      --no-border: #FCA5A5;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(6, 78, 59, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #071311;
+      --card: #0E1F1C;
+      --card-alt: #132925;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #1E3A34;
+      --gold-soft: rgba(212, 161, 55, 0.16);
+      --ok: #4ADE80;
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-border: rgba(74, 222, 128, 0.45);
+      --no: #F87171;
+      --no-bg: rgba(185, 28, 28, 0.22);
+      --no-border: rgba(248, 113, 113, 0.45);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Cairo", "Segoe UI", "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, color 0.2s;
+    }
+    button, a { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 10px 14px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 14px rgba(2, 44, 34, 0.25);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .brand-title { font-size: 0.95rem; font-weight: 900; line-height: 1.25; }
+    .brand-sub { font-size: 0.72rem; color: #CCFBF1; font-weight: 600; }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .top-btn.home { background: #16A34A; border-color: rgba(134,239,172,0.55); }
+    .top-btn.submit { background: var(--gold); color: var(--primary-dark); border-color: var(--gold-bright); }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .pill.warn { background: #DC2626; border-color: #FCA5A5; }
+
+    .container {
+      max-width: 980px;
+      width: 100%;
+      margin: 18px auto 38px;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* Start Screen */
+    .start-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .kicker {
+      background: var(--gold-soft);
+      color: #92400E;
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+    [data-theme="dark"] .kicker { color: #FDE68A; }
+    .start-hero h1 { font-size: clamp(1.25rem, 3.6vw, 1.8rem); font-weight: 900; color: var(--text); line-height: 1.35; }
+    .start-hero p { font-size: 0.92rem; color: var(--muted); max-width: 640px; font-weight: 600; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin: 8px 0;
+    }
+    .meta-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .meta-box strong { display: block; font-size: 1.15rem; font-weight: 900; color: var(--primary-mid); }
+    [data-theme="dark"] .meta-box strong { color: #5EEAD4; }
+    .meta-box span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin: 6px 0 10px;
+    }
+    .mode-card {
+      text-align: right;
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .mode-card.active {
+      border-color: var(--primary-mid);
+      background: rgba(15, 118, 110, 0.08);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .mode-card strong { display: block; font-size: 0.95rem; font-weight: 900; color: var(--text); margin-bottom: 3px; }
+    .mode-card span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.15s, transform 0.12s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--primary-dark); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-lg { width: 100%; max-width: 360px; padding: 13px 24px; font-size: 1.02rem; }
+
+    /* Exam Progress & Question */
+    .prog-wrap { margin-bottom: 14px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+    .prog-track { height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-mid), var(--gold)); transition: width 0.25s; }
+
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+    .badge-num { background: var(--primary); color: #fff; }
+    .badge-branch { background: rgba(15, 118, 110, 0.14); color: var(--primary-mid); }
+    [data-theme="dark"] .badge-branch { color: #5EEAD4; }
+
+    .q-text { font-size: clamp(1.04rem, 2.5vw, 1.22rem); font-weight: 900; color: var(--text); line-height: 1.65; margin-bottom: 14px; }
+
+    .opts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary-mid); background: rgba(15,118,110,0.06); }
+    .opt-btn.selected { border-color: var(--primary-mid); background: rgba(15,118,110,0.12); box-shadow: 0 0 0 2px rgba(15,118,110,0.16); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-key { background: var(--primary-mid); border-color: var(--primary-mid); color: #fff; }
+    .opt-btn.correct .opt-key { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .opt-btn.wrong .opt-key { background: var(--no); border-color: var(--no); color: #fff; }
+
+    .instant-fb {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .instant-fb.ok { background: var(--ok-bg); border: 1.5px solid var(--ok-border); color: var(--text); }
+    .instant-fb.no { background: var(--no-bg); border: 1.5px solid var(--no-border); color: var(--text); }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Question Grid Navigator */
+    .q-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .q-dot.cur { border: 2px solid var(--gold); color: var(--text); }
+    .q-dot.ans { background: var(--primary-mid); border-color: var(--primary-mid); color: #fff; }
+    .q-dot.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .q-dot.no { background: var(--no); border-color: var(--no); color: #fff; }
+
+    /* Results & Review */
+    .score-box {
+      text-align: center;
+      padding: 22px 16px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-mid));
+      color: #fff;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .score-big { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 900; color: var(--gold-bright); line-height: 1.2; }
+    .score-msg { font-size: 1rem; font-weight: 800; margin-top: 6px; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .f-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .f-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .rev-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-right: 5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .rev-card.ok { border-right-color: var(--ok); }
+    .rev-card.no { border-right-color: var(--no); }
+    .rev-card.skip { border-right-color: var(--gold); }
+    .rev-q { font-size: 0.96rem; font-weight: 900; margin: 6px 0 8px; }
+    .rev-line { font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
+    .rev-line.ok { color: var(--ok); }
+    .rev-line.no { color: var(--no); }
+    .rev-reason {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .footer {
+      background: var(--primary-dark);
+      color: #CBD5E1;
+      border-top: 3px solid var(--gold);
+      padding: 14px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: auto;
+    }
+    .footer strong { color: var(--gold-bright); }
+
+    @media (max-width: 640px) {
+      .meta-grid { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .card { padding: 15px; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">🕌 تربية إسلامية</span>
+        <div>
+          <div class="brand-title">امتحان القرآن والحديث والعقيدة والتجويد</div>
+          <div class="brand-sub">الصف الأول الإعدادي • منصة الأستاذ محمود مطر التعليمية</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="answeredPill" class="pill hidden">0 / 40</span>
+        <span id="timerPill" class="pill hidden">⏱️ 30:00</span>
+        <button id="topSubmitBtn" type="button" class="top-btn submit hidden">إنهاء وتصحيح</button>
+        <button id="themeBtn" type="button" class="top-btn" aria-label="الوضع الليلي">🌙</button>
+        <a class="top-btn home" href="index.html#prep1">🏠 العودة للمنصة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card start-hero">
+      <span class="kicker">🕌 التربية الدينية الإسلامية • الصف الأول الإعدادي</span>
+      <h1>امتحان القرآن والحديث والعقيدة والتجويد</h1>
+      <p>بنك أسئلة تفاعلي شامل لسورتي التحريم والطلاق، والأحاديث النبوية المقررة، وأسماء الله الحسنى (المغيث، الكريم، الحكيم)، وأحكام التجويد ومخارج الحروف</p>
+
+      <div class="meta-grid">
+        <div class="meta-box"><strong>40 سؤالاً</strong><span>اختيار من متعدد</span></div>
+        <div class="meta-box"><strong>متوازن 100%</strong><span>أ • ب • ج • د</span></div>
+        <div class="meta-box"><strong>تعليل فوري</strong><span>لكل سؤال</span></div>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card active" data-mode="study">
+          <strong>⚡ وضع التدريب والمذاكرة</strong>
+          <span>تصحيح فوري وتعليل وتغذية راجعة بعد كل سؤال مباشرة.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam">
+          <strong>⏱️ وضع الامتحان الرسمي</strong>
+          <span>محاكاة لامتحان نصف العام بمؤقت 30 دقيقة وتقرير نهائي مفصل.</span>
+        </button>
+      </div>
+
+      <button type="button" id="startBtn" class="btn btn-primary btn-lg">ابدأ الاختبار الآن ←</button>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section id="examScreen" class="hidden">
+      <div class="prog-wrap">
+        <div class="prog-meta">
+          <span id="progLabel">السؤال 1 من 40</span>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="q-badges">
+          <span id="qNumBadge" class="badge badge-num">سؤال 1</span>
+          <span id="qBranchBadge" class="badge badge-branch">—</span>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="optsWrap" class="opts"></div>
+        <div id="instantFb" class="instant-fb hidden"></div>
+
+        <div class="nav-row">
+          <button type="button" id="prevBtn" class="btn btn-outline">→ السابق</button>
+          <button type="button" id="finishBtn" class="btn btn-gold">إنهاء وعرض النتيجة ✓</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">التالي ←</button>
+        </div>
+
+        <div id="qMap" class="q-map" aria-label="خريطة الأسئلة"></div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="hidden">
+      <div class="score-box">
+        <div>النتيجة النهائية — امتحان القرآن والحديث والعقيدة والتجويد</div>
+        <div id="scoreBig" class="score-big">0 / 40</div>
+        <div id="scoreMsg" class="score-msg"></div>
+        <div style="margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="retryBtn" class="btn btn-gold">🔄 إعادة الاختبار</button>
+          <a class="btn btn-outline" style="background:#fff;color:#064E3B;" href="index.html#prep1">🏠 العودة للمنصة</a>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="f-tab active" data-f="all">الكل (40)</button>
+        <button type="button" class="f-tab" data-f="wrong">الأخطاء والمتروك فقط</button>
+        <button type="button" class="f-tab" data-f="correct">الإجابات الصحيحة</button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • التربية الدينية الإسلامية • الصف الأول الإعدادي • واتساب: 01224418718
+  </footer>
+
+  <script>
+    const ALL_QUESTIONS = [
+  {
+    "id": 1,
+    "branch": "سورة التحريم",
+    "q": "سورة التحريم سورة مدنية ترتيبها في المصحف الشريف رقم:",
+    "options": [
+      "٦٥ بعد التغابن وقبل الطلاق",
+      "٦٦ بعد الطلاق وقبل الملك",
+      "٦٤ بعد المنافقون وقبل الطلاق",
+      "٦٧ بعد الملك وقبل القلم"
+    ],
+    "ans": 1,
+    "reason": "سورة التحريم مدنية، عدد آياتها 12 آية، وترتيبها (66) آخر سورة في الجزء الثامن والعشرين."
+  },
+  {
+    "id": 2,
+    "branch": "سورة التحريم",
+    "q": "سبب نزول الآيات الأولى من سورة التحريم هو:",
+    "options": [
+      "تحريم النبي ﷺ شيئًا أحلّه الله له",
+      "تحريم أحد الصحابة طعامًا على نفسه",
+      "خلاف الصحابة حول فهم آية قرآنية",
+      "رفض المشركين بعض أحكام الزواج"
+    ],
+    "ans": 0,
+    "reason": "نزلت معاتبةً لطيفة حين حرّم النبي ﷺ على نفسه ما أحل الله له ابتغاء مرضاة أزواجه."
+  },
+  {
+    "id": 3,
+    "branch": "سورة التحريم",
+    "q": "المعنى الصحيح لعبارة ﴿تَحِلَّةَ أَيْمَانِكُمْ﴾ في سورة التحريم هو:",
+    "options": [
+      "الاستغفار بعد الحلف فقط",
+      "الحلف بالله عند الضرورة",
+      "تحليل ما حرّمه الله تعالى",
+      "الكفارة عن اليمين"
+    ],
+    "ans": 3,
+    "reason": "فرض الله للمسلمين كفارة اليمين مخرجًا لمن حلف على ترك أمر مباح."
+  },
+  {
+    "id": 4,
+    "branch": "سورة التحريم",
+    "q": "حكم تحريم الإنسان على نفسه شيئًا أحلّه الله تعالى له:",
+    "options": [
+      "لا يجوز شرعًا",
+      "يجوز في جميع الأحوال",
+      "يجوز لإرضاء الأهل فقط",
+      "يستحب للزهد والتقشف"
+    ],
+    "ans": 0,
+    "reason": "لا يجوز للإنسان أن يحرم على نفسه ما أحل الله له."
+  },
+  {
+    "id": 5,
+    "branch": "سورة التحريم",
+    "q": "المقصود بقوله تعالى ﴿عَلَيْهَا مَلَائِكَةٌ غِلَاظٌ شِدَادٌ﴾ هم:",
+    "options": [
+      "الملائكة الكرام الكاتبون",
+      "ملائكة الرحمة والمغفرة",
+      "حملة العرش يوم القيامة",
+      "ملائكة العذاب خزنة النار"
+    ],
+    "ans": 3,
+    "reason": "هم ملائكة العذاب الموكلون بنار جهنم، لا يعصون الله ما أمرهم ويفعلون ما يؤمرون."
+  },
+  {
+    "id": 6,
+    "branch": "سورة التحريم",
+    "q": "ضرب الله مثلاً للذين كفروا في سورة التحريم بزوجتَي:",
+    "options": [
+      "أبي جهل وأبي لهب بمكة",
+      "فرعون وهامان في مصر",
+      "نوح ولوط عليهما السلام",
+      "إبراهيم وموسى عليهما السلام"
+    ],
+    "ans": 2,
+    "reason": "قال تعالى: ﴿ضَرَبَ اللَّهُ مَثَلًا لِّلَّذِينَ كَفَرُوا امْرَأَتَ نُوحٍ وَامْرَأَتَ لُوطٍ﴾."
+  },
+  {
+    "id": 7,
+    "branch": "سورة التحريم",
+    "q": "المقصود بقوله تعالى ﴿فَخَانَتَاهُمَا﴾ في حق امرأتي نوح ولوط هو:",
+    "options": [
+      "الخيانة في حفظ الودائع",
+      "الخيانة في شؤون العمل",
+      "الخيانة في الدين والعقيدة",
+      "الخيانة في المال والتجارة"
+    ],
+    "ans": 2,
+    "reason": "المراد خيانتهما في الدين حيث كانتا على غير دينهما ولم تؤمنا بدعوتهما."
+  },
+  {
+    "id": 8,
+    "branch": "سورة التحريم",
+    "q": "معنى ﴿صَغَتْ قُلُوبُكُمَا﴾ في سورة التحريم:",
+    "options": [
+      "توقفت قلوبكما عن الخوف",
+      "مالت قلوبكما عن حقه عليكما",
+      "خشعت قلوبكما لذكر الله",
+      "سكنت قلوبكما بعد العتاب"
+    ],
+    "ans": 1,
+    "reason": "«صغت قلوبكما» تعني مالت قلوبكما عن الواجب عليكما تجاه النبي ﷺ."
+  },
+  {
+    "id": 9,
+    "branch": "سورة التحريم",
+    "q": "ماذا طلبت امرأة فرعون من الله تعالى كما ورد في سورة التحريم؟",
+    "options": [
+      "بيتًا في الجنة ونجاةً من فرعون",
+      "ملكًا عظيمًا ونصرًا في الدنيا",
+      "مالاً وفيرًا وولدًا صالحًا",
+      "سلطة واسعة وحكمًا على مصر"
+    ],
+    "ans": 0,
+    "reason": "قالت: ﴿رَبِّ ابْنِ لِي عِندَكَ بَيْتًا فِي الْجَنَّةِ وَنَجِّنِي مِن فِرْعَوْنَ وَعَمَلِهِ﴾."
+  },
+  {
+    "id": 10,
+    "branch": "سورة التحريم",
+    "q": "معنى كلمة ﴿سَائِحَاتٍ﴾ في قوله تعالى ﴿مُسْلِمَاتٍ مُّؤْمِنَاتٍ قَانِتَاتٍ تَائِبَاتٍ عَابِدَاتٍ سَائِحَاتٍ﴾:",
+    "options": [
+      "متعلمات للعلوم الدنيوية",
+      "مسافرات للتنزه في البلاد",
+      "مهاجرات أو صائمات في طاعة الله",
+      "مقيمات في بيوتهن لا يخرجن"
+    ],
+    "ans": 2,
+    "reason": "فسّرها الكتاب المدرسي بـ (مهاجرات)، وتُطلق أيضًا على الصائمات الملازمات للطاعة."
+  },
+  {
+    "id": 11,
+    "branch": "سورة الطلاق",
+    "q": "سورة الطلاق سورة مدنية وتُعرف أيضًا باسم:",
+    "options": [
+      "سورة النساء الكبرى",
+      "سورة الأحكام المدنية",
+      "سورة الأسرة المسلمة",
+      "سورة النساء الصغرى"
+    ],
+    "ans": 3,
+    "reason": "سُميت بسورة النساء الصغرى لتقاربها في الموضوع مع سورة النساء الكبرى في أحكام الأسرة."
+  },
+  {
+    "id": 12,
+    "branch": "سورة الطلاق",
+    "q": "الحكم القرآني لمن يتعدى حدود الله في أحكام الطلاق أنه:",
+    "options": [
+      "قد ظلم نفسه بمخالفة الشرع",
+      "لا إثم عليه إذا كان غاضبًا",
+      "تُسقط عنه النفقة والسكنى",
+      "يُباح له إخراج زوجته فورًا"
+    ],
+    "ans": 0,
+    "reason": "قال تعالى: ﴿وَمَن يَتَعَدَّ حُدُودَ اللَّهِ فَقَدْ ظَلَمَ نَفْسَهُ﴾."
+  },
+  {
+    "id": 13,
+    "branch": "سورة الطلاق",
+    "q": "أمر الله تعالى عند وقوع الطلاق بالنسبة لبيت الزوجية بـ:",
+    "options": [
+      "خروج المرأة من بيتها فور الطلاق",
+      "عدم إخراج المرأة إلا بفاحشة مبينة",
+      "إمساكها بعد الطلاق جبرًا دون رضا",
+      "إلزامها بالسفر إلى بيت أهلها فورًا"
+    ],
+    "ans": 1,
+    "reason": "قال تعالى: ﴿لَا تُخْرِجُوهُنَّ مِن بُيُوتِهِنَّ وَلَا يَخْرُجْنَ إِلَّا أَن يَأْتِينَ بِفَاحِشَةٍ مُّبَيِّنَةٍ﴾."
+  },
+  {
+    "id": 14,
+    "branch": "سورة الطلاق",
+    "q": "الحكمة من أمر الله بإحضار شاهدَين عدلَين عند الطلاق أو الرجعة هي:",
+    "options": [
+      "منع المرأة من العودة لزوجها",
+      "إثبات الخطأ على أحد الطرفين",
+      "حفظ الحقوق وتوثيق القرار",
+      "إشهار الخلاف بين الجيران"
+    ],
+    "ans": 2,
+    "reason": "قال تعالى: ﴿وَأَشْهِدُوا ذَوَيْ عَدْلٍ مِّنكُمْ﴾ حفظًا للحقوق وتوثيقًا للطلاق أو الرجعة."
+  },
+  {
+    "id": 15,
+    "branch": "سورة الطلاق",
+    "q": "عدة المرأة الحامل المطلقة تنتهي كما بيّنت سورة الطلاق بـ:",
+    "options": [
+      "مضي أربعة أشهر",
+      "وضع حملها",
+      "مضي ثلاثة أشهر",
+      "مضي سنة كاملة"
+    ],
+    "ans": 1,
+    "reason": "قال تعالى: ﴿وَأُولَاتُ الْأَحْمَالِ أَجَلُهُنَّ أَن يَضَعْنَ حَمْلَهُنَّ﴾."
+  },
+  {
+    "id": 16,
+    "branch": "سورة الطلاق",
+    "q": "يكون الإنفاق على المطلقة الحامل وفقًا للآية السابعة من سورة الطلاق:",
+    "options": [
+      "حسب حالة أبيها المادية فقط",
+      "بمبلغ ثابت موحد على كل زوج",
+      "على أهل المرأة طوال مدة الحمل",
+      "حسب سعة الزوج وقدرته المالية"
+    ],
+    "ans": 3,
+    "reason": "قال تعالى: ﴿لِيُنفِقْ ذُو سَعَةٍ مِّن سَعَتِهِ وَمَن قُدِرَ عَلَيْهِ رِزْقُهُ فَلْيُنفِقْ مِمَّا آتَاهُ اللَّهُ﴾."
+  },
+  {
+    "id": 17,
+    "branch": "سورة الطلاق",
+    "q": "يفيد قوله تعالى ﴿سَيَجْعَلُ اللَّهُ بَعْدَ عُسْرٍ يُسْرًا﴾:",
+    "options": [
+      "وجوب زيادة الإنفاق على الأهل",
+      "التحذير من عاقبة الطلاق فقط",
+      "انقطاع الصعوبات عن المؤمنين",
+      "البشارة بقرب الفرج بعد الضيق"
+    ],
+    "ans": 3,
+    "reason": "الآية دعوة للتفاؤل وبشارة من الله بأن الفرج قريب وأن الضيق لا يدوم."
+  },
+  {
+    "id": 18,
+    "branch": "سورة الطلاق",
+    "q": "معنى قوله تعالى ﴿إِنِ ارْتَبْتُمْ﴾ في آية العدة من سورة الطلاق:",
+    "options": [
+      "إن عجزتم عن النفقة عليهن",
+      "إن شككتم في حكم عدتهن",
+      "إن عزمتم على إرجاعهن",
+      "إن اتفقتم على الفراق"
+    ],
+    "ans": 1,
+    "reason": "«إن ارتبتم» أي إن شككتم في مدة عدة النساء اللاتي يئسن من المحيض فعدتهن ثلاثة أشهر."
+  },
+  {
+    "id": 19,
+    "branch": "الحديث الشريف",
+    "q": "الدعاء الذي أوصى به النبي ﷺ ابنته فاطمة رضي الله عنها صباحًا ومساءً:",
+    "options": [
+      "يا حي يا قيوم برحمتك أستغيث",
+      "ربنا آتنا في الدنيا حسنة فقط",
+      "اللهم إني أعوذ بك من الكسل فقط",
+      "سبحان الله وبحمده مئة مرة"
+    ],
+    "ans": 0,
+    "reason": "أوصاها بقول: «يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين»."
+  },
+  {
+    "id": 20,
+    "branch": "الحديث الشريف",
+    "q": "معنى قوله ﷺ «فِي كُلِّ ذَاتِ كَبِدٍ رَطْبَةٍ أَجْرٌ» في حديث سقي الكلب:",
+    "options": [
+      "في إطعام الفقراء وحدهم أجر",
+      "في سقي الإبل والغنم فقط أجر",
+      "في الإحسان لكل كائن حي أجر",
+      "في تربية الحيوانات الأليفة فقط"
+    ],
+    "ans": 2,
+    "reason": "«ذات كبد رطبة» كناية عن كل كائن حي فيه روح، فالإحسان إليه فيه أجر عظيم."
+  },
+  {
+    "id": 21,
+    "branch": "الحديث الشريف",
+    "q": "معنى كلمة (خَشَاشِ الْأَرْضِ) في حديث المرأة التي حبست الهرة:",
+    "options": [
+      "أوراق الشجر المتساقطة",
+      "أشجار الغابات الكبيرة",
+      "حشرات الأرض وهَوامّها",
+      "ثمار البساتين والحقول"
+    ],
+    "ans": 2,
+    "reason": "خشاش الأرض هي الحشرات والصغار التي تقتات عليها القطة، و«هزلًا» أي من شدة الضعف."
+  },
+  {
+    "id": 22,
+    "branch": "الحديث الشريف",
+    "q": "قال ﷺ: «إن الله يحب أن تُؤتى رُخصه كما يحب أن تُؤتى عزائمه»، المقصود بـ (العزائم):",
+    "options": [
+      "الفرائض والأحكام الأصلية",
+      "التخفيفات عند المشقة فقط",
+      "النوافل والسنن المستحبة",
+      "الأدعية المأثورة في السفر"
+    ],
+    "ans": 0,
+    "reason": "الرخصة هي التخفيف عند العذر، والعزائم هي الفرائض والأحكام الأصلية."
+  },
+  {
+    "id": 23,
+    "branch": "الحديث الشريف",
+    "q": "يرشدنا حديث «إذا قامت الساعة وبيد أحدكم فسيلة فليغرسها» إلى قيمة:",
+    "options": [
+      "انتظار النتائج السريعة دائمًا",
+      "العطاء والعمل الإيجابي الدائم",
+      "التوقف عن العمل عند الشدائد",
+      "الاقتصار على الزراعة كمهنة"
+    ],
+    "ans": 1,
+    "reason": "الفسيلة هي النبتة الصغيرة، والحديث يعلمنا الاستمرار في الخير والإعمار حتى آخر لحظة."
+  },
+  {
+    "id": 24,
+    "branch": "الحديث الشريف",
+    "q": "النهي النبوي في حديث «لا يبولن أحدكم في الماء الدائم الذي لا يجري» يهدف إلى:",
+    "options": [
+      "توفير المياه لري الأراضي فقط",
+      "الاغتسال من مياه الأنهار فقط",
+      "منع السباحة في البحيرات كلها",
+      "حماية المياه الراكدة من التلوث"
+    ],
+    "ans": 3,
+    "reason": "حذّر الإسلام من تلويث المياه الراكدة التي لا تجري حمايةً للبيئة وصحة الإنسان."
+  },
+  {
+    "id": 25,
+    "branch": "الحديث الشريف",
+    "q": "المراد بـ (لَغَطُهُ) في حديث دعاء كفارة المجلس:",
+    "options": [
+      "انخفاض الصوت أثناء التحدث",
+      "تلاوة القرآن في أثناء الجلوس",
+      "كثرة الكلام الذي لا فائدة فيه",
+      "الصمت الطويل مع الحاضرين"
+    ],
+    "ans": 2,
+    "reason": "اللغط هو الجلبة والكلام غير المفيد، ودعاء كفارة المجلس يمحو الزلات الصغيرة في المجلس."
+  },
+  {
+    "id": 26,
+    "branch": "الحديث الشريف",
+    "q": "معنى كلمة (بَوَائِقَهُ) في قوله ﷺ «الذي لا يأمن جاره بوائقه»:",
+    "options": [
+      "شروره وأذاه",
+      "زياراته المتكررة",
+      "أصواته المرتفعة",
+      "أسراره الخاصة"
+    ],
+    "ans": 0,
+    "reason": "بوائقه أي شروره وغوائله وأذاه، وفي الحديث تحذير شديد من إيذاء الجار."
+  },
+  {
+    "id": 27,
+    "branch": "العقيدة",
+    "q": "أنقذ الله تعالى نبيه يوسف عليه السلام عندما استغاث به من:",
+    "options": [
+      "الطوفان الذي أغرق الكافرين",
+      "النار التي أوقدها له قومه",
+      "بطن الحوت في ظلمات البحر",
+      "البئر والسجن ومكر الظالمين"
+    ],
+    "ans": 3,
+    "reason": "أغاث الله يوسف عليه السلام ونجاه من البئر والسجن، بينما نجى يونس من الحوت وإبراهيم من النار."
+  },
+  {
+    "id": 28,
+    "branch": "العقيدة",
+    "q": "أمدّ الله تعالى النبي ﷺ والمؤمنين في غزوة بدر حين استغاثوا به بـ:",
+    "options": [
+      "ألف من الملائكة مُردفين",
+      "جيش من قبائل الطائف",
+      "ألف من المقاتلين من مكة",
+      "أربعة آلاف من الفرسان"
+    ],
+    "ans": 0,
+    "reason": "استغاث النبي ﷺ بربه في بدر فأمده الله بألف من الملائكة."
+  },
+  {
+    "id": 29,
+    "branch": "العقيدة",
+    "q": "الآية التي تدل على كرم الله تعالى في رزق الإنسان من السماء هي:",
+    "options": [
+      "قُلْ هُوَ اللَّهُ أَحَدٌ",
+      "وَفِي السَّمَاءِ رِزْقُكُمْ وَمَا تُوعَدُونَ",
+      "إِنَّ اللَّهَ غَفُورٌ رَّحِيمٌ",
+      "وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا"
+    ],
+    "ans": 1,
+    "reason": "قوله تعالى ﴿وَفِي السَّمَاءِ رِزْقُكُمْ وَمَا تُوعَدُونَ﴾ يبرز سعة كرم الله ورزقه لعباده."
+  },
+  {
+    "id": 30,
+    "branch": "العقيدة",
+    "q": "يدل اسم الله تعالى (الحكيم) على:",
+    "options": [
+      "المغفرة لمن لم يتب عن ذنبه",
+      "الرزق المادي في الدنيا فقط",
+      "القدرة على الخلق دون تشريع",
+      "كمال العدل وإحكام التدبير"
+    ],
+    "ans": 3,
+    "reason": "الحكمة هي وضع الشيء في موضعه الصحيح، واسم الله الحكيم يدل على كمال العدل وإحكام التدبير."
+  },
+  {
+    "id": 31,
+    "branch": "العقيدة",
+    "q": "أيٌّ مما يلي يُعدّ من ثمرات التحلي بالحكمة في حياة الإنسان؟",
+    "options": [
+      "العيش دون تفكير في العواقب",
+      "اتباع الهوى دون ضوابط شرعية",
+      "تحقيق العدل والتوازن في الأمور",
+      "التسرع في إصدار القرارات"
+    ],
+    "ans": 2,
+    "reason": "الحكمة ميزان دقيق يحفظ للإنسان توازنه ويحقق العدل والاستقامة في المجتمع."
+  },
+  {
+    "id": 32,
+    "branch": "العقيدة",
+    "q": "أيٌّ مما يلي لا يُعدّ من تجليات حكمة الله تعالى في الكون والشرع؟",
+    "options": [
+      "خلق الكون بنظام دقيق متناسق",
+      "فرض تشريعات دون غاية أو نفع",
+      "وضع الشرائع التي تحمي الإنسان",
+      "تسخير المخلوقات لخدمة البشر"
+    ],
+    "ans": 1,
+    "reason": "من حكمة الله تعالى أنه لا يشرّع أمرًا إلا لحكمة ومصلحة، ولا يأمر بما فيه ضرر للعباد."
+  },
+  {
+    "id": 33,
+    "branch": "التجويد",
+    "q": "معنى التجويد في اللغة العربية:",
+    "options": [
+      "التحسين والإتقان",
+      "السرعة في القراءة",
+      "التفخيم والترقيق",
+      "التفسير والتوضيح"
+    ],
+    "ans": 0,
+    "reason": "التجويد لغة هو التحسين والإتقان، واصطلاحًا إخراج كل حرف من مخرجه مع إعطائه حقه ومستحقه."
+  },
+  {
+    "id": 34,
+    "branch": "التجويد",
+    "q": "مرتبة التلاوة التي تعني القراءة بتمهل وبطء شديد للتعليم وإعطاء كل حرف حقه هي:",
+    "options": [
+      "الحدر",
+      "التحقيق",
+      "الوصل",
+      "التدوير"
+    ],
+    "ans": 1,
+    "reason": "مراتب التلاوة ثلاث: التحقيق (أبطؤها وأدقها للتعليم)، والتدوير (متوسطة)، والحدر (سريعة مع مراعاة التجويد)."
+  },
+  {
+    "id": 35,
+    "branch": "التجويد",
+    "q": "تُسمى القراءة السريعة للقرآن الكريم مع الحفاظ على قواعد التجويد:",
+    "options": [
+      "المد اللازم",
+      "التدوير",
+      "التحقيق",
+      "الحدر"
+    ],
+    "ans": 3,
+    "reason": "الحدر هو الإسراع في القراءة مع المحافظة التامة على أحكام التجويد ومخارج الحروف."
+  },
+  {
+    "id": 36,
+    "branch": "التجويد",
+    "q": "عدد الحروف الحلقية التي تخرج من الحلق هو:",
+    "options": [
+      "ستة أحرف",
+      "ثمانية أحرف",
+      "خمسة أحرف",
+      "أربعة أحرف"
+    ],
+    "ans": 0,
+    "reason": "الحروف الحلقية ستة: الهمزة والهاء (أقصى الحلق)، والعين والحاء (وسطه)، والغين والخاء (أدناه)."
+  },
+  {
+    "id": 37,
+    "branch": "التجويد",
+    "q": "الحرف الذي يخرج من أقصى اللسان فيما يلي هو:",
+    "options": [
+      "الضاد",
+      "السين",
+      "القاف",
+      "اللام"
+    ],
+    "ans": 2,
+    "reason": "يخرج من أقصى اللسان حرفا القاف والكاف."
+  },
+  {
+    "id": 38,
+    "branch": "التجويد",
+    "q": "تخرج الحروف الثلاثة (الجيم، الشين، الياء غير المدية) من:",
+    "options": [
+      "طرف اللسان",
+      "وسط اللسان",
+      "حافة اللسان",
+      "أقصى اللسان"
+    ],
+    "ans": 1,
+    "reason": "وسط اللسان مخرج لحروف (ج، ش، ي)."
+  },
+  {
+    "id": 39,
+    "branch": "التجويد",
+    "q": "يخرج حرف الضاد (ض) من:",
+    "options": [
+      "طرف اللسان مع الثنايا العليا",
+      "وسط اللسان مع وسط الحلق",
+      "حافة اللسان مع الأضراس العليا",
+      "أقصى اللسان مع الحنك الأعلى"
+    ],
+    "ans": 2,
+    "reason": "يخرج حرف الضاد من إحدى حافتي اللسان أو كلتيهما مع ما يحاذيها من الأضراس العليا."
+  },
+  {
+    "id": 40,
+    "branch": "التجويد",
+    "q": "الموضع الذي ينقطع عنده الصوت ويخرج منه الحرف عند النطق به يُسمى:",
+    "options": [
+      "صفة الحرف",
+      "حكم الوقف",
+      "مرتبة التلاوة",
+      "مخرج الحرف"
+    ],
+    "ans": 3,
+    "reason": "مخرج الحرف هو الموضع الذي يخرج منه الحرف ويتميز به عن غيره، ومواضع اللسان الرئيسية أربعة."
+  }
+];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const state = {
+      mode: "study",
+      idx: 0,
+      answers: {},
+      timerId: null,
+      secondsLeft: 30 * 60,
+      revFilter: "all"
+    };
+    const $ = (id) => document.getElementById(id);
+
+    // Theme
+    (function initTheme() {
+      try {
+        const t = localStorage.getItem("mm_theme_v2");
+        if (t === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          $("themeBtn").textContent = "☀️";
+        }
+      } catch (e) {}
+    })();
+    $("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      $("themeBtn").textContent = cur === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem("mm_theme_v2", cur); } catch (e) {}
+    });
+
+    document.querySelectorAll(".mode-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-card").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    function startExam() {
+      state.idx = 0;
+      state.answers = {};
+      state.secondsLeft = 30 * 60;
+      clearInterval(state.timerId);
+
+      $("startScreen").classList.add("hidden");
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("answeredPill").classList.remove("hidden");
+      $("topSubmitBtn").classList.remove("hidden");
+
+      if (state.mode === "exam") {
+        $("timerPill").classList.remove("hidden");
+        updateTimerUI();
+        state.timerId = setInterval(() => {
+          state.secondsLeft--;
+          updateTimerUI();
+          if (state.secondsLeft <= 0) submitExam();
+        }, 1000);
+      } else {
+        $("timerPill").classList.add("hidden");
+      }
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.max(0, Math.floor(state.secondsLeft / 60))).padStart(2, "0");
+      const s = String(Math.max(0, state.secondsLeft % 60)).padStart(2, "0");
+      $("timerPill").textContent = `⏱️ ${m}:${s}`;
+      $("timerPill").classList.toggle("warn", state.secondsLeft <= 180);
+    }
+
+    function renderQuestion() {
+      const q = ALL_QUESTIONS[state.idx];
+      const total = ALL_QUESTIONS.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      $("answeredPill").textContent = `${answeredCount} / ${total}`;
+      $("progLabel").textContent = `السؤال ${state.idx + 1} من ${total}`;
+      $("progPct").textContent = `${pct}%`;
+      $("progFill").style.width = `${pct}%`;
+
+      $("qNumBadge").textContent = `سؤال ${state.idx + 1}`;
+      $("qBranchBadge").textContent = q.branch;
+      $("qText").textContent = q.q;
+
+      const chosen = state.answers[q.id];
+      const showStudyResult = state.mode === "study" && chosen !== undefined;
+
+      $("optsWrap").innerHTML = q.options.map((opt, oIdx) => {
+        let cls = "opt-btn";
+        if (showStudyResult) {
+          if (oIdx === q.ans) cls += " correct";
+          else if (oIdx === chosen) cls += " wrong";
+        } else if (oIdx === chosen) {
+          cls += " selected";
+        }
+        return `
+          <button type="button" class="${cls}" data-opt="${oIdx}">
+            <span class="opt-key">${LETTERS[oIdx]}</span>
+            <span>${opt}</span>
+          </button>`;
+      }).join("");
+
+      $("optsWrap").querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.opt);
+          if (state.mode === "study" && state.answers[q.id] !== undefined) return;
+          state.answers[q.id] = picked;
+          renderQuestion();
+        });
+      });
+
+      const fb = $("instantFb");
+      if (showStudyResult) {
+        const isOk = chosen === q.ans;
+        fb.className = "instant-fb " + (isOk ? "ok" : "no");
+        fb.innerHTML = isOk
+          ? `✅ <strong>إجابة صحيحة!</strong> — ${q.reason}`
+          : `❌ <strong>الإجابة الصحيحة: (${LETTERS[q.ans]}) ${q.options[q.ans]}</strong> — ${q.reason}`;
+      } else {
+        fb.className = "instant-fb hidden";
+      }
+
+      $("prevBtn").disabled = state.idx === 0;
+      $("nextBtn").disabled = state.idx === total - 1;
+
+      $("qMap").innerHTML = ALL_QUESTIONS.map((item, i) => {
+        let cls = "q-dot";
+        if (i === state.idx) cls += " cur";
+        const a = state.answers[item.id];
+        if (a !== undefined) {
+          if (state.mode === "study") cls += (a === item.ans ? " ok" : " no");
+          else cls += " ans";
+        }
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join("");
+
+      $("qMap").querySelectorAll(".q-dot").forEach(dot => {
+        dot.addEventListener("click", () => { state.idx = Number(dot.dataset.jump); renderQuestion(); });
+      });
+    }
+
+    function submitExam() {
+      clearInterval(state.timerId);
+      let correct = 0;
+      ALL_QUESTIONS.forEach(q => { if (state.answers[q.id] === q.ans) correct++; });
+      const total = ALL_QUESTIONS.length;
+      const pct = Math.round((correct / total) * 100);
+
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("resultsScreen").classList.remove("hidden");
+
+      $("scoreBig").textContent = `${correct} / ${total} (${pct}%)`;
+      $("scoreMsg").textContent = pct >= 90
+        ? "🏆 ممتاز! أداء رائع ومستوى متفوق — بارك الله فيك!"
+        : pct >= 75
+        ? "⭐ جيد جداً! راجع الأخطاء القليلة لتصل للدرجة النهائية."
+        : pct >= 55
+        ? "📘 بداية جيدة! راجع التعليلات بالأسفل وأعد المحاولة لتثبيت المعلومة."
+        : "💪 لا تتوقف! راجع الأسئلة وتعليلاتها جيداً ثم أعد الاختبار وستتحسن فوراً.";
+
+      // Auto-mark completed in platform localStorage
+      try {
+        const done = new Set(JSON.parse(localStorage.getItem("mm_done_items_v2") || "[]"));
+        done.add("Deen_Exam2_Quran_Aqeeda_Prep1_Platform.html");
+        localStorage.setItem("mm_done_items_v2", JSON.stringify([...done]));
+      } catch (e) {}
+
+      renderReview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = ALL_QUESTIONS.filter(q => {
+        const a = state.answers[q.id];
+        if (state.revFilter === "correct") return a === q.ans;
+        if (state.revFilter === "wrong") return a !== q.ans;
+        return true;
+      });
+      if (!items.length) {
+        list.innerHTML = `<div class="card" style="text-align:center;font-weight:800;">🎉 لا توجد عناصر في هذا التبويب!</div>`;
+        return;
+      }
+      list.innerHTML = items.map(q => {
+        const a = state.answers[q.id];
+        const status = a === undefined ? "skip" : (a === q.ans ? "ok" : "no");
+        const statusLbl = status === "ok" ? "✅ صحيحة" : (status === "no" ? "❌ خاطئة" : "⚪ لم تُجب");
+        return `
+          <div class="rev-card ${status}">
+            <div class="q-badges">
+              <span class="badge badge-num">سؤال ${q.id}</span>
+              <span class="badge badge-branch">${q.branch}</span>
+              <span class="badge" style="margin-right:auto;">${statusLbl}</span>
+            </div>
+            <div class="rev-q">${q.q}</div>
+            ${a !== undefined ? `<div class="rev-line ${status}">إجابتك: (${LETTERS[a]}) ${q.options[a]}</div>` : `<div class="rev-line">لم تختر إجابة</div>`}
+            ${status !== "ok" ? `<div class="rev-line ok">الإجابة الصحيحة: (${LETTERS[q.ans]}) ${q.options[q.ans]}</div>` : ""}
+            <div class="rev-reason">💡 <strong>التعليل:</strong> ${q.reason}</div>
+          </div>`;
+      }).join("");
+    }
+
+    $("startBtn").addEventListener("click", startExam);
+    $("retryBtn").addEventListener("click", startExam);
+    $("prevBtn").addEventListener("click", () => { if (state.idx > 0) { state.idx--; renderQuestion(); } });
+    $("nextBtn").addEventListener("click", () => { if (state.idx < ALL_QUESTIONS.length - 1) { state.idx++; renderQuestion(); } });
+    $("finishBtn").addEventListener("click", submitExam);
+    $("topSubmitBtn").addEventListener("click", submitExam);
+    document.querySelectorAll(".f-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.revFilter = tab.dataset.f;
+        document.querySelectorAll(".f-tab").forEach(t => t.classList.toggle("active", t === tab));
+        renderReview();
+      });
+    });
+  </script>
+  <script data-goatcounter="https://mahmoudmatter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
