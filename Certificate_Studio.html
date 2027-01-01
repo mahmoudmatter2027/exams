@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0D223D" />
   <title>استوديو شهادة بطل المنصة المذهّبة | منصة الأستاذ محمود مطر التعليمية</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="منصة مطر" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -364,7 +371,7 @@
 
         <div class="field">
           <label for="inName">اسم الطالب / الطالبة (ثلاثي أو رباعي)</label>
-          <input type="text" id="inName" value="يوسف أحمد محمود" placeholder="اكتب اسمك هنا ليظهر بالذهب..." maxlength="48" />
+          <input type="text" id="inName" value="" placeholder="اكتب اسمك هنا ليظهر بالذهب..." maxlength="48" />
         </div>
 
         <div class="field">
@@ -540,7 +547,14 @@
     // Parse URL parameters (coming from Millionaire Game or Emergency Room)
     (function readParams() {
       const sp = new URLSearchParams(window.location.search);
-      if (sp.get("name")) $("inName").value = sp.get("name");
+      if (sp.get("name")) {
+        $("inName").value = sp.get("name");
+      } else {
+        try {
+          const savedNm = localStorage.getItem("mm_player_name");
+          if (savedNm) $("inName").value = savedNm;
+        } catch (e) {}
+      }
       if (sp.get("grade")) {
         const g = sp.get("grade");
         const opt = [...$("inGrade").options].find(o => o.value === g);
@@ -665,7 +679,7 @@
       const ctx = canvas.getContext("2d");
       const P = PALETTES[state.palette];
 
-      const name = ($("inName").value.trim() || "اسم الطالب المتفوق");
+      const name = ($("inName").value.trim() || "اكتب اسمك هنا");
       const grade = $("inGrade").value;
       const exam = ($("inExam").value.trim() || "اختبارات المنصة التفاعلية");
       const score = ($("inScore").value.trim() || "100%");
@@ -944,7 +958,12 @@
 
     // Event bindings
     ["inName", "inGrade", "inExam", "inScore", "inTitle"].forEach(id => {
-      $(id).addEventListener("input", drawCertificate);
+      $(id).addEventListener("input", () => {
+        if (id === "inName") {
+          try { localStorage.setItem("mm_player_name", $("inName").value.trim()); } catch (e) {}
+        }
+        drawCertificate();
+      });
       $(id).addEventListener("change", drawCertificate);
     });
     document.querySelectorAll(".seg-btn").forEach(btn => {
@@ -963,6 +982,11 @@
     });
     $("celebrateBtn").addEventListener("click", () => { drawCertificate(); launchConfetti(); });
     $("downloadPngBtn").addEventListener("click", () => {
+      if (!$("inName").value.trim()) {
+        alert("من فضلك اكتب اسمك أولاً ليُطبع على الشهادة المذهّبة!");
+        $("inName").focus();
+        return;
+      }
       drawCertificate();
       const link = document.createElement("a");
       const safeName = ($("inName").value.trim() || "بطل_المنصة").replace(/\s+/g, "_");
@@ -981,5 +1005,6 @@
     drawCertificate();
   </script>
   <script data-goatcounter="https://mahmoudmatter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script>if("serviceWorker"in navigator&&/^https?:$/i.test(location.protocol)){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>

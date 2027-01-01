@@ -1,0 +1,93 @@
+{
+  "id": "./index.html",
+  "name": "منصة الأستاذ محمود مطر التعليمية",
+  "short_name": "منصة مطر",
+  "description": "منصة الأستاذ محمود مطر التعليمية الشاملة — اختبارات تفاعلية ومراجعات نهائية للغة العربية والتربية الدينية للمرحلتين الإعدادية والثانوية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#081629",
+  "theme_color": "#0D223D",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "معمل الأسئلة المقالية الذكي",
+      "short_name": "المقالي",
+      "url": "./Essay_Lab_Platform.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "لعبة من سيربح الدرجة النهائية؟",
+      "short_name": "اللعبة",
+      "url": "./Millionaire_Game_Platform.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "غرفة طوارئ ليلة الامتحان",
+      "short_name": "الطوارئ",
+      "url": "./Exam_Night_Emergency.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "استوديو شهادة بطل المنصة",
+      "short_name": "الشهادة",
+      "url": "./Certificate_Studio.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

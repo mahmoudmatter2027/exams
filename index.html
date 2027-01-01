@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0D223D" />
   <meta name="description" content="منصة الأستاذ محمود مطر التعليمية الشاملة — اختبارات تفاعلية ذكية ومراجعات نهائية للمرحلتين الإعدادية والثانوية" />
-  <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
+  <link rel="manifest" href="manifest.json" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="منصة مطر" />
   <title>منصة الأستاذ محمود مطر التعليمية الشاملة | الاختبارات التفاعلية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -118,6 +123,7 @@
       white-space: nowrap;
     }
     .top-pill.wa { background: #15803D; border-color: rgba(134, 239, 172, 0.5); }
+    .top-pill.install { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--navy-deep); border-color: #FDE68A; font-weight: 900; }
 
     /* ===== Hero Banner (Compact & Focused) ===== */
     .hero {
@@ -731,6 +737,9 @@
       </div>
 
       <div class="topbar-actions">
+        <button type="button" class="top-pill install hidden" id="pwaInstallBtn" title="تثبيت المنصة كتطبيق على شاشة هاتفك">
+          <span>📲</span><span>تثبيت</span>
+        </button>
         <a class="top-pill wa" href="https://wa.me/201224418718" target="_blank" rel="noopener">
           <span>💬</span><span class="pill-text">واتساب</span>
         </a>
@@ -850,6 +859,22 @@
       </a>
     </div>
   </nav>
+
+  <!-- PWA Install Guide Modal (iPhone / Manual Fallback) -->
+  <div class="modal-bg hidden" id="iosInstallModal">
+    <div class="modal-box challenge-box">
+      <img src="icon-192.png" alt="أيقونة منصة الأستاذ محمود مطر" style="width:74px;height:74px;border-radius:18px;margin:0 auto;box-shadow:0 6px 18px rgba(8,22,41,0.28);" />
+      <h3 style="font-size:1.1rem; font-weight:900;">تثبيت «منصة مطر» على هاتفك 📲</h3>
+      <p id="pwaGuideDesc" style="font-size:0.84rem; color:var(--muted); font-weight:700; line-height:1.7;">
+        ثبّت المنصة كأنها تطبيق متجر لتفتح بضغطة واحدة من شاشة هاتفك بدون متصفح!
+      </p>
+      <div id="pwaGuideSteps" style="text-align:right; background:var(--surface-alt); border:1.5px solid var(--border); border-radius:13px; padding:11px 13px; font-size:0.84rem; font-weight:800; display:grid; gap:7px;">
+        <div>1️⃣ اضغط زر المشاركة <strong>⬆️</strong> أسفل المتصفح (أو القائمة <strong>⋮</strong> في كروم).</div>
+        <div>2️⃣ اختر <strong>«إضافة إلى الشاشة الرئيسية» ➕</strong> ثم اضغط <strong>«إضافة»</strong>.</div>
+      </div>
+      <button type="button" class="btn btn-gold" id="closeIosInstallBtn" style="width:100%;">فهمت — إغلاق ✓</button>
+    </div>
+  </div>
 
   <!-- Random Challenge Modal -->
   <div class="modal-bg hidden" id="challengeModal">
@@ -2394,7 +2419,7 @@ let EXAMS = [
       ["gradesGrid", "quickGradeBar", "branchTabsBar", "examsGrid", "globalResultsGrid", "adminList", "shareLinksGrid"].forEach(id => {
         const el = clone.querySelector("#" + id); if (el) el.innerHTML = "";
       });
-      ["examsPanel", "globalResultsPanel", "unifiedSearchClear", "updateNotice", "adminModal", "pdfModal", "challengeModal", "adminStatus"].forEach(id => {
+      ["examsPanel", "globalResultsPanel", "unifiedSearchClear", "updateNotice", "adminModal", "pdfModal", "challengeModal", "iosInstallModal", "pwaInstallBtn", "adminStatus"].forEach(id => {
         const el = clone.querySelector("#" + id); if (el) el.classList.add("hidden");
       });
       const sc = clone.querySelector("#mainScript");
@@ -2659,11 +2684,70 @@ let EXAMS = [
     applyTheme();
     $("teacherAvatar").src = AVATAR_SRC;
     $("miniAvatar").src = AVATAR_SRC;
-    $("dynamicFavicon").href = AVATAR_SRC;
-    $("dynamicAppleIcon").href = AVATAR_SRC;
+    // Static crisp PNG icons (icon-192.png & apple-touch-icon.png) are linked in <head> for PWA
     renderGrades();
     applyRoute();
     initVisitorCounter();
+
+    // ===== PWA Installation & Service Worker =====
+    (function initPWA() {
+      const installBtn = $("pwaInstallBtn");
+      const modal = $("iosInstallModal");
+      const closeBtn = $("closeIosInstallBtn");
+      const stepsEl = $("pwaGuideSteps");
+      let deferredPrompt = null;
+
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+
+      if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
+      if (isStandalone) {
+        installBtn.classList.add("hidden");
+        return;
+      }
+
+      // Show button on mobile devices immediately (iOS guide or Android prompt)
+      if (isMobile) installBtn.classList.remove("hidden");
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.classList.remove("hidden");
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        installBtn.classList.add("hidden");
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try {
+            const res = await deferredPrompt.userChoice;
+            if (res && res.outcome === "accepted") installBtn.classList.add("hidden");
+          } catch (err) {}
+          deferredPrompt = null;
+        } else {
+          if (isIOS) {
+            stepsEl.innerHTML = '<div>1️⃣ اضغط زر المشاركة <strong>⬆️</strong> في شريط متصفح Safari بالأسفل.</div><div>2️⃣ مرّر للأسفل واختر <strong>«إضافة إلى الشاشة الرئيسية» ➕</strong> ثم اضغط <strong>«إضافة»</strong>.</div>';
+          } else {
+            stepsEl.innerHTML = '<div>1️⃣ افتح قائمة المتصفح <strong>(⋮)</strong> أعلى الشاشة.</div><div>2️⃣ اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية» 📲</strong>.</div>';
+          }
+          modal.classList.remove("hidden");
+        }
+      });
+
+      closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+    })();
   </script>
   <script data-goatcounter="https://mahmoudmatter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
