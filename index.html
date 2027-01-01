@@ -773,7 +773,7 @@
   <main class="container">
     <!-- One-line Dismissible Update Notice -->
     <div class="notice-strip hidden" id="updateNotice">
-      <span>🆕 تحديث جديد لأولى ثانوي: أضفنا 4 امتحانات شاملة في اللغة العربية (من تقييمات ١–١٥) تشمل 100 سؤال + التعبير والمقالي بالرادار الذكي!</span>
+      <span>🆕 تحديث شامل لمنهج 2027: أضفنا الامتحانات النهائية المحدّثة في اللغة العربية لـ 1ع و2ع و3ع (نصوص بالأبيات + قطع نحو التقييمات + الإملاء والتعبير) + 100 سؤال لأولى ثانوي!</span>
       <button type="button" class="notice-close" id="closeNoticeBtn" aria-label="إغلاق التنبيه">×</button>
     </div>
 
@@ -1047,6 +1047,54 @@
 
 /*EXAMS_START*/
 let EXAMS = [
+  {
+    "title": "🏆 الامتحان النهائي الشامل المحدّث في اللغة العربية 2027 (76 سؤالاً + تعبير ومقالي)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "76 سؤالاً + 4 مقالي • 75 دقيقة",
+    "desc": "محدّث لمنهج 2027: النصوص الشعرية بالأبيات + 4 قطع نحو من التقييمات بالتريكات + الهمزات + السيرة الذاتية والغيرية بالرادار",
+    "topics": [
+      "امتحان نهائي",
+      "قطع نحو",
+      "نصوص بالأبيات",
+      "منهج 2027"
+    ],
+    "file": "Arabic_Final_2027_Prep1_Platform.html",
+    "branch": "امتحانات شاملة",
+    "featured": true,
+    "isNew": true
+  },
+  {
+    "title": "🏆 الامتحان النهائي الشامل المحدّث في اللغة العربية 2027 (82 سؤالاً + تعبير ومقالي)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "82 سؤالاً + 4 مقالي • 80 دقيقة",
+    "desc": "محدّث لمنهج 2027: النصوص الشعرية بالأبيات + 4 قطع نحو بالتريكات + الألف اللينة والتاء والهاء + وصف المكان والخطبة الإقناعية",
+    "topics": [
+      "امتحان نهائي",
+      "قطع نحو",
+      "نصوص بالأبيات",
+      "منهج 2027"
+    ],
+    "file": "Arabic_Final_2027_Prep2_Platform.html",
+    "branch": "امتحانات شاملة",
+    "featured": true,
+    "isNew": true
+  },
+  {
+    "title": "🏆 الامتحان النهائي الشامل المحدّث في اللغة العربية 2027 (82 سؤالاً + تعبير ومقالي)",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "82 سؤالاً + 4 مقالي • 80 دقيقة",
+    "desc": "محدّث لمنهج 2027: النصوص الشعرية بالأبيات + 4 قطع مشتقات بالتريكات + دروس الإملاء الأربعة + النص الإقناعي والتقرير الصحفي",
+    "topics": [
+      "امتحان نهائي",
+      "قطع نحو",
+      "نصوص بالأبيات",
+      "منهج 2027"
+    ],
+    "file": "Arabic_Final_2027_Prep3_Platform.html",
+    "branch": "امتحانات شاملة",
+    "featured": true,
+    "isNew": true
+  },
   {
     "title": "🏆 الامتحان النهائي المطوّل في اللغة العربية (100 سؤال + تعبير ومقالي بالرادار)",
     "grade": "الصف الأول الثانوي",
@@ -2000,7 +2048,7 @@ let EXAMS = [
       branch: "mm_saved_branch_v1",
       done: "mm_done_items_v2",
       theme: "mm_theme_v2",
-      notice: "mm_notice_v3_closed"
+      notice: "mm_notice_v4_closed"
     };
 
     const state = {
@@ -2218,7 +2266,7 @@ let EXAMS = [
         const attrs = [];
         if (meta.newTab || isExternalUrl(exam.file)) attrs.push('target="_blank" rel="noopener"');
         if (meta.download && !isExternalUrl(exam.file)) attrs.push("download");
-        actionHtml = `<a class="exam-start-link" href="${safeHref}" ${attrs.join(" ")}>${exam.featured ? "🚀 ابدأ الامتحان النهائي (100 سؤال) ←" : meta.btn}</a>`;
+        actionHtml = `<a class="exam-start-link" href="${safeHref}" ${attrs.join(" ")}>${exam.featured ? "🚀 ابدأ الامتحان النهائي الشامل ←" : meta.btn}</a>`;
       }
 
       card.innerHTML = `

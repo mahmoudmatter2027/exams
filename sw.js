@@ -1,4 +1,4 @@
-const CACHE_NAME = "mm-platform-pwa-v7";
+const CACHE_NAME = "mm-platform-pwa-v9";
 const CORE_ASSETS = [
   "./",
   "./index.html",
