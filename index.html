@@ -2116,7 +2116,18 @@ let EXAMS = [
       } catch (e) {}
     }
     function saveDone() { try { localStorage.setItem(KEYS.done, JSON.stringify([...state.doneSet])); } catch (e) {} }
-    function saveGrade(g) { try { if (g) localStorage.setItem(KEYS.grade, g); } catch (e) {} }
+    function syncToolNavLinks(gradeId) {
+      const rawSlug = GRADE_TO_SLUG[gradeId] || "";
+      const toolSlug = rawSlug === "sec2" ? "sec1" : rawSlug;
+      document.querySelectorAll('.bottom-nav a[href*="Essay_Lab_Platform.html"], .bottom-nav a[href*="Millionaire_Game_Platform.html"], .bottom-nav a[href*="Exam_Night_Emergency.html"]').forEach(a => {
+        const base = a.getAttribute("href").split("#")[0].split("?")[0];
+        a.setAttribute("href", toolSlug ? `${base}#${toolSlug}` : base);
+      });
+    }
+    function saveGrade(g) {
+      try { if (g) localStorage.setItem(KEYS.grade, g); } catch (e) {}
+      syncToolNavLinks(g);
+    }
     function getSavedGrade() { try { const g = localStorage.getItem(KEYS.grade); return GRADE_TO_SLUG[g] ? g : null; } catch (e) { return null; } }
     function saveBranch(gradeId, brId) {
       try {
@@ -2742,7 +2753,7 @@ let EXAMS = [
     $("miniAvatar").src = AVATAR_SRC;
     // Static crisp PNG icons (icon-192.png & apple-touch-icon.png) are linked in <head> for PWA
     renderGrades();
-    applyRoute();
+    applyRoute(); syncToolNavLinks(state.selectedGrade || getSavedGrade());
     initVisitorCounter();
 
     // ===== PWA Installation & Service Worker =====

@@ -543,12 +543,39 @@
       if (nm) $("stuName").value = nm;
     } catch (e) {}
 
+    const EM_NAME_TO_SLUG = Object.fromEntries(Object.entries(GRADE_LABELS).map(([k, v]) => [v, k]));
+    function resolveEmGrade(raw) {
+      if (!raw) return null;
+      const s = String(raw).trim();
+      if (GRADE_LABELS[s]) return s;
+      if (s === "sec2" || s === "الصف الثاني الثانوي") return "sec1";
+      if (EM_NAME_TO_SLUG[s]) return EM_NAME_TO_SLUG[s];
+      return null;
+    }
+    function syncEmNavLinks(g) {
+      if (!g || !GRADE_LABELS[g]) return;
+      document.querySelectorAll('.bottom-nav a[href*=".html"], .topbar a.home[href*="index.html"]').forEach(a => {
+        const href = a.getAttribute("href") || "";
+        if (href.includes("Certificate_Studio.html")) return;
+        const base = href.split("#")[0].split("?")[0];
+        if (base) a.setAttribute("href", `${base}#${g}`);
+      });
+    }
+    function saveEmGrade(g) {
+      if (g && GRADE_LABELS[g]) {
+        try { localStorage.setItem("mm_saved_grade_v1", GRADE_LABELS[g]); } catch (e) {}
+        try { history.replaceState(null, "", "#" + g); } catch (e) {}
+        syncEmNavLinks(g);
+      }
+    }
     function bindGroup(id, key, isNum = false) {
       $(id).querySelectorAll(".pick-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state[key] = isNum ? Number(btn.dataset.v) : btn.dataset.v;
+          if (key === "grade") saveEmGrade(state.grade);
           if (key === "subj" && state.subj === "arabic" && state.grade !== "sec1") {
             state.grade = "sec1";
+            saveEmGrade("sec1");
             $("gradeOpts").querySelectorAll(".pick-btn").forEach(b => b.classList.toggle("active", b.dataset.v === "sec1"));
           }
           $(id).querySelectorAll(".pick-btn").forEach(b => b.classList.toggle("active", b === btn));
@@ -558,12 +585,15 @@
     bindGroup("gradeOpts", "grade");
     bindGroup("subjOpts", "subj");
     bindGroup("timeOpts", "mins", true);
-    (function checkUrlGradeEm() {
-      const p = new URLSearchParams(location.search).get("grade") || (location.hash || "").replace(/^#/, "");
-      if (p && GRADE_LABELS[p]) {
-        state.grade = p;
-        $("gradeOpts").querySelectorAll(".pick-btn").forEach(b => b.classList.toggle("active", b.dataset.v === p));
-      }
+    (function initSyncedGradeEm() {
+      const urlG = resolveEmGrade(new URLSearchParams(location.search).get("grade") || (location.hash || "").replace(/^#/, ""));
+      let savedG = null;
+      try { savedG = resolveEmGrade(localStorage.getItem("mm_saved_grade_v1")); } catch (e) {}
+      const target = urlG || savedG || "prep3";
+      state.grade = target;
+      if (urlG) saveEmGrade(urlG);
+      else syncEmNavLinks(target);
+      $("gradeOpts").querySelectorAll(".pick-btn").forEach(b => b.classList.toggle("active", b.dataset.v === target));
     })();
 
     function shuffle(arr) {

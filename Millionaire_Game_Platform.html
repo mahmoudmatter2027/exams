@@ -734,9 +734,35 @@
       if (savedName) $("playerName").value = savedName;
     } catch (e) {}
 
+    const MG_NAME_TO_SLUG = Object.fromEntries(Object.entries(GRADE_NAMES).filter(([k]) => k !== "all").map(([k, v]) => [v, k]));
+    function resolveMgGrade(raw) {
+      if (!raw) return null;
+      const s = String(raw).trim();
+      if (GRADE_NAMES[s]) return s;
+      if (s === "sec2" || s === "الصف الثاني الثانوي") return "sec1";
+      if (MG_NAME_TO_SLUG[s]) return MG_NAME_TO_SLUG[s];
+      return null;
+    }
+    function syncMgNavLinks(g) {
+      if (!g || g === "all" || !GRADE_NAMES[g]) return;
+      document.querySelectorAll('.bottom-nav a[href*=".html"], .topbar a.home[href*="index.html"]').forEach(a => {
+        const href = a.getAttribute("href") || "";
+        if (href.includes("Certificate_Studio.html")) return;
+        const base = href.split("#")[0].split("?")[0];
+        if (base) a.setAttribute("href", `${base}#${g}`);
+      });
+    }
+    function saveMgGrade(g) {
+      if (g && g !== "all" && GRADE_NAMES[g]) {
+        try { localStorage.setItem("mm_saved_grade_v1", GRADE_NAMES[g]); } catch (e) {}
+        try { history.replaceState(null, "", "#" + g); } catch (e) {}
+        syncMgNavLinks(g);
+      }
+    }
     $("gradeChips").querySelectorAll(".chip-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         state.grade = btn.dataset.g;
+        saveMgGrade(state.grade);
         $("gradeChips").querySelectorAll(".chip-btn").forEach(b => b.classList.toggle("active", b === btn));
       });
     });
@@ -745,18 +771,22 @@
         state.track = btn.dataset.t;
         if (state.track === "arabic" && state.grade !== "sec1" && state.grade !== "all") {
           state.grade = "sec1";
+          saveMgGrade("sec1");
           $("gradeChips").querySelectorAll(".chip-btn").forEach(b => b.classList.toggle("active", b.dataset.g === "sec1"));
         }
         $("trackChips").querySelectorAll(".chip-btn").forEach(b => b.classList.toggle("active", b === btn));
       });
     });
 
-    (function checkUrlGradeMg() {
-      const p = new URLSearchParams(location.search).get("grade") || (location.hash || "").replace(/^#/, "");
-      if (p && GRADE_NAMES[p]) {
-        state.grade = p;
-        $("gradeChips").querySelectorAll(".chip-btn").forEach(b => b.classList.toggle("active", b.dataset.g === p));
-      }
+    (function initSyncedGradeMg() {
+      const urlG = resolveMgGrade(new URLSearchParams(location.search).get("grade") || (location.hash || "").replace(/^#/, ""));
+      let savedG = null;
+      try { savedG = resolveMgGrade(localStorage.getItem("mm_saved_grade_v1")); } catch (e) {}
+      const target = urlG || savedG || "prep3";
+      state.grade = target;
+      if (urlG && urlG !== "all") saveMgGrade(urlG);
+      else syncMgNavLinks(target);
+      $("gradeChips").querySelectorAll(".chip-btn").forEach(b => b.classList.toggle("active", b.dataset.g === target));
     })();
 
     function shuffle(arr) {
