@@ -12,10 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="منصة مطر" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
+<style>
     :root {
       --navy-deep: #081629;
       --navy: #0D223D;
@@ -65,13 +62,13 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: "Segoe UI", "Cairo", "Tajawal", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      line-height: 1.7;
+      line-height: 1.65;
     }
     button, input, textarea, select, a { font-family: inherit; }
     .hidden { display: none !important; }
@@ -342,7 +339,7 @@
       border-radius: 12px;
       padding: 12px 14px;
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--text);
     }
 
@@ -366,7 +363,7 @@
       border-radius: 16px;
       padding: 20px 16px;
       text-align: center;
-      font-family: "Amiri", "Cairo", serif;
+      font-family: inherit;
       font-size: clamp(1.25rem, 3vw, 1.65rem);
       font-weight: 700;
       margin-bottom: 16px;
@@ -453,7 +450,7 @@
       border: 2px solid var(--gold);
       border-radius: 16px;
       padding: 20px 18px;
-      font-family: "Amiri", "Cairo", serif;
+      font-family: inherit;
       font-size: clamp(1.18rem, 2.7vw, 1.5rem);
       line-height: 2.35;
       color: var(--text);
@@ -467,7 +464,7 @@
       border-bottom: 2.5px dashed var(--teal);
       background: rgba(15, 118, 110, 0.08);
       color: var(--text);
-      font-family: "Cairo", sans-serif;
+      font-family: inherit;
       font-size: 0.96rem;
       font-weight: 900;
       text-align: center;
@@ -1157,7 +1154,7 @@
 
       if (isParse) {
         $("parseSentence").innerHTML = item.sent.replace(/\[(.*?)\]/g, '<span class="hl-word">$1</span>') +
-          `<div style="font-family:'Cairo',sans-serif; font-size:0.84rem; color:#FDE68A; margin-top:8px;">أعرب الكلمة المظلّلة بالذهب: «${item.word}»</div>`;
+          `<div style="font-family:inherit; font-size:0.84rem; color:#FDE68A; margin-top:8px;">أعرب الكلمة المظلّلة بالذهب: «${item.word}»</div>`;
         $("parseSlots").className = "slots-grid";
         $("parseSlots").innerHTML = item.slots.map((sl, si) => `
           <div class="slot-box">
@@ -1167,7 +1164,7 @@
             </div>
           </div>`).join("");
       } else {
-        $("parseSentence").innerHTML = `${item.expr}<div style="font-family:'Cairo',sans-serif; font-size:0.84rem; color:#FDE68A; margin-top:8px;">وضّح الجمال في التعبير السابق (${item.source})</div>`;
+        $("parseSentence").innerHTML = `${item.expr}<div style="font-family:inherit; font-size:0.84rem; color:#FDE68A; margin-top:8px;">وضّح الجمال في التعبير السابق (${item.source})</div>`;
         $("parseSlots").className = "slots-grid two";
         const bSlots = [
           { name: "1. نوع الجمال أو الأسلوب", opts: item.type_opts, ans: item.type_ans },
@@ -1484,7 +1481,7 @@
       const item = DATA.reciter[state.grade][state.reciterIdx];
       const fb = $("reciterFeedback");
       fb.classList.remove("hidden");
-      fb.innerHTML = `<div class="model-box"><strong>📖 النص الكامل (${item.title}):</strong><br/><span style="font-family:'Amiri',serif; font-size:1.25rem; line-height:2.1;">${item.text}</span></div>`;
+      fb.innerHTML = `<div class="model-box"><strong>📖 النص الكامل (${item.title}):</strong><br/><span style="font-family:inherit; font-size:1.06rem; line-height:2;">${item.text}</span></div>`;
     });
 
     $("reciterResetBtn").addEventListener("click", renderReciter);

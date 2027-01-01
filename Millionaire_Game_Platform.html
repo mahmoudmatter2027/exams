@@ -12,10 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="منصة مطر" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
-  <style>
+<style>
     :root {
       --bg1: #040B16;
       --bg2: #0A1A33;
@@ -33,7 +30,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: "Segoe UI", "Cairo", "Tajawal", Tahoma, Arial, sans-serif;
       background:
         radial-gradient(circle at 50% 0%, rgba(212, 161, 55, 0.18), transparent 46%),
         radial-gradient(circle at 15% 80%, rgba(15, 118, 110, 0.2), transparent 45%),
@@ -42,7 +39,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     button, input, a { font-family: inherit; }
     .hidden { display: none !important; }
@@ -116,7 +113,7 @@
       margin-bottom: 6px;
     }
     .lobby-card h1 {
-      font-family: "Amiri", "Cairo", serif;
+      font-family: inherit;
       font-size: clamp(1.7rem, 4.5vw, 2.55rem);
       color: var(--gold-bright);
       line-height: 1.25;
@@ -335,7 +332,7 @@
       padding: 13px 15px;
       border-radius: 13px;
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 500;
       line-height: 1.6;
     }
     .fb-banner.ok { background: rgba(21, 128, 61, 0.24); border: 1.5px solid #4ADE80; color: #DCFCE7; }
