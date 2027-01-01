@@ -31,9 +31,9 @@
       --success-bg: #DCFCE7;
       --danger: #B91C1C;
       --danger-bg: #FEE2E2;
-      --radius: 18px;
+      --radius: 16px;
       --shadow-sm: 0 3px 12px rgba(13, 34, 61, 0.06);
-      --shadow-md: 0 10px 28px rgba(13, 34, 61, 0.11);
+      --shadow-md: 0 10px 26px rgba(13, 34, 61, 0.11);
     }
 
     [data-theme="dark"] {
@@ -57,17 +57,18 @@
       font-family: "Cairo", "Segoe UI", "Tajawal", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.62;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       transition: background 0.22s ease, color 0.22s ease;
     }
     button, input, select, a { font-family: inherit; }
     .hidden { display: none !important; }
 
-    /* ===== Sleek Sticky Header ===== */
+    /* ===== Slim Sticky Header ===== */
     .topbar {
       background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 65%, var(--navy-mid) 100%);
       color: #FFFFFF;
@@ -75,148 +76,89 @@
       position: sticky;
       top: 0;
       z-index: 120;
-      box-shadow: 0 4px 18px rgba(8, 22, 41, 0.22);
+      box-shadow: 0 4px 16px rgba(8, 22, 41, 0.22);
     }
     .topbar-inner {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-    .brand-link {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      min-width: 0;
-      cursor: pointer;
     }
+    .brand-link { display: flex; align-items: center; gap: 9px; min-width: 0; cursor: pointer; }
     .avatar-mini {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       padding: 2px;
       background: linear-gradient(135deg, #FDE68A, var(--gold));
       flex-shrink: 0;
     }
-    .avatar-mini img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      background: var(--navy-mid);
-    }
+    .avatar-mini img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: var(--navy-mid); }
     .brand-info { min-width: 0; }
-    .brand-title {
-      font-size: 1rem;
-      font-weight: 900;
-      color: #FFFFFF;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-sub {
-      font-size: 0.74rem;
-      color: #CBD5E1;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .brand-title { font-size: 0.96rem; font-weight: 900; color: #FFFFFF; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.72rem; color: #CBD5E1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .top-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 12px;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.1);
       color: #FFFFFF;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.18s;
       white-space: nowrap;
     }
-    .top-pill:hover { background: rgba(255, 255, 255, 0.18); }
     .top-pill.wa { background: #15803D; border-color: rgba(134, 239, 172, 0.5); }
-    .top-pill.wa:hover { background: #16A34A; }
 
-    /* ===== Hero Banner ===== */
+    /* ===== Hero Banner (Compact & Focused) ===== */
     .hero {
       background:
         radial-gradient(circle at 15% 25%, rgba(212, 161, 55, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(15, 118, 110, 0.26), transparent 48%),
+        radial-gradient(circle at 85% 80%, rgba(15, 118, 110, 0.24), transparent 48%),
         linear-gradient(150deg, var(--navy-deep) 0%, var(--navy) 55%, #12445C 100%);
       color: #FFFFFF;
-      padding: 24px 16px 28px;
+      padding: 18px 14px 20px;
     }
-    .hero.compact { padding: 14px 16px 16px; }
+    .hero.compact { display: none; }
     .hero-inner {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
     }
-    .hero.compact .hero-sub,
-    .hero.compact .hero-avatar-col,
-    .hero.compact .series-badge { display: none; }
-    .hero.compact .hero-inner { grid-template-columns: 1fr; }
-    .hero.compact h1 { font-size: clamp(1.18rem, 2.4vw, 1.55rem); margin-bottom: 6px; }
-
     .series-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       background: linear-gradient(135deg, var(--gold), var(--gold-bright));
       color: var(--navy-deep);
-      padding: 4px 16px;
+      padding: 3px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 900;
-      margin-bottom: 10px;
-    }
-    .hero h1 {
-      font-size: clamp(1.45rem, 3.2vw, 2.35rem);
-      font-weight: 900;
-      line-height: 1.28;
       margin-bottom: 8px;
     }
+    .hero h1 { font-size: clamp(1.3rem, 3vw, 2.05rem); font-weight: 900; line-height: 1.28; margin-bottom: 6px; }
     .hero h1 .gold-text { color: var(--gold-bright); }
-    .hero-sub {
-      font-size: 0.96rem;
-      color: #DBEAFE;
-      font-weight: 600;
-      margin-bottom: 14px;
-      max-width: 660px;
-    }
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .hero-sub { font-size: 0.9rem; color: #DBEAFE; font-weight: 600; margin-bottom: 11px; max-width: 640px; }
+    .hero-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
     .h-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
+      gap: 6px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 800;
       text-decoration: none;
       color: #FFFFFF;
@@ -225,44 +167,25 @@
     }
     .h-pill.visitors { background: rgba(15, 118, 110, 0.35); border-color: rgba(94, 234, 212, 0.45); }
     .h-pill.phone { background: rgba(212, 161, 55, 0.2); border-color: rgba(240, 196, 92, 0.55); color: #FEF08A; }
-    .v-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4ADE80;
-      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
-    }
+    .v-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
     .phone-num, .visitor-num { direction: ltr; unicode-bidi: isolate; font-weight: 900; color: #FDE68A; }
 
-    .hero-avatar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
+    .hero-avatar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .avatar-ring {
-      width: 132px;
-      height: 132px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
-      padding: 5px;
+      padding: 4px;
       background: linear-gradient(135deg, #FDE68A, var(--gold), #9A6B16);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-      border: 3px solid var(--navy-deep);
-      background: var(--navy-mid);
-    }
+    .avatar-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; border: 2px solid var(--navy-deep); background: var(--navy-mid); }
     .teacher-tag {
       background: linear-gradient(135deg, var(--gold), var(--gold-bright));
       color: var(--navy-deep);
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 900;
       white-space: nowrap;
     }
@@ -270,51 +193,71 @@
     /* ===== Main Container ===== */
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 18px 16px 46px;
+      padding: 14px 14px 32px;
       flex: 1;
     }
 
-    /* ===== Global Search ===== */
-    .global-search-wrap {
-      max-width: 760px;
-      margin: 0 auto 16px;
+    /* ===== Slim Dismissible Notice Strip ===== */
+    .notice-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 13px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .notice-close {
+      border: none;
+      background: rgba(15, 23, 42, 0.1);
+      color: var(--text);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ===== Single Unified Smart Search ===== */
+    .unified-search-wrap {
+      max-width: 780px;
+      margin: 0 auto 14px;
       position: relative;
     }
-    .global-search-input {
+    .unified-search-input {
       width: 100%;
-      height: 48px;
-      padding: 0 44px 0 40px;
-      border-radius: 14px;
-      border: 2px solid var(--border);
+      height: 44px;
+      padding: 0 40px 0 38px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 700;
       box-shadow: var(--shadow-sm);
       outline: none;
       transition: border-color 0.18s, box-shadow 0.18s;
     }
-    .global-search-input:focus {
+    .unified-search-input:focus {
       border-color: var(--teal);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
-    .global-search-ico {
+    .search-ico { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 1rem; }
+    .search-clear {
       position: absolute;
-      right: 14px;
+      left: 9px;
       top: 50%;
       transform: translateY(-50%);
-      pointer-events: none;
-      font-size: 1.05rem;
-    }
-    .global-search-clear {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: none;
       background: var(--border);
@@ -327,8 +270,8 @@
       background: var(--surface);
       border: 2px solid var(--gold);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 20px;
+      padding: 14px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-md);
     }
     .global-results-head {
@@ -337,104 +280,17 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
       border-bottom: 1.5px solid var(--border);
     }
 
-    /* ===== Resume Last Lesson Strip ===== */
-    .resume-strip {
-      background: var(--surface);
-      border: 1.5px solid var(--teal);
-      border-right: 5px solid var(--teal);
-      border-radius: 15px;
-      padding: 11px 14px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-sm);
-    }
-    .resume-info strong { display: block; font-size: 0.92rem; color: var(--text); }
-    .resume-info span { font-size: 0.78rem; color: var(--teal); font-weight: 800; }
-    .resume-go-btn {
-      background: var(--teal);
-      color: #FFFFFF;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    
-    /* ===== Power Features Spotlight Strip ===== */
-    .power-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .power-card {
-      position: relative;
-      text-decoration: none;
-      border-radius: 16px;
-      padding: 14px 15px;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-    .power-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .power-card.pc-game { background: linear-gradient(135deg, #081629 0%, #15345B 55%, #B45309 100%); border-color: #F0C45C; }
-    .power-card.pc-sos  { background: linear-gradient(135deg, #450A0A 0%, #991B1B 55%, #D97706 100%); border-color: #FCA5A5; }
-    .power-card.pc-cert { background: linear-gradient(135deg, #022C22 0%, #0F766E 55%, #B45309 100%); border-color: #FDE68A; }
-    .power-card.pc-essay { background: linear-gradient(135deg, #31104F 0%, #5B21B6 55%, #0F766E 100%); border-color: #C4B5FD; }
-    .power-ico {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.16);
-      display: grid;
-      place-items: center;
-      font-size: 1.55rem;
-      flex-shrink: 0;
-    }
-    .power-txt { min-width: 0; }
-    .power-tag {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 900;
-      background: rgba(255, 255, 255, 0.2);
-      color: #FEF08A;
-      padding: 1px 8px;
-      border-radius: 999px;
-      margin-bottom: 3px;
-    }
-    .power-title { font-size: 0.94rem; font-weight: 900; line-height: 1.3; color: #FFFFFF; }
-    .power-sub { font-size: 0.74rem; color: rgba(255, 255, 255, 0.86); font-weight: 600; margin-top: 2px; }
-    @media (max-width: 860px) {
-      .power-strip { grid-template-columns: 1fr; gap: 9px; }
-    }
-
     /* ===== 5 Grade Cards Grid ===== */
-    .section-heading { text-align: center; margin-bottom: 18px; }
-    .section-heading h2 { font-size: clamp(1.22rem, 2.4vw, 1.7rem); font-weight: 900; color: var(--text); }
-    .section-heading p { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .section-heading { text-align: center; margin-bottom: 14px; }
+    .section-heading h2 { font-size: clamp(1.12rem, 2.3vw, 1.52rem); font-weight: 900; color: var(--text); }
+    .section-heading p { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
 
-    .grades-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
+    .grades-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
     .grade-card {
       background: var(--surface);
       border: 2px solid var(--g-border, var(--border));
@@ -444,278 +300,137 @@
       flex-direction: column;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .grade-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .grade-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .grade-card-top {
       background: var(--g-grad);
       color: #FFFFFF;
-      padding: 16px 14px;
+      padding: 14px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .grade-emoji-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.92);
-      display: grid;
-      place-items: center;
-      font-size: 1.5rem;
-      flex-shrink: 0;
-    }
-    .stage-pill {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #FFFFFF;
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-    .grade-card-body {
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-    .grade-card-title { font-size: 1.15rem; font-weight: 900; color: var(--text); }
-    .grade-card-sub { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
-    .grade-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 6px;
-    }
-    .grade-count-badge {
-      background: var(--g-soft);
-      color: var(--g-color);
-      border: 1px solid var(--g-border);
-      padding: 3px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 900;
-    }
-    .grade-enter-btn {
-      border: none;
-      background: var(--g-grad);
-      color: #FFFFFF;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
+    .grade-emoji-box { width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.92); display: grid; place-items: center; font-size: 1.4rem; flex-shrink: 0; }
+    .stage-pill { background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.35); color: #FFFFFF; padding: 2px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+    .grade-card-body { padding: 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .grade-card-title { font-size: 1.08rem; font-weight: 900; color: var(--text); }
+    .grade-card-sub { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .grade-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .grade-count-badge { background: var(--g-soft); color: var(--g-color); border: 1px solid var(--g-border); padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 900; }
+    .grade-enter-btn { border: none; background: var(--g-grad); color: #FFFFFF; padding: 7px 13px; border-radius: 9px; font-size: 0.82rem; font-weight: 900; cursor: pointer; }
 
     .theme-prep1 { --g-color: #0F766E; --g-soft: rgba(15,118,110,0.12); --g-border: #5EEAD4; --g-grad: linear-gradient(135deg, #0D6E67, #14968B); }
     .theme-prep2 { --g-color: #1D4ED8; --g-soft: rgba(29,78,216,0.12); --g-border: #93C5FD; --g-grad: linear-gradient(135deg, #163E70, #2563EB); }
     .theme-prep3 { --g-color: #9F1239; --g-soft: rgba(159,18,57,0.12); --g-border: #FDA4AF; --g-grad: linear-gradient(135deg, #6E102C, #BE123C); }
     .theme-sec1  { --g-color: #6D28D9; --g-soft: rgba(109,40,217,0.12); --g-border: #C4B5FD; --g-grad: linear-gradient(135deg, #4C1D95, #7C3AED); }
     .theme-sec2  { --g-color: #B45309; --g-soft: rgba(180,83,9,0.12); --g-border: #FCD34D; --g-grad: linear-gradient(135deg, #8F5E06, #D97706); }
-
     [data-theme="dark"] .theme-prep1 { --g-color: #5EEAD4; }
     [data-theme="dark"] .theme-prep2 { --g-color: #93C5FD; }
     [data-theme="dark"] .theme-prep3 { --g-color: #FDA4AF; }
     [data-theme="dark"] .theme-sec1  { --g-color: #C4B5FD; }
     [data-theme="dark"] .theme-sec2  { --g-color: #FCD34D; }
 
-    /* ===== Exams Panel ===== */
+    /* ===== Exams Panel (Ultra Clean) ===== */
     .exams-panel {
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-top: 5px solid var(--navy);
+      border-top: 4px solid var(--navy);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 14px;
       box-shadow: var(--shadow-sm);
     }
 
-    /* Quick Grade Switcher */
     .quick-grade-bar {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
       border-bottom: 1.5px solid var(--border);
       scrollbar-width: none;
     }
     .quick-grade-bar::-webkit-scrollbar { display: none; }
     .qg-btn {
       flex: 0 0 auto;
-      padding: 7px 13px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-    .qg-btn.active {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-color: var(--navy);
-    }
-    [data-theme="dark"] .qg-btn.active { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
-    .qg-cnt {
-      background: rgba(15, 23, 42, 0.1);
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 900;
-    }
-    .qg-btn.active .qg-cnt { background: rgba(255, 255, 255, 0.22); color: inherit; }
-
-    /* Grade Progress Mini Dashboard */
-    .grade-progress-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .gp-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .gp-rank {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: var(--gold-soft);
-      color: #9A6700;
-      border: 1px solid var(--gold);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 900;
+      white-space: nowrap;
     }
-    [data-theme="dark"] .gp-rank { color: #FDE68A; }
-    .gp-nums { font-size: 0.82rem; font-weight: 800; color: var(--muted); }
-    .gp-track {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-    }
-    .gp-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #10B981, var(--gold));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-    .gp-actions {
+    .qg-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    [data-theme="dark"] .qg-btn.active { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+    .qg-cnt { background: rgba(15, 23, 42, 0.1); padding: 1px 6px; border-radius: 999px; font-size: 0.7rem; font-weight: 900; }
+    .qg-btn.active .qg-cnt { background: rgba(255, 255, 255, 0.22); color: inherit; }
+
+    /* Slim Single-Line Progress Strip */
+    .slim-progress {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      margin-bottom: 12px;
     }
-    .challenge-btn {
-      border: none;
-      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-      color: var(--navy-deep);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .show-all-btn {
+    .sp-rank { font-size: 0.78rem; font-weight: 900; color: #9A6700; white-space: nowrap; }
+    [data-theme="dark"] .sp-rank { color: #FDE68A; }
+    .sp-bar-wrap { flex: 1 1 120px; display: flex; align-items: center; gap: 7px; }
+    .sp-track { flex: 1; height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .sp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10B981, var(--gold)); border-radius: 999px; transition: width 0.3s ease; }
+    .sp-num { font-size: 0.76rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+    .sp-btns { display: flex; align-items: center; gap: 6px; }
+    .mini-act-btn {
+      border: 1px solid var(--border);
       background: var(--surface);
-      border: 1.5px solid var(--border);
       color: var(--text);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
+    .mini-act-btn.gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--navy-deep); border-color: var(--gold); }
 
-    /* Panel Controls */
-    .exams-panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .panel-title { font-size: clamp(1.1rem, 2vw, 1.42rem); font-weight: 900; color: var(--text); }
-    .search-box { position: relative; min-width: 220px; flex: 0 1 320px; }
-    .search-input {
-      width: 100%;
-      height: 40px;
-      padding: 0 14px 0 34px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 700;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--teal); background: var(--surface); }
-    .search-ico-sm {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      opacity: 0.65;
-    }
-
-    /* Swipeable Branch Tabs */
+    /* Branch Tabs */
     .branch-tabs-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 16px;
-      padding: 10px;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 8px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 13px;
     }
     .branch-tab {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 7px 12px;
-      border-radius: 10px;
+      padding: 6px 11px;
+      border-radius: 9px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s;
     }
-    .branch-tab.empty-branch { opacity: 0.55; }
-    .branch-tab.active {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-color: var(--navy);
-      opacity: 1;
-    }
+    .branch-tab.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
     .branch-tab.b-islamic { border-color: #6EE7B7; background: rgba(16, 185, 129, 0.1); color: #047857; }
     [data-theme="dark"] .branch-tab.b-islamic { color: #6EE7B7; }
     .branch-tab.b-islamic.active { background: #047857; border-color: #047857; color: #FFFFFF; }
@@ -726,34 +441,30 @@
     .branch-tab.b-skills.active { background: #B45309; border-color: #B45309; }
     .branch-tab.b-comprehensive.active { background: #6D28D9; border-color: #6D28D9; }
     .branch-tab.b-files.active { background: #B91C1C; border-color: #B91C1C; }
-    .b-cnt {
-      background: rgba(15, 23, 42, 0.08);
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 900;
-    }
+    .b-cnt { background: rgba(15, 23, 42, 0.08); padding: 1px 6px; border-radius: 999px; font-size: 0.7rem; font-weight: 900; }
     .branch-tab.active .b-cnt { background: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
 
     /* ===== Exam Cards Grid ===== */
-    .exams-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .exams-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .exam-card {
       background: var(--surface-alt);
       border: 1.5px solid var(--border);
       border-right: 5px solid var(--card-accent, var(--navy));
-      border-radius: 16px;
-      padding: 15px;
+      border-radius: 15px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .exam-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--card-accent, var(--teal)); }
+    .exam-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
     .exam-card.is-done { border-color: #86EFAC; }
+    .exam-card.is-featured {
+      background: linear-gradient(145deg, var(--gold-soft), var(--surface));
+      border: 2px solid var(--gold);
+      border-right: 6px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(212, 161, 55, 0.18);
+    }
     .exam-card.br-reading { --card-accent: #0F766E; }
     .exam-card.br-texts { --card-accent: #9F1239; }
     .exam-card.br-listening { --card-accent: #0369A1; }
@@ -763,20 +474,10 @@
     .exam-card.br-comprehensive { --card-accent: #6D28D9; }
     .exam-card.br-files { --card-accent: #B91C1C; }
 
-    .exam-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .exam-top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .exam-badges { display: flex; flex-wrap: wrap; gap: 5px; }
-    .e-badge {
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-    }
+    .e-badge { padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .e-badge-new { background: #DC2626; color: #FFFFFF; }
     .e-badge-grade { background: #E0F2FE; color: #0369A1; }
     .e-badge-count { background: var(--teal-soft); color: var(--teal); }
     .e-badge-pdf { background: #FEE2E2; color: #B91C1C; }
@@ -793,19 +494,15 @@
       background: var(--surface);
       color: var(--muted);
       border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.72rem;
+      padding: 2px 8px;
+      font-size: 0.7rem;
       font-weight: 800;
       cursor: pointer;
     }
-    .exam-card.is-done .done-btn {
-      background: var(--success-bg);
-      color: var(--success);
-      border-color: #86EFAC;
-    }
+    .exam-card.is-done .done-btn { background: var(--success-bg); color: var(--success); border-color: #86EFAC; }
 
-    .exam-title { font-size: 1rem; font-weight: 900; color: var(--text); line-height: 1.42; }
-    .exam-desc { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+    .exam-title { font-size: 0.96rem; font-weight: 900; color: var(--text); line-height: 1.4; }
+    .exam-desc { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 
     .exam-start-link {
       margin-top: auto;
@@ -813,54 +510,89 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 14px;
-      border-radius: 11px;
+      padding: 9px 12px;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--navy), var(--navy-mid));
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 900;
       border: none;
       cursor: pointer;
-      transition: filter 0.15s;
     }
-    .exam-start-link:hover { filter: brightness(1.1); }
-
-    .exam-actions-row {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .exam-card.is-featured .exam-start-link {
+      background: linear-gradient(135deg, #064E3B, #0F766E);
+      border: 1.5px solid var(--gold);
     }
-    .exam-actions-row .exam-start-link { margin-top: 0; font-size: 0.84rem; padding: 9px 10px; }
+    .exam-actions-row { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .exam-actions-row .exam-start-link { margin-top: 0; font-size: 0.82rem; padding: 8px 9px; }
     .pdf-view-btn { background: linear-gradient(135deg, #B91C1C, #DC2626); }
     .pdf-dl-btn { background: linear-gradient(135deg, #0F766E, #14B8A6); }
 
     .empty-box {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 30px 16px;
+      padding: 28px 16px;
       background: var(--surface-alt);
       border: 1.5px dashed var(--border);
       border-radius: 14px;
       color: var(--muted);
     }
-    .empty-box h3 { color: var(--text); font-size: 1.08rem; margin-bottom: 5px; }
+
+    /* ===== Sleek Fixed Bottom App Bar (Replaces bulky top cards!) ===== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 160;
+      background: var(--surface);
+      border-top: 2px solid var(--gold);
+      box-shadow: 0 -6px 22px rgba(8, 22, 41, 0.14);
+      padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .bn-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 11px;
+      text-decoration: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .bn-item .bn-ico { font-size: 1.25rem; line-height: 1.1; }
+    .bn-item.active { background: var(--teal-soft); color: var(--teal); font-weight: 900; }
+    .bn-item:hover { background: var(--surface-alt); color: var(--text); }
 
     /* ===== Footer ===== */
     .footer {
       background: var(--navy-deep);
       color: #CBD5E1;
       border-top: 3px solid var(--gold);
-      padding: 18px 16px;
+      padding: 15px 14px;
       margin-top: auto;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 700;
     }
     .footer strong { color: #FFFFFF; user-select: none; cursor: default; }
 
-    /* ===== Modals (PDF Viewer, Random Challenge, Teacher Admin) ===== */
+    /* ===== Modals ===== */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -887,192 +619,99 @@
     .modal-head {
       background: var(--navy);
       color: #FFFFFF;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border-bottom: 3px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .modal-head h3 { font-size: 1.02rem; font-weight: 900; }
-    .close-btn {
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .modal-body {
-      padding: 16px 18px 22px;
-      overflow-y: auto;
-      display: grid;
-      gap: 14px;
-    }
+    .modal-head h3 { font-size: 1rem; font-weight: 900; }
+    .close-btn { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+    .modal-body { padding: 15px 16px 20px; overflow-y: auto; display: grid; gap: 13px; }
+    .challenge-box { max-width: 420px; text-align: center; padding: 22px 18px; border: 2px solid var(--gold); gap: 10px; }
 
-    /* Random Challenge Box */
-    .challenge-box {
-      max-width: 420px;
-      text-align: center;
-      padding: 22px 18px;
-      border: 2px solid var(--gold);
-      gap: 10px;
-    }
-
-    /* PDF Viewer */
     .pdf-modal-box { max-width: 1080px; height: 92vh; }
     .pdf-frame-wrap { flex: 1; position: relative; background: #E2E8F0; }
-    .pdf-loading {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #F8FAFC;
-      color: var(--navy);
-      font-weight: 800;
-      z-index: 2;
-      padding: 16px;
-      text-align: center;
-    }
+    .pdf-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #F8FAFC; color: var(--navy); font-weight: 800; z-index: 2; padding: 16px; text-align: center; }
     .pdf-frame { width: 100%; height: 100%; border: none; position: relative; z-index: 3; background: #FFFFFF; }
     .pdf-tools { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pdf-tool-btn {
-      padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .pdf-tool-btn { padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.14); color: #FFFFFF; text-decoration: none; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
     .pdf-tool-btn.dl { background: #0F766E; }
     .pdf-tool-btn.close { background: #B91C1C; }
 
     /* Admin UI */
-    .gh-card {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      background: var(--surface-alt);
-      display: grid;
-      gap: 9px;
-    }
+    .gh-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; background: var(--surface-alt); display: grid; gap: 9px; }
     .gh-card.connected { background: var(--success-bg); border-color: #86EFAC; }
     .gh-inputs { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .drop-zone {
-      border: 2px dashed #3B82F6;
-      background: rgba(59, 130, 246, 0.08);
-      border-radius: 14px;
-      padding: 18px 14px;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
+    .drop-zone { border: 2px dashed #3B82F6; background: rgba(59, 130, 246, 0.08); border-radius: 14px; padding: 16px 12px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; }
     .drop-zone.has-file { border-color: var(--success); background: var(--success-bg); }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-    .form-field label { display: block; font-size: 0.8rem; font-weight: 800; margin-bottom: 4px; }
-    .form-field input, .form-field select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 9px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.88rem;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: none;
-      font-size: 0.86rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 9px; }
+    .form-field label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 3px; }
+    .form-field input, .form-field select { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.86rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 15px; border-radius: 10px; border: none; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
     .btn-teal { background: var(--teal); color: #FFFFFF; }
     .btn-navy { background: var(--navy); color: #FFFFFF; }
     .btn-gold { background: var(--gold); color: var(--navy-deep); }
     .btn-outline { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
     .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
-    .btn-del { background: var(--danger-bg); color: var(--danger); border: none; padding: 5px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
-    .btn-mini { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 4px 8px; border-radius: 7px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
-    .status-banner { padding: 10px 12px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; background: #EFF6FF; color: var(--navy); border: 1px solid #BFDBFE; }
+    .btn-del { background: var(--danger-bg); color: var(--danger); border: none; padding: 5px 10px; border-radius: 7px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .btn-mini { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 4px 8px; border-radius: 7px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+    .status-banner { padding: 9px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 800; background: #EFF6FF; color: var(--navy); border: 1px solid #BFDBFE; }
     .status-banner.ok { background: var(--success-bg); color: var(--success); border-color: #86EFAC; }
     .status-banner.err { background: var(--danger-bg); color: var(--danger); border-color: #FCA5A5; }
     .admin-list { display: grid; gap: 7px; }
-    .admin-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      flex-wrap: wrap;
-    }
+    .admin-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; flex-wrap: wrap; }
     .share-links-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 
-    /* Scroll Top Button */
     .scroll-top {
       position: fixed;
-      bottom: 18px;
-      left: 16px;
-      width: 42px;
-      height: 42px;
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      left: 14px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       background: var(--navy);
       color: var(--gold-bright);
       border: 2px solid var(--gold);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 900;
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
-      z-index: 90;
+      z-index: 95;
     }
     .scroll-top.show { opacity: 1; pointer-events: auto; }
 
-    /* ===== Responsive ===== */
     @media (max-width: 960px) {
       .grades-grid, .exams-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .topbar-inner { padding: 8px 12px; }
-      .brand-title { font-size: 0.9rem; }
-      .brand-sub { font-size: 0.68rem; }
+      .topbar-inner { padding: 7px 10px; }
+      .brand-title { font-size: 0.88rem; }
+      .brand-sub { font-size: 0.66rem; }
       .top-pill .pill-text { display: none; }
-      .hero { padding: 16px 12px 18px; }
-      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 12px; }
+      .hero { padding: 13px 10px 15px; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 8px; }
       .hero-avatar-col { order: -1; }
-      .avatar-ring { width: 88px; height: 88px; padding: 3px; }
+      .avatar-ring { width: 74px; height: 74px; padding: 3px; }
+      .hero-sub { display: none; }
       .hero-pills { justify-content: center; }
-      .container { padding: 12px 10px 34px; }
-      .grades-grid { grid-template-columns: 1fr; gap: 10px; }
+      .container { padding: 10px 10px 26px; }
+      .grades-grid { grid-template-columns: 1fr; gap: 9px; }
       .grade-card { flex-direction: row; align-items: center; }
-      .grade-card-top { width: 76px; min-height: 82px; justify-content: center; padding: 8px; flex-shrink: 0; }
+      .grade-card-top { width: 68px; min-height: 74px; justify-content: center; padding: 6px; flex-shrink: 0; }
       .stage-pill { display: none; }
-      .grade-card-body { padding: 10px 12px; gap: 4px; }
+      .grade-card-body { padding: 9px 11px; gap: 4px; }
       .grade-card-sub { display: none; }
-      .grade-card-title { font-size: 1rem; }
-      .exams-panel { padding: 12px; }
-      .branch-tabs-bar { flex-wrap: nowrap; overflow-x: auto; padding: 8px; scrollbar-width: none; }
+      .grade-card-title { font-size: 0.98rem; }
+      .exams-panel { padding: 11px; }
+      .branch-tabs-bar { flex-wrap: nowrap; overflow-x: auto; padding: 7px; scrollbar-width: none; }
       .branch-tabs-bar::-webkit-scrollbar { display: none; }
-      .exams-grid { grid-template-columns: 1fr; gap: 10px; }
-      .search-box { flex: 1 1 100%; min-width: 100%; }
+      .exams-grid { grid-template-columns: 1fr; gap: 9px; }
+      .exam-card:not(.is-featured) .exam-desc { display: none; }
+      .exam-card { padding: 11px 12px; gap: 7px; }
       .gh-inputs { grid-template-columns: 1fr; }
       .pdf-modal-box { height: 100vh; border-radius: 0; }
     }
@@ -1080,7 +719,7 @@
 </head>
 <body>
 
-  <!-- Sticky Topbar -->
+  <!-- Slim Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-link" id="topBrandHome" title="العودة لقائمة الصفوف">
@@ -1102,22 +741,20 @@
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Hero (auto-hides when inside a grade so mobile screen stays focused!) -->
   <section class="hero" id="heroBanner">
     <div class="hero-inner">
       <div>
         <div class="series-badge">سلسلة التفوق التعليمية • بوابة الاختبارات التفاعلية</div>
         <h1><span class="gold-text">منصة الأستاذ محمود مطر</span> التعليمية الشاملة</h1>
-        <p class="hero-sub">اختبارات تفاعلية ذكية • تصحيح فوري وتعليل كامل • مراجعات اللغة العربية والتربية الإسلامية للمرحلتين الإعدادية والثانوية</p>
+        <p class="hero-sub">اختبارات تفاعلية ذكية بتصحيح وتعليل فوري في اللغة العربية والتربية الإسلامية للمرحلتين الإعدادية والثانوية</p>
         <div class="hero-pills">
           <div class="h-pill visitors" title="إجمالي زوار المنصة">
             <span class="v-dot" aria-hidden="true"></span>
             <span>زوار المنصة:</span>
             <span class="visitor-num" id="visitorCountNum">450</span>
           </div>
-          <a class="h-pill phone" href="tel:01224418718">
-            📞 <span class="phone-num">01224418718</span>
-          </a>
+          <a class="h-pill phone" href="tel:01224418718">📞 <span class="phone-num">01224418718</span></a>
         </div>
       </div>
 
@@ -1130,71 +767,33 @@
 
   <!-- Main -->
   <main class="container">
-    <!-- Global Search -->
-    <div class="global-search-wrap">
-      <span class="global-search-ico" aria-hidden="true">🔍</span>
-      <input type="search" id="globalSearchInput" class="global-search-input" placeholder="ابحث سريعاً عن أي درس أو اختبار أو تربية إسلامية في كل الصفوف..." autocomplete="off" />
-      <button type="button" id="globalSearchClear" class="global-search-clear hidden" aria-label="مسح البحث">×</button>
+    <!-- One-line Dismissible Update Notice -->
+    <div class="notice-strip hidden" id="updateNotice">
+      <span>🆕 تحديث شامل: أضفنا الامتحان النهائي المطوّل للدين (100 سؤال) ومعمل المقالي ولعبة التفوق بالشريط السفلي!</span>
+      <button type="button" class="notice-close" id="closeNoticeBtn" aria-label="إغلاق التنبيه">×</button>
     </div>
 
+    <!-- Single Unified Smart Search -->
+    <div class="unified-search-wrap">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input type="search" id="unifiedSearchInput" class="unified-search-input" placeholder="ابحث سريعاً عن أي درس أو اختبار أو تربية إسلامية..." autocomplete="off" />
+      <button type="button" id="unifiedSearchClear" class="search-clear hidden" aria-label="مسح البحث">×</button>
+    </div>
+
+    <!-- Home Global Search Results -->
     <section class="global-results-panel hidden" id="globalResultsPanel">
       <div class="global-results-head">
         <strong id="globalResultsTitle">نتائج البحث</strong>
-        <button type="button" class="show-all-btn" id="closeGlobalResultsBtn">✕ إغلاق النتائج</button>
+        <button type="button" class="mini-act-btn" id="closeGlobalResultsBtn">✕ إغلاق</button>
       </div>
       <div class="exams-grid" id="globalResultsGrid"></div>
-    </section>
-
-    <!-- Resume Last Opened -->
-    <div class="resume-strip hidden" id="resumeStrip">
-      <div class="resume-info">
-        <strong id="resumeTitle">—</strong>
-        <span id="resumeMeta">—</span>
-      </div>
-      <a class="resume-go-btn" id="resumeLink" href="#">أكمل الآن ←</a>
-    </div>
-
-        <!-- Power Features Strip (Millionaire Game + Exam Night SOS + Golden Certificate) -->
-    <section class="power-strip" aria-label="ألعاب وأدوات التفوق">
-      <a class="power-card pc-game" href="Millionaire_Game_Platform.html">
-        <div class="power-ico">👑</div>
-        <div class="power-txt">
-          <span class="power-tag">جديد • لعبة تفاعلية</span>
-          <div class="power-title">من سيربح الدرجة النهائية؟</div>
-          <div class="power-sub">15 مستوى في النحو والدين + 3 وسائل مساعدة</div>
-        </div>
-      </a>
-      <a class="power-card pc-sos" href="Exam_Night_Emergency.html">
-        <div class="power-ico">🚨</div>
-        <div class="power-txt">
-          <span class="power-tag">إنقاذ سريع قبل اللجنة</span>
-          <div class="power-title">غرفة طوارئ ليلة الامتحان</div>
-          <div class="power-sub">كبسولات التركات + اختبار خاطف 10 دقائق</div>
-        </div>
-      </a>
-      <a class="power-card pc-cert" href="Certificate_Studio.html">
-        <div class="power-ico">🏆</div>
-        <div class="power-txt">
-          <span class="power-tag">جاهزة لستوري الواتس</span>
-          <div class="power-title">شهادة بطل المنصة المذهّبة</div>
-          <div class="power-sub">اصنع شهادتك باسمك + QR Code فوري</div>
-        </div>
-      </a>
-      <a class="power-card pc-essay" href="Essay_Lab_Platform.html">
-        <div class="power-ico">✍️</div>
-        <div class="power-txt">
-          <span class="power-tag">جديد • 4 أدوات للمقالي</span>
-          <div class="power-title">معمل الأسئلة المقالية الذكي</div>
-          <div class="power-sub">رادار الإجابة • الإعراب • التعبير • مُسمّع القرآن</div>
-        </div>
-      </a>
     </section>
 
     <!-- 5 Grades Overview -->
     <section id="gradesSection">
       <div class="section-heading">
         <h2>اختر صفك الدراسي لبدء الاختبارات</h2>
-        <p>اضغط على صفك مرة واحدة وسيُحفظ تلقائياً على جهازك للوصول السريع في كل زيارة</p>
+        <p>أي إضافة أو مراجعة جديدة تظهر لك في مقدمة صفك تلقائياً</p>
       </div>
       <div class="grades-grid" id="gradesGrid"></div>
     </section>
@@ -1203,23 +802,15 @@
     <section class="exams-panel hidden" id="examsPanel">
       <div class="quick-grade-bar" id="quickGradeBar"></div>
 
-      <div class="grade-progress-box">
-        <div class="gp-top">
-          <span class="gp-rank" id="gpRank">🌱 بداية موفقة</span>
-          <span class="gp-nums" id="gpNums">0 / 0 منجز (0%)</span>
+      <div class="slim-progress">
+        <span class="sp-rank" id="gpRank">🌱 بداية موفقة</span>
+        <div class="sp-bar-wrap">
+          <div class="sp-track"><div class="sp-fill" id="gpFill"></div></div>
+          <span class="sp-num" id="gpNums">0 / 0</span>
         </div>
-        <div class="gp-track"><div class="gp-fill" id="gpFill"></div></div>
-        <div class="gp-actions">
-          <button type="button" class="challenge-btn" id="randomChallengeBtn">🎲 اختر لي اختباراً الآن</button>
-          <button type="button" class="show-all-btn" id="showAllGradesBtn">⇄ عرض كل الصفوف</button>
-        </div>
-      </div>
-
-      <div class="exams-panel-head">
-        <h3 class="panel-title" id="panelTitle">الدروس والاختبارات</h3>
-        <div class="search-box">
-          <input type="search" id="searchInput" class="search-input" placeholder="ابحث داخل هذا الصف..." autocomplete="off" />
-          <span class="search-ico-sm" aria-hidden="true">🔍</span>
+        <div class="sp-btns">
+          <button type="button" class="mini-act-btn gold" id="randomChallengeBtn">🎲 عشوائي</button>
+          <button type="button" class="mini-act-btn" id="showAllGradesBtn">⇄ الصفوف</button>
         </div>
       </div>
 
@@ -1234,13 +825,39 @@
     <div><strong id="secretFooterBrand">منصة الأستاذ محمود مطر التعليمية</strong> • سلسلة التفوق • هاتف وواتساب: <span class="phone-num">01224418718</span></div>
   </footer>
 
+  <!-- Fixed Bottom App Bar (Clean Mobile Navigation) -->
+  <nav class="bottom-nav" aria-label="التنقل السريع">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bn-item active" id="bnExamsBtn">
+        <span class="bn-ico">🏠</span>
+        <span>الاختبارات</span>
+      </button>
+      <a class="bn-item" href="Essay_Lab_Platform.html">
+        <span class="bn-ico">✍️</span>
+        <span>المقالي</span>
+      </a>
+      <a class="bn-item" href="Millionaire_Game_Platform.html">
+        <span class="bn-ico">👑</span>
+        <span>اللعبة</span>
+      </a>
+      <a class="bn-item" href="Exam_Night_Emergency.html">
+        <span class="bn-ico">🚨</span>
+        <span>الطوارئ</span>
+      </a>
+      <a class="bn-item" href="Certificate_Studio.html">
+        <span class="bn-ico">🏆</span>
+        <span>الشهادة</span>
+      </a>
+    </div>
+  </nav>
+
   <!-- Random Challenge Modal -->
   <div class="modal-bg hidden" id="challengeModal">
     <div class="modal-box challenge-box">
       <div style="font-size:2.2rem;">🎯</div>
       <span class="e-badge e-badge-count" id="chBranch" style="align-self:center;">تحدي سريع</span>
-      <h3 id="chTitle" style="font-size:1.15rem; font-weight:900;">—</h3>
-      <p id="chSub" style="font-size:0.86rem; color:var(--muted); font-weight:600;">—</p>
+      <h3 id="chTitle" style="font-size:1.1rem; font-weight:900;">—</h3>
+      <p id="chSub" style="font-size:0.84rem; color:var(--muted); font-weight:600;">—</p>
       <a class="exam-start-link" id="chGoLink" href="#" style="margin-top:6px;">ابدأ التحدي الآن ←</a>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <button type="button" class="btn btn-outline btn-sm" id="chRerollBtn">🎲 درس آخر</button>
@@ -1273,7 +890,7 @@
   <div class="modal-bg hidden" id="adminModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>بوابة المعلم — إدارة ورفع الاختبارات والمذكرات مباشرة</h3>
+        <h3>بوابة المعلم — إدارة ورفع الاختبارات والمذكرات (الجديد يظهر أولاً)</h3>
         <button type="button" class="close-btn" id="closeAdminBtn">إغلاق ✕</button>
       </div>
       <div class="modal-body">
@@ -1291,14 +908,14 @@
         </div>
 
         <div class="gh-card">
-          <strong style="font-size:0.86rem;">🔗 روابط مباشرة لكل صف (للنسخ والإرسال في جروبات الواتساب):</strong>
+          <strong style="font-size:0.84rem;">🔗 روابط مباشرة لكل صف (للنسخ والإرسال في جروبات الواتساب):</strong>
           <div class="share-links-grid" id="shareLinksGrid"></div>
         </div>
 
         <div class="drop-zone" id="dropZone">
           <input type="file" id="filePicker" accept=".html,.htm,.pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.jpg,.jpeg,.png,.webp,.gif,.mp3,.zip" class="hidden" />
           <strong id="dropTitle">⬆️ اسحب أي ملف (HTML / PDF / Word / PPT / صورة) هنا أو اضغط لاختياره</strong>
-          <span style="font-size:0.8rem; color:var(--muted);" id="selectedFileChip"></span>
+          <span style="font-size:0.78rem; color:var(--muted);" id="selectedFileChip"></span>
         </div>
 
         <div class="form-grid">
@@ -1357,11 +974,15 @@
         </div>
 
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <label style="font-size:0.84rem; font-weight:800; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="autoInjectBackBtn" checked />
-            إضافة زر «العودة للمنصة» تلقائياً لملفات HTML
-          </label>
-          <button type="button" class="btn btn-teal" id="addExamBtn">🚀 رفع ونشر المحتوى</button>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <label style="font-size:0.82rem; font-weight:800; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="autoInjectBackBtn" checked /> زر العودة تلقائياً
+            </label>
+            <label style="font-size:0.82rem; font-weight:800; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="fFeatured" /> تثبيت كاختبار نهائي مميز 🏆
+            </label>
+          </div>
+          <button type="button" class="btn btn-teal" id="addExamBtn">🚀 رفع ونشر في المقدمة</button>
         </div>
 
         <div class="status-banner hidden" id="adminStatus"></div>
@@ -1378,16 +999,16 @@
               <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
             </select>
           </div>
-          <label style="font-size:0.8rem; font-weight:700; display:inline-flex; align-items:center; gap:6px; margin-bottom:8px;">
+          <label style="font-size:0.78rem; font-weight:700; display:inline-flex; align-items:center; gap:6px; margin-bottom:8px;">
             <input type="checkbox" id="deleteFileFromGh" checked /> حذف الملف من GitHub أيضاً عند الحذف
           </label>
           <div class="admin-list" id="adminList"></div>
         </div>
 
         <div class="gh-card" style="display:flex; flex-direction:row; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
-          <span style="font-size:0.82rem; font-weight:700;">نسخ احتياطي يدوي:</span>
+          <span style="font-size:0.8rem; font-weight:700;">نسخ احتياطي يدوي:</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-gold btn-sm" id="downloadIndexBtn">⬇ تحميل index.html المحدّث</button>
+            <button type="button" class="btn btn-gold btn-sm" id="downloadIndexBtn">⬇ تحميل index.html</button>
             <button type="button" class="btn btn-outline btn-sm" id="copyCodeBtn">📋 نسخ قائمة الدروس</button>
           </div>
         </div>
@@ -1406,6 +1027,229 @@
 
 /*EXAMS_START*/
 let EXAMS = [
+  {
+    "title": "🏆 الامتحان النهائي المطوّل في التربية الدينية — 100 سؤال",
+    "grade": "الصف الأول الإعدادي",
+    "count": "100 سؤال • 60 دقيقة",
+    "desc": "المراجعة النهائية الشاملة (التحريم والطلاق + العقيدة والتجويد + العبادات والسير) بتقرير فروع وشهادة مذهّبة",
+    "topics": [
+      "امتحان نهائي",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Final_100Q_Prep1_Platform.html",
+    "branch": "التربية الإسلامية",
+    "featured": true,
+    "isNew": true
+  },
+  {
+    "title": "🏆 الامتحان النهائي المطوّل في التربية الدينية — 100 سؤال",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "100 سؤال • 60 دقيقة",
+    "desc": "المراجعة النهائية الشاملة (المنافقون والجمعة + العقيدة والتجويد + العبادات والسير) بتقرير فروع وشهادة مذهّبة",
+    "topics": [
+      "امتحان نهائي",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Final_100Q_Prep2_Platform.html",
+    "branch": "التربية الإسلامية",
+    "featured": true,
+    "isNew": true
+  },
+  {
+    "title": "🏆 الامتحان النهائي المطوّل في التربية الدينية — 100 سؤال",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "100 سؤال • 60 دقيقة",
+    "desc": "المراجعة النهائية الشاملة (سورة الحشر كاملة + التقييمات ١–١٣ + التجويد والعبادات والأئمة) بتقرير فروع وشهادة مذهّبة",
+    "topics": [
+      "امتحان نهائي",
+      "سورة الحشر",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Final_100Q_Prep3_Platform.html",
+    "branch": "التربية الإسلامية",
+    "featured": true,
+    "isNew": true
+  },
+  {
+    "title": "🏆 الامتحان النهائي المطوّل في التربية الدينية — 100 سؤال",
+    "grade": "الصف الأول الثانوي",
+    "count": "100 سؤال • 60 دقيقة",
+    "desc": "المراجعة النهائية الشاملة للوحدات الثلاث كاملة + الأحاديث وعلوم القرآن بتقرير فروع وشهادة مذهّبة",
+    "topics": [
+      "امتحان نهائي",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Final_100Q_Sec1_Platform.html",
+    "branch": "التربية الإسلامية",
+    "featured": true,
+    "isNew": true
+  },
+  {
+    "title": "امتحان التقييمات الأسبوعية الشامل في الدين (الأسابيع ١–١٢)",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "اختبار تفاعلي شامل لجميع تقييمات الفصل الدراسي الأول (التحريم، العقيدة، التجويد، العبادات، السير، الأخلاق)",
+    "topics": [
+      "التقييمات الأسبوعية",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam1_Taqyeemat_Prep1_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان القرآن والحديث والعقيدة والتجويد — 1ع",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "سورتا التحريم والطلاق، الأحاديث النبوية، أسماء الله الحسنى (المغيث، الكريم، الحكيم)، ومخارج الحروف والتجويد",
+    "topics": [
+      "القرآن والحديث",
+      "العقيدة والتجويد",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam2_Quran_Aqeeda_Prep1_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان العبادات والسير والأخلاق الشامل — 1ع",
+    "grade": "الصف الأول الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "صلاة الجنازة، التيمم والخفين، أحكام الصلاة، الوحي، يوسف وأيوب والكهف، بيعتا العقبة، والآداب الإسلامية",
+    "topics": [
+      "العبادات",
+      "السير والأخلاق",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam3_Ibadat_Seerah_Prep1_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان التقييمات الأسبوعية الشامل في الدين (الأسابيع ١–١٣)",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "اختبار تفاعلي شامل لجميع تقييمات الفصل الدراسي الأول (المنافقون والجمعة، العقيدة، التجويد، العبادات، السير)",
+    "topics": [
+      "التقييمات الأسبوعية",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam1_Taqyeemat_Prep2_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان القرآن والحديث والعقيدة والتجويد — 2ع",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "سورتا المنافقون والجمعة، الأحاديث، اسم الله الغني، القضاء والقدر، التوحيد، التفخيم وأحكام النون الساكنة",
+    "topics": [
+      "القرآن والحديث",
+      "العقيدة والتجويد",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam2_Quran_Aqeeda_Prep2_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان العبادات والسير والأخلاق الشامل — 2ع",
+    "grade": "الصف الثاني الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "قصر وجمع الصلاة، الصلوات ذوات الأسباب، أحكام الصيام، بناء الدولة، فاطمة وعائشة وأم سلمة، غزوات ٧–٨ هـ",
+    "topics": [
+      "العبادات",
+      "السير والأخلاق",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam3_Ibadat_Seerah_Prep2_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان التقييمات الأسبوعية في الدين (1) — الأسابيع ١–٧",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "تقييمات الأسابيع ١–٧: سورة الحشر (١–١٠)، اسم الله الغفور، المد المنفصل، الغسل، التوكل والتخطيط، وأبو حنيفة",
+    "topics": [
+      "التقييمات الأسبوعية",
+      "سورة الحشر",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam1_Taqyeemat_Prep3_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان التقييمات الأسبوعية في الدين (2) — الأسابيع ٨–١٣",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "تقييمات الأسابيع ٨–١٣: خواتيم سورة الحشر (١١–٢٤)، المد العارض للسكون، الصلاة والشورى، الإمام مالك، والثقة بالله",
+    "topics": [
+      "التقييمات الأسبوعية",
+      "سورة الحشر",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam2_Taqyeemat_Prep3_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان سورة الحشر (حفظ وتفسير) وتثبيت التقييمات ١–١٣",
+    "grade": "الصف الثالث الإعدادي",
+    "count": "40 سؤالاً",
+    "desc": "إكمال آيات سورة الحشر كاملة (١–٢٤) وأسئلة الصواب والخطأ والأحكام الشاملة من جميع التقييمات الأسبوعية",
+    "topics": [
+      "سورة الحشر",
+      "التقييمات الأسبوعية",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam3_Quran_Comprehensive_Prep3_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان الوحدة الأولى في الدين (إيمان وإحسان) + التقييمات",
+    "grade": "الصف الأول الثانوي",
+    "count": "40 سؤالاً",
+    "desc": "الإيمان بالله الواحد الأحد، النظافة الحسية والمعنوية والتيمم، حكمة الرسول ﷺ ورحمته، والفرق بين النبي والرسول",
+    "topics": [
+      "الوحدة الأولى",
+      "التقييمات الأسبوعية",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam1_Unit1_Sec1_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان الوحدة الثانية في الدين (الزواج والرسول زوجًا والمجادلة)",
+    "grade": "الصف الأول الثانوي",
+    "count": "40 سؤالاً",
+    "desc": "أحكام الزواج والمحرمات، الرسول ﷺ زوجًا وأمهات المؤمنين، سورة المجادلة والظهار، ونزول القرآن والمكي والمدني",
+    "topics": [
+      "الوحدة الثانية",
+      "سورة المجادلة",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam2_Unit2_Sec1_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
+  {
+    "title": "امتحان الوحدة الثالثة والشامل في الدين (الأحاديث والمفردات)",
+    "grade": "الصف الأول الثانوي",
+    "count": "40 سؤالاً",
+    "desc": "الاستعداد للقيامة وسورة الحشر، الاستسقاء والاستخارة، الرسول ﷺ صاحبًا، إتقان العمل، وملحق الأحاديث والمفردات",
+    "topics": [
+      "الوحدة الثالثة",
+      "امتحان شامل",
+      "التربية الإسلامية"
+    ],
+    "file": "Deen_Exam3_Unit3_Comprehensive_Sec1_Platform.html",
+    "branch": "التربية الإسلامية",
+    "isNew": true
+  },
   {
     "title": "المراجعة النهائية في النحو — الصف الأول الإعدادي",
     "grade": "الصف الأول الإعدادي",
@@ -2039,169 +1883,15 @@ let EXAMS = [
     ],
     "file": "Nahw_Sec2_Bac_Platform.html",
     "branch": "النحو"
-  },
-  {
-    "title": "امتحان التقييمات الأسبوعية الشامل في الدين (الأسابيع ١–١٢)",
-    "grade": "الصف الأول الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "اختبار تفاعلي شامل لجميع تقييمات الفصل الدراسي الأول (التحريم، العقيدة، التجويد، العبادات، السير، الأخلاق)",
-    "topics": [
-      "التقييمات الأسبوعية",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam1_Taqyeemat_Prep1_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان القرآن والحديث والعقيدة والتجويد — 1ع",
-    "grade": "الصف الأول الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "سورتا التحريم والطلاق، الأحاديث النبوية، أسماء الله الحسنى (المغيث، الكريم، الحكيم)، ومخارج الحروف والتجويد",
-    "topics": [
-      "القرآن والحديث",
-      "العقيدة والتجويد",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam2_Quran_Aqeeda_Prep1_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان العبادات والسير والأخلاق الشامل — 1ع",
-    "grade": "الصف الأول الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "صلاة الجنازة، التيمم والخفين، أحكام الصلاة، الوحي، يوسف وأيوب والكهف، بيعتا العقبة، والآداب الإسلامية",
-    "topics": [
-      "العبادات",
-      "السير والأخلاق",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam3_Ibadat_Seerah_Prep1_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان التقييمات الأسبوعية الشامل في الدين (الأسابيع ١–١٣)",
-    "grade": "الصف الثاني الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "اختبار تفاعلي شامل لجميع تقييمات الفصل الدراسي الأول (المنافقون والجمعة، العقيدة، التجويد، العبادات، السير)",
-    "topics": [
-      "التقييمات الأسبوعية",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam1_Taqyeemat_Prep2_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان القرآن والحديث والعقيدة والتجويد — 2ع",
-    "grade": "الصف الثاني الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "سورتا المنافقون والجمعة، الأحاديث، اسم الله الغني، القضاء والقدر، التوحيد، التفخيم وأحكام النون الساكنة",
-    "topics": [
-      "القرآن والحديث",
-      "العقيدة والتجويد",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam2_Quran_Aqeeda_Prep2_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان العبادات والسير والأخلاق الشامل — 2ع",
-    "grade": "الصف الثاني الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "قصر وجمع الصلاة، الصلوات ذوات الأسباب، أحكام الصيام، بناء الدولة، فاطمة وعائشة وأم سلمة، غزوات ٧–٨ هـ",
-    "topics": [
-      "العبادات",
-      "السير والأخلاق",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam3_Ibadat_Seerah_Prep2_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان التقييمات الأسبوعية في الدين (1) — الأسابيع ١–٧",
-    "grade": "الصف الثالث الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "تقييمات الأسابيع ١–٧: سورة الحشر (١–١٠)، اسم الله الغفور، المد المنفصل، الغسل، التوكل والتخطيط، وأبو حنيفة",
-    "topics": [
-      "التقييمات الأسبوعية",
-      "سورة الحشر",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam1_Taqyeemat_Prep3_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان التقييمات الأسبوعية في الدين (2) — الأسابيع ٨–١٣",
-    "grade": "الصف الثالث الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "تقييمات الأسابيع ٨–١٣: خواتيم سورة الحشر (١١–٢٤)، المد العارض للسكون، الصلاة والشورى، الإمام مالك، والثقة بالله",
-    "topics": [
-      "التقييمات الأسبوعية",
-      "سورة الحشر",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam2_Taqyeemat_Prep3_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان سورة الحشر (حفظ وتفسير) وتثبيت التقييمات ١–١٣",
-    "grade": "الصف الثالث الإعدادي",
-    "count": "40 سؤالاً",
-    "desc": "إكمال آيات سورة الحشر كاملة (١–٢٤) وأسئلة الصواب والخطأ والأحكام الشاملة من جميع التقييمات الأسبوعية",
-    "topics": [
-      "سورة الحشر",
-      "التقييمات الأسبوعية",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam3_Quran_Comprehensive_Prep3_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان الوحدة الأولى في الدين (إيمان وإحسان) + التقييمات",
-    "grade": "الصف الأول الثانوي",
-    "count": "40 سؤالاً",
-    "desc": "الإيمان بالله الواحد الأحد، النظافة الحسية والمعنوية والتيمم، حكمة الرسول ﷺ ورحمته، والفرق بين النبي والرسول",
-    "topics": [
-      "الوحدة الأولى",
-      "التقييمات الأسبوعية",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam1_Unit1_Sec1_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان الوحدة الثانية في الدين (الزواج والرسول زوجًا والمجادلة)",
-    "grade": "الصف الأول الثانوي",
-    "count": "40 سؤالاً",
-    "desc": "أحكام الزواج والمحرمات، الرسول ﷺ زوجًا وأمهات المؤمنين، سورة المجادلة والظهار، ونزول القرآن والمكي والمدني",
-    "topics": [
-      "الوحدة الثانية",
-      "سورة المجادلة",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam2_Unit2_Sec1_Platform.html",
-    "branch": "التربية الإسلامية"
-  },
-  {
-    "title": "امتحان الوحدة الثالثة والشامل في الدين (الأحاديث والمفردات)",
-    "grade": "الصف الأول الثانوي",
-    "count": "40 سؤالاً",
-    "desc": "الاستعداد للقيامة وسورة الحشر، الاستسقاء والاستخارة، الرسول ﷺ صاحبًا، إتقان العمل، وملحق الأحاديث والمفردات",
-    "topics": [
-      "الوحدة الثالثة",
-      "امتحان شامل",
-      "التربية الإسلامية"
-    ],
-    "file": "Deen_Exam3_Unit3_Comprehensive_Sec1_Platform.html",
-    "branch": "التربية الإسلامية"
   }
 ];
 /*EXAMS_END*/
 
     const GRADES = [
-      { id: "الصف الأول الإعدادي", stage: "المرحلة الإعدادية", theme: "theme-prep1", emoji: "📗", sub: "القراءة والنصوص والاستماع والنحو والمراجعة النهائية" },
-      { id: "الصف الثاني الإعدادي", stage: "المرحلة الإعدادية", theme: "theme-prep2", emoji: "📘", sub: "جميع دروس المنهج: الاستماع والقراءة والنصوص والنحو" },
-      { id: "الصف الثالث الإعدادي", stage: "الشهادة الإعدادية", theme: "theme-prep3", emoji: "🎓", sub: "القراءة والنصوص والمشتقات والبلاغة والإملاء والامتحانات الشاملة" },
-      { id: "الصف الأول الثانوي", stage: "المرحلة الثانوية", theme: "theme-sec1", emoji: "📕", sub: "اختبارات النحو ومراجعات وتقييمات التربية الإسلامية" },
+      { id: "الصف الأول الإعدادي", stage: "المرحلة الإعدادية", theme: "theme-prep1", emoji: "📗", sub: "القراءة والنصوص والاستماع والنحو والتربية الإسلامية" },
+      { id: "الصف الثاني الإعدادي", stage: "المرحلة الإعدادية", theme: "theme-prep2", emoji: "📘", sub: "جميع دروس المنهج والامتحان النهائي في التربية الإسلامية" },
+      { id: "الصف الثالث الإعدادي", stage: "الشهادة الإعدادية", theme: "theme-prep3", emoji: "🎓", sub: "العربي كاملاً + سورة الحشر والامتحان النهائي المطوّل" },
+      { id: "الصف الأول الثانوي", stage: "المرحلة الثانوية", theme: "theme-sec1", emoji: "📕", sub: "النحو + الوحدات الثلاث والامتحان النهائي للدين" },
       { id: "الصف الثاني الثانوي", stage: "المرحلة الثانوية", theme: "theme-sec2", emoji: "⭐", sub: "اختبارات النحو الشاملة للبكالوريا والمراجعات الدورية" }
     ];
 
@@ -2216,12 +1906,12 @@ let EXAMS = [
 
     const BRANCHES = [
       { id: "الكل", label: "الكل", icon: "📚", cls: "b-all", cardCls: "" },
+      { id: "التربية الإسلامية", label: "التربية الإسلامية", icon: "🕌", cls: "b-islamic", cardCls: "br-islamic" },
+      { id: "النحو", label: "النحو", icon: "📐", cls: "b-grammar", cardCls: "br-grammar" },
       { id: "القراءة", label: "القراءة", icon: "📖", cls: "b-reading", cardCls: "br-reading" },
       { id: "النصوص", label: "النصوص", icon: "✍️", cls: "b-texts", cardCls: "br-texts" },
       { id: "الاستماع", label: "الاستماع", icon: "🎧", cls: "b-listening", cardCls: "br-listening" },
-      { id: "النحو", label: "النحو", icon: "📐", cls: "b-grammar", cardCls: "br-grammar" },
       { id: "البلاغة والإملاء والتعبير", label: "البلاغة والإملاء والتعبير", icon: "✨", cls: "b-skills", cardCls: "br-skills" },
-      { id: "التربية الإسلامية", label: "التربية الإسلامية", icon: "🕌", cls: "b-islamic", cardCls: "br-islamic" },
       { id: "امتحانات شاملة", label: "امتحانات شاملة", icon: "🏆", cls: "b-comprehensive", cardCls: "br-comprehensive" },
       { id: "ملازم وملفات", label: "ملازم وملفات", icon: "📄", cls: "b-files", cardCls: "br-files" }
     ];
@@ -2229,19 +1919,18 @@ let EXAMS = [
 
     const KEYS = {
       grade: "mm_saved_grade_v1",
-      last: "mm_last_opened_v1",
+      branch: "mm_saved_branch_v1",
       done: "mm_done_items_v2",
-      theme: "mm_theme_v2"
+      theme: "mm_theme_v2",
+      notice: "mm_notice_v3_closed"
     };
 
     const state = {
       selectedGrade: null,
       selectedBranch: "الكل",
       query: "",
-      globalQuery: "",
       theme: "light",
       doneSet: new Set(),
-      pendingFileName: "",
       pendingFileText: "",
       pendingFileBase64: "",
       pendingIsHtml: false
@@ -2259,9 +1948,7 @@ let EXAMS = [
         .replace(/\s+/g, " ")
         .trim();
     }
-
     function isExternalUrl(p) { return /^https?:\/\//i.test(String(p || "").trim()); }
-
     function encodeFilePath(file) {
       const raw = String(file || "").trim();
       if (!raw || isExternalUrl(raw)) return raw;
@@ -2270,7 +1957,6 @@ let EXAMS = [
         catch (e) { return encodeURIComponent(seg); }
       }).join("/");
     }
-
     function sanitizeFileName(name) {
       return String(name || "").trim().replace(/\s+/g, "_").replace(/[#?%&+"'<>:*|\\\/]/g, "").replace(/^[._]+/, "") || ("file_" + Date.now());
     }
@@ -2313,6 +1999,22 @@ let EXAMS = [
       return detectBranch(exam) === brId;
     }
 
+    // Always sort: Featured pinned first -> isNew next -> preserve newest-first array order
+    function orderExamsNewestFirst(list) {
+      return list
+        .map((item, idx) => ({ item, idx }))
+        .sort((a, b) => {
+          const fa = a.item.featured ? 1 : 0;
+          const fb = b.item.featured ? 1 : 0;
+          if (fa !== fb) return fb - fa;
+          const na = a.item.isNew ? 1 : 0;
+          const nb = b.item.isNew ? 1 : 0;
+          if (na !== nb) return nb - na;
+          return a.idx - b.idx;
+        })
+        .map(x => x.item);
+    }
+
     const TYPE_META = {
       exam:  { badge: "", badgeClass: "", btn: "ابدأ الاختبار ←", newTab: false, download: false, def: "اختبار تفاعلي" },
       pdf:   { badge: "📄 PDF", badgeClass: "e-badge-pdf", btn: "عرض PDF", newTab: true, download: false, def: "ملف PDF" },
@@ -2329,22 +2031,24 @@ let EXAMS = [
         if (t === "dark" || t === "light") state.theme = t;
         const d = JSON.parse(localStorage.getItem(KEYS.done) || "[]");
         if (Array.isArray(d)) state.doneSet = new Set(d);
+        if (localStorage.getItem(KEYS.notice) !== "1") $("updateNotice").classList.remove("hidden");
       } catch (e) {}
     }
-    function saveDone() {
-      try { localStorage.setItem(KEYS.done, JSON.stringify([...state.doneSet])); } catch (e) {}
+    function saveDone() { try { localStorage.setItem(KEYS.done, JSON.stringify([...state.doneSet])); } catch (e) {} }
+    function saveGrade(g) { try { if (g) localStorage.setItem(KEYS.grade, g); } catch (e) {} }
+    function getSavedGrade() { try { const g = localStorage.getItem(KEYS.grade); return GRADE_TO_SLUG[g] ? g : null; } catch (e) { return null; } }
+    function saveBranch(gradeId, brId) {
+      try {
+        const map = JSON.parse(localStorage.getItem(KEYS.branch) || "{}");
+        map[gradeId] = brId;
+        localStorage.setItem(KEYS.branch, JSON.stringify(map));
+      } catch (e) {}
     }
-    function saveGrade(g) {
-      try { if (g) localStorage.setItem(KEYS.grade, g); } catch (e) {}
-    }
-    function getSavedGrade() {
-      try { const g = localStorage.getItem(KEYS.grade); return GRADE_TO_SLUG[g] ? g : null; } catch (e) { return null; }
-    }
-    function saveLastOpened(ex) {
-      try { localStorage.setItem(KEYS.last, JSON.stringify({ file: ex.file, title: ex.title, grade: ex.grade })); } catch (e) {}
-    }
-    function getLastOpened() {
-      try { return JSON.parse(localStorage.getItem(KEYS.last) || "null"); } catch (e) { return null; }
+    function getSavedBranch(gradeId) {
+      try {
+        const map = JSON.parse(localStorage.getItem(KEYS.branch) || "{}");
+        return (map[gradeId] && BRANCH_MAP[map[gradeId]]) ? map[gradeId] : "الكل";
+      } catch (e) { return "الكل"; }
     }
 
     function applyTheme() {
@@ -2355,17 +2059,15 @@ let EXAMS = [
     }
 
     function getRank(pct) {
-      if (pct === 100) return "🏆 بطل الصف الكامل";
-      if (pct >= 75) return "👑 نجم اللغة العربية";
+      if (pct === 100) return "🏆 بطل الصف";
+      if (pct >= 75) return "👑 نجم التفوق";
       if (pct >= 45) return "🏅 متفوق واعد";
-      if (pct >= 15) return "⭐ طالب مجتهد";
+      if (pct >= 15) return "⭐ مجتهد";
       return "🌱 بداية موفقة";
     }
 
     // ===== PDF Viewer =====
-    let currentPdfInfo = null;
-    let currentPdfMode = "google";
-
+    let currentPdfInfo = null, currentPdfMode = "google";
     function buildAbsoluteUrl(file) {
       if (isExternalUrl(file)) return file;
       try { return new URL(encodeFilePath(file), window.location.href).href; }
@@ -2375,11 +2077,9 @@ let EXAMS = [
       const absUrl = buildAbsoluteUrl(file);
       const isHttp = /^https?:\/\//i.test(absUrl);
       return {
-        rawFile: file,
         googleViewer: isHttp ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(absUrl)}` : absUrl,
         nativeUrl: absUrl,
-        downloadUrl: isExternalUrl(file) ? absUrl : encodeFilePath(file),
-        isExternal: isExternalUrl(file)
+        downloadUrl: isExternalUrl(file) ? absUrl : encodeFilePath(file)
       };
     }
     function loadPdfFrame() {
@@ -2415,7 +2115,7 @@ let EXAMS = [
       const safeHref = encodeFilePath(exam.file);
 
       const card = document.createElement("article");
-      card.className = `exam-card ${brMeta.cardCls}${isDone ? " is-done" : ""}`;
+      card.className = `exam-card ${brMeta.cardCls}${isDone ? " is-done" : ""}${exam.featured ? " is-featured" : ""}`;
 
       let actionHtml = "";
       if (cType === "pdf") {
@@ -2429,12 +2129,13 @@ let EXAMS = [
         const attrs = [];
         if (meta.newTab || isExternalUrl(exam.file)) attrs.push('target="_blank" rel="noopener"');
         if (meta.download && !isExternalUrl(exam.file)) attrs.push("download");
-        actionHtml = `<a class="exam-start-link" href="${safeHref}" ${attrs.join(" ")}>${meta.btn}</a>`;
+        actionHtml = `<a class="exam-start-link" href="${safeHref}" ${attrs.join(" ")}>${exam.featured ? "🚀 ابدأ الامتحان النهائي (100 سؤال) ←" : meta.btn}</a>`;
       }
 
       card.innerHTML = `
         <div class="exam-top-row">
           <div class="exam-badges">
+            ${exam.isNew ? `<span class="e-badge e-badge-new">🆕 جديد</span>` : ""}
             ${showGradeBadge ? `<span class="e-badge e-badge-grade">${exam.grade}</span>` : ""}
             <span class="e-badge e-badge-br">${brMeta.icon} ${brMeta.label}</span>
             ${meta.badge ? `<span class="e-badge ${meta.badgeClass}">${meta.badge}</span>` : ""}
@@ -2451,24 +2152,11 @@ let EXAMS = [
         if (state.doneSet.has(exam.file)) state.doneSet.delete(exam.file);
         else state.doneSet.add(exam.file);
         saveDone();
-        renderExams();
-        renderGlobalSearch();
+        renderAll();
       });
 
       if (cType === "pdf") {
-        card.querySelector(".pdf-view-btn").addEventListener("click", () => {
-          saveLastOpened(exam);
-          renderResumeStrip();
-          openPdfViewer(exam.title, exam.file);
-        });
-        card.querySelector(".pdf-dl-btn").addEventListener("click", () => {
-          saveLastOpened(exam);
-          renderResumeStrip();
-        });
-      } else {
-        card.querySelector(".exam-start-link").addEventListener("click", () => {
-          saveLastOpened(exam);
-        });
+        card.querySelector(".pdf-view-btn").addEventListener("click", () => openPdfViewer(exam.title, exam.file));
       }
       return card;
     }
@@ -2478,8 +2166,7 @@ let EXAMS = [
       const grid = $("gradesGrid");
       grid.innerHTML = "";
       GRADES.forEach(g => {
-        const items = EXAMS.filter(e => e.grade === g.id);
-        const cnt = items.length;
+        const cnt = EXAMS.filter(e => e.grade === g.id).length;
         const card = document.createElement("article");
         card.className = `grade-card ${g.theme}`;
         card.innerHTML = `
@@ -2501,34 +2188,42 @@ let EXAMS = [
       });
     }
 
-    function renderResumeStrip() {
-      const strip = $("resumeStrip");
-      const last = getLastOpened();
-      const match = last && EXAMS.find(e => e.file === last.file);
-      if (!match) { strip.classList.add("hidden"); return; }
-      $("resumeTitle").textContent = "⚡ أكمل من حيث توقفت: " + match.title;
-      $("resumeMeta").textContent = `${match.grade} • ${detectBranch(match)}`;
-      const link = $("resumeLink");
-      link.onclick = null;
-      if (detectContentType(match) === "pdf") {
-        link.href = "#";
-        link.textContent = "👁️ فتح الملزمة ←";
-        link.onclick = (ev) => { ev.preventDefault(); openPdfViewer(match.title, match.file); };
-      } else {
-        link.href = encodeFilePath(match.file);
-        link.textContent = "متابعة الاختبار ←";
-      }
-      strip.classList.remove("hidden");
-    }
-
-    function renderExams() {
+    function renderAll() {
       const hasGrade = Boolean(state.selectedGrade);
+      const nq = normalizeAr(state.query);
+      $("unifiedSearchClear").classList.toggle("hidden", !nq);
+      $("unifiedSearchInput").placeholder = hasGrade
+        ? `ابحث داخل ${state.selectedGrade} (نحو، دين، قراءة، 100 سؤال)...`
+        : "ابحث سريعاً عن أي درس أو اختبار في كل الصفوف...";
+
       $("heroBanner").classList.toggle("compact", hasGrade);
       $("gradesSection").classList.toggle("hidden", hasGrade);
       $("examsPanel").classList.toggle("hidden", !hasGrade);
-      if (!hasGrade) return;
 
-      // Quick grade bar
+      if (!hasGrade) {
+        // Home view + global search results if typing
+        if (nq) {
+          const matches = orderExamsNewestFirst(
+            EXAMS.filter(e => normalizeAr(`${e.title} ${e.grade} ${detectBranch(e)} ${e.desc || ""} ${(e.topics || []).join(" ")}`).includes(nq))
+          );
+          $("globalResultsTitle").textContent = `نتائج البحث عن «${state.query.trim()}» (${matches.length})`;
+          const gGrid = $("globalResultsGrid");
+          gGrid.innerHTML = "";
+          if (!matches.length) {
+            gGrid.innerHTML = `<div class="empty-box"><h3>لا توجد نتائج مطابقة</h3><p>جرّب كلمة أخرى مثل: 100 سؤال، نحو، دين، الحشر، الشرط.</p></div>`;
+          } else {
+            matches.forEach(ex => gGrid.appendChild(buildExamCard(ex, true)));
+          }
+          $("globalResultsPanel").classList.remove("hidden");
+        } else {
+          $("globalResultsPanel").classList.add("hidden");
+        }
+        return;
+      }
+
+      $("globalResultsPanel").classList.add("hidden");
+
+      // Quick grade switcher
       const qBar = $("quickGradeBar");
       qBar.innerHTML = "";
       GRADES.forEach(g => {
@@ -2541,14 +2236,14 @@ let EXAMS = [
         qBar.appendChild(btn);
       });
 
-      const gradeItems = EXAMS.filter(e => e.grade === state.selectedGrade);
+      const gradeItems = orderExamsNewestFirst(EXAMS.filter(e => e.grade === state.selectedGrade));
       const doneCnt = gradeItems.filter(e => state.doneSet.has(e.file)).length;
       const pct = gradeItems.length ? Math.round((doneCnt / gradeItems.length) * 100) : 0;
       $("gpRank").textContent = getRank(pct);
-      $("gpNums").textContent = `أنجزت ${doneCnt} من ${gradeItems.length} (${pct}%)`;
+      $("gpNums").textContent = `${doneCnt}/${gradeItems.length} (${pct}%)`;
       $("gpFill").style.width = pct + "%";
 
-      // Branch tabs (show active branches + always show الكل)
+      // Branch tabs
       const bBar = $("branchTabsBar");
       bBar.innerHTML = "";
       const visibleBranches = BRANCHES.filter(br => br.id === "الكل" || gradeItems.some(e => matchesBranch(e, br.id)));
@@ -2560,11 +2255,14 @@ let EXAMS = [
         btn.type = "button";
         btn.className = `branch-tab ${br.cls}${state.selectedBranch === br.id ? " active" : ""}`;
         btn.innerHTML = `<span>${br.icon} ${br.label}</span><span class="b-cnt">${cnt}</span>`;
-        btn.addEventListener("click", () => { state.selectedBranch = br.id; renderExams(); });
+        btn.addEventListener("click", () => {
+          state.selectedBranch = br.id;
+          saveBranch(state.selectedGrade, br.id);
+          renderAll();
+        });
         bBar.appendChild(btn);
       });
 
-      const nq = normalizeAr(state.query);
       const filtered = gradeItems.filter(e => {
         if (!matchesBranch(e, state.selectedBranch)) return false;
         if (nq) {
@@ -2573,10 +2271,6 @@ let EXAMS = [
         }
         return true;
       });
-
-      $("panelTitle").textContent = state.selectedBranch === "الكل"
-        ? `دروس واختبارات ${state.selectedGrade}`
-        : `${state.selectedBranch} — ${state.selectedGrade}`;
 
       const grid = $("examsGrid");
       grid.innerHTML = "";
@@ -2587,13 +2281,11 @@ let EXAMS = [
       filtered.forEach(ex => grid.appendChild(buildExamCard(ex, false)));
     }
 
-    function selectGrade(gradeId, shouldScroll = true, branch = null) {
+    function selectGrade(gradeId, shouldScroll = true) {
       if (state.selectedGrade !== gradeId) {
         state.query = "";
-        $("searchInput").value = "";
-        state.selectedBranch = branch || "الكل";
-      } else if (branch) {
-        state.selectedBranch = branch;
+        $("unifiedSearchInput").value = "";
+        state.selectedBranch = getSavedBranch(gradeId);
       }
       state.selectedGrade = gradeId;
       saveGrade(gradeId);
@@ -2601,40 +2293,22 @@ let EXAMS = [
       if (slug && window.location.hash.toLowerCase() !== "#admin") {
         try { history.replaceState(null, "", "#" + slug); } catch (e) {}
       }
-      renderExams();
+      renderAll();
       if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function showGradesHome() {
       state.selectedGrade = null;
-      state.selectedBranch = "الكل";
       state.query = "";
-      $("searchInput").value = "";
+      $("unifiedSearchInput").value = "";
       try {
         if (window.location.hash && window.location.hash.toLowerCase() !== "#admin") {
           history.replaceState(null, "", window.location.pathname + window.location.search);
         }
       } catch (e) {}
       renderGrades();
-      renderExams();
+      renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderGlobalSearch() {
-      const nq = normalizeAr(state.globalQuery);
-      $("globalSearchClear").classList.toggle("hidden", !nq);
-      const panel = $("globalResultsPanel");
-      const grid = $("globalResultsGrid");
-      if (!nq) { panel.classList.add("hidden"); grid.innerHTML = ""; return; }
-      const matches = EXAMS.filter(e => normalizeAr(`${e.title} ${e.grade} ${detectBranch(e)} ${e.desc || ""} ${(e.topics || []).join(" ")}`).includes(nq));
-      $("globalResultsTitle").textContent = `نتائج البحث الشامل عن «${state.globalQuery.trim()}» (${matches.length})`;
-      grid.innerHTML = "";
-      if (!matches.length) {
-        grid.innerHTML = `<div class="empty-box"><h3>لا توجد دروس مطابقة</h3><p>جرّب كلمة أخرى مثل: نحو، قراءة، دين، المشتقات، الشرط.</p></div>`;
-      } else {
-        matches.forEach(ex => grid.appendChild(buildExamCard(ex, true)));
-      }
-      panel.classList.remove("hidden");
     }
 
     // ===== Random Challenge =====
@@ -2648,7 +2322,6 @@ let EXAMS = [
       $("chTitle").textContent = chosen.title;
       $("chSub").textContent = chosen.desc || `${chosen.count || "اختبار تفاعلي"} — تصحيح فوري`;
       $("chGoLink").href = encodeFilePath(chosen.file);
-      $("chGoLink").onclick = () => saveLastOpened(chosen);
       $("challengeModal").classList.remove("hidden");
     }
 
@@ -2678,9 +2351,7 @@ let EXAMS = [
       $("ghCard").classList.toggle("connected", ok);
       $("ghSetupArea").classList.toggle("hidden", ok);
       $("ghDisconnectBtn").classList.toggle("hidden", !ok);
-      $("ghStatusText").textContent = ok
-        ? "✓ متصل بـ GitHub — الإضافة والحذف يُنشران مباشرة"
-        : "🔒 اربط مفتاح GitHub مرة واحدة للتعديل والنشر المباشر";
+      $("ghStatusText").textContent = ok ? "✓ متصل بـ GitHub — أي إضافة تظهر أولاً للطلاب" : "🔒 اربط مفتاح GitHub مرة واحدة للنشر المباشر";
     }
     async function ghFetch(path, opts = {}) {
       const safePath = encodeURIComponent(path).replace(/%2F/g, "/");
@@ -2723,7 +2394,7 @@ let EXAMS = [
       ["gradesGrid", "quickGradeBar", "branchTabsBar", "examsGrid", "globalResultsGrid", "adminList", "shareLinksGrid"].forEach(id => {
         const el = clone.querySelector("#" + id); if (el) el.innerHTML = "";
       });
-      ["examsPanel", "globalResultsPanel", "globalSearchClear", "resumeStrip", "adminModal", "pdfModal", "challengeModal", "adminStatus"].forEach(id => {
+      ["examsPanel", "globalResultsPanel", "unifiedSearchClear", "updateNotice", "adminModal", "pdfModal", "challengeModal", "adminStatus"].forEach(id => {
         const el = clone.querySelector("#" + id); if (el) el.classList.add("hidden");
       });
       const sc = clone.querySelector("#mainScript");
@@ -2754,8 +2425,8 @@ let EXAMS = [
         row.className = "admin-item";
         row.innerHTML = `
           <div>
-            <div style="font-size:0.86rem; font-weight:800;">${idx + 1}. ${ex.title} <span style="color:var(--teal); font-size:0.76rem;">(${ex.grade} • ${detectBranch(ex)})</span></div>
-            <div style="font-size:0.74rem; color:var(--muted); direction:ltr;">${ex.file}</div>
+            <div style="font-size:0.84rem; font-weight:800;">${idx + 1}. ${ex.isNew ? "🆕 " : ""}${ex.title} <span style="color:var(--teal); font-size:0.74rem;">(${ex.grade} • ${detectBranch(ex)})</span></div>
+            <div style="font-size:0.72rem; color:var(--muted); direction:ltr;">${ex.file}</div>
           </div>
           <div style="display:flex; gap:5px;">
             <button type="button" class="btn-mini edit-btn">تعديل</button>
@@ -2770,15 +2441,16 @@ let EXAMS = [
           $("fCount").value = ex.count || "";
           $("fFile").value = ex.file || "";
           $("fDesc").value = ex.desc || "";
+          $("fFeatured").checked = Boolean(ex.featured);
           setStatus(`جاري تعديل «${ex.title}» — اضغط نشر بعد التعديل.`, "ok");
         });
         row.querySelector(".btn-del").addEventListener("click", async () => {
           if (!confirm(`حذف «${ex.title}»؟`)) return;
           const removed = EXAMS.splice(idx, 1)[0];
-          renderAdminList(); renderGrades(); renderExams();
+          renderAdminList(); renderGrades(); renderAll();
           if (getToken()) {
             try {
-              setStatus("جاري الحذف من المنصة...");
+              setStatus("جاري الحذف...");
               if ($("deleteFileFromGh").checked && !isExternalUrl(removed.file) && removed.file !== "index.html") {
                 await ghDeleteFile(removed.file, `حذف: ${removed.file}`).catch(() => {});
               }
@@ -2786,7 +2458,7 @@ let EXAMS = [
               setStatus("✓ تم الحذف والتحديث على GitHub.", "ok");
             } catch (err) {
               EXAMS.splice(idx, 0, removed);
-              renderAdminList(); renderGrades(); renderExams();
+              renderAdminList(); renderGrades(); renderAll();
               setStatus("✕ " + err.message, "err");
             }
           }
@@ -2821,7 +2493,7 @@ let EXAMS = [
       $("adminModal").classList.remove("hidden");
     }
 
-    // ===== Visitor Counter (GoatCounter + 450 baseline) =====
+    // ===== Visitor Counter =====
     async function initVisitorCounter() {
       let cached = VISITOR_OFFSET;
       try {
@@ -2852,16 +2524,20 @@ let EXAMS = [
 
     // ===== Events =====
     $("topBrandHome").addEventListener("click", showGradesHome);
+    $("bnExamsBtn").addEventListener("click", showGradesHome);
     $("showAllGradesBtn").addEventListener("click", showGradesHome);
+    $("closeNoticeBtn").addEventListener("click", () => {
+      $("updateNotice").classList.add("hidden");
+      try { localStorage.setItem(KEYS.notice, "1"); } catch (e) {}
+    });
     $("themeToggleBtn").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       try { localStorage.setItem(KEYS.theme, state.theme); } catch (e) {}
       applyTheme();
     });
-    $("globalSearchInput").addEventListener("input", e => { state.globalQuery = e.target.value; renderGlobalSearch(); });
-    $("globalSearchClear").addEventListener("click", () => { state.globalQuery = ""; $("globalSearchInput").value = ""; renderGlobalSearch(); });
-    $("closeGlobalResultsBtn").addEventListener("click", () => { state.globalQuery = ""; $("globalSearchInput").value = ""; renderGlobalSearch(); });
-    $("searchInput").addEventListener("input", e => { state.query = e.target.value; renderExams(); });
+    $("unifiedSearchInput").addEventListener("input", e => { state.query = e.target.value; renderAll(); });
+    $("unifiedSearchClear").addEventListener("click", () => { state.query = ""; $("unifiedSearchInput").value = ""; renderAll(); });
+    $("closeGlobalResultsBtn").addEventListener("click", () => { state.query = ""; $("unifiedSearchInput").value = ""; renderAll(); });
 
     $("randomChallengeBtn").addEventListener("click", pickRandomChallenge);
     $("chRerollBtn").addEventListener("click", pickRandomChallenge);
@@ -2874,7 +2550,7 @@ let EXAMS = [
     $("closePdfBtn").addEventListener("click", closePdfViewer);
     $("pdfModal").addEventListener("click", e => { if (e.target === $("pdfModal")) closePdfViewer(); });
 
-    // Admin events
+    // Secret Admin Trigger
     let taps = 0, tapTimer = null;
     $("secretFooterBrand").addEventListener("click", () => {
       taps++; clearTimeout(tapTimer);
@@ -2917,19 +2593,22 @@ let EXAMS = [
       }
     });
 
+    // ANY NEW ADDITION IS PREPENDED TO THE VERY FRONT WITH isNew: true!
     $("addExamBtn").addEventListener("click", async () => {
       const title = $("fTitle").value.trim();
       const rawFile = $("fFile").value.trim();
       if (!title || !rawFile) return setStatus("يرجى إدخال العنوان والملف أو الرابط.", "err");
       const file = isExternalUrl(rawFile) ? rawFile : sanitizeFileName(rawFile);
       const type = detectContentType(file, $("fType").value);
-      const entry = { title, grade: $("fGrade").value, count: $("fCount").value.trim() || "40 سؤالاً", desc: $("fDesc").value.trim(), topics: [], file };
+      const entry = { title, grade: $("fGrade").value, count: $("fCount").value.trim() || "40 سؤالاً", desc: $("fDesc").value.trim(), topics: [], file, isNew: true };
+      if ($("fFeatured").checked) entry.featured = true;
       if (type !== "exam") entry.type = type;
       const br = $("fBranch").value;
       entry.branch = br !== "auto" ? br : detectBranch(entry);
 
       const idx = EXAMS.findIndex(e => e.file === file);
-      if (idx >= 0) EXAMS[idx] = entry; else EXAMS.push(entry);
+      if (idx >= 0) EXAMS.splice(idx, 1);
+      EXAMS.unshift(entry); // Always place newest FIRST!
 
       if (getToken()) {
         try {
@@ -2939,13 +2618,13 @@ let EXAMS = [
           } else if (!isExternalUrl(file) && state.pendingFileBase64) {
             await ghPutBase64(file, state.pendingFileBase64, `إضافة: ${title}`);
           }
-          await syncIndexToGh(`تحديث المنصة: ${title}`);
-          setStatus("✓ تم النشر على المنصة بنجاح!", "ok");
+          await syncIndexToGh(`إضافة جديدة في المقدمة: ${title}`);
+          setStatus("✓ تم النشر في مقدمة المنصة بنجاح!", "ok");
         } catch (err) { setStatus("✕ " + err.message, "err"); }
       } else {
-        setStatus("✓ تمت الإضافة في المعاينة. حمّل index.html المحدّث أو اربط GitHub.", "ok");
+        setStatus("✓ تمت الإضافة في المقدمة! حمّل index.html المحدّث أو اربط GitHub.", "ok");
       }
-      renderAdminList(); renderGrades(); renderExams();
+      renderAdminList(); renderGrades(); renderAll();
     });
 
     $("downloadIndexBtn").addEventListener("click", () => {
@@ -2959,11 +2638,9 @@ let EXAMS = [
       if (navigator.clipboard) navigator.clipboard.writeText(buildExamsCodeBlock()).then(() => setStatus("✓ تم النسخ.", "ok"));
     });
 
-    // Scroll to top
     window.addEventListener("scroll", () => $("scrollTopBtn").classList.toggle("show", window.scrollY > 320), { passive: true });
     $("scrollTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-    // Hash routing + saved grade
     function applyRoute() {
       const h = (window.location.hash || "").replace(/^#/, "").trim().toLowerCase();
       if (h === "admin") { openTeacherPanel(); return; }
@@ -2973,7 +2650,7 @@ let EXAMS = [
       }
       const saved = getSavedGrade();
       if (saved) selectGrade(saved, false);
-      else renderExams();
+      else renderAll();
     }
     window.addEventListener("hashchange", applyRoute);
 
@@ -2985,7 +2662,6 @@ let EXAMS = [
     $("dynamicFavicon").href = AVATAR_SRC;
     $("dynamicAppleIcon").href = AVATAR_SRC;
     renderGrades();
-    renderResumeStrip();
     applyRoute();
     initVisitorCounter();
   </script>

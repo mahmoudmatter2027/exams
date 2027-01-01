@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064E3B" />
+  <title>الامتحان النهائي المطوّل الشامل في التربية الدينية (100 سؤال) | الصف الأول الثانوي — منصة الأستاذ محمود مطر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #064E3B;
+      --primary-dark: #022C22;
+      --primary-mid: #0F766E;
+      --gold: #D4A137;
+      --gold-bright: #F0C45C;
+      --gold-soft: #FEF7E6;
+      --bg: #F2F7F5;
+      --card: #FFFFFF;
+      --card-alt: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #D6E4DF;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --ok-border: #86EFAC;
+      --no: #B91C1C;
+      --no-bg: #FEE2E2;
+      --no-border: #FCA5A5;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(6, 78, 59, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #071311;
+      --card: #0E1F1C;
+      --card-alt: #132925;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #1E3A34;
+      --gold-soft: rgba(212, 161, 55, 0.16);
+      --ok: #4ADE80;
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-border: rgba(74, 222, 128, 0.45);
+      --no: #F87171;
+      --no-bg: rgba(185, 28, 28, 0.22);
+      --no-border: rgba(248, 113, 113, 0.45);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, color 0.2s;
+    }
+    button, a, input { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, #115E59 100%);
+      color: #fff;
+      padding: 10px 14px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 14px rgba(2, 44, 34, 0.28);
+    }
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .brand-title { font-size: 0.94rem; font-weight: 900; line-height: 1.25; }
+    .brand-sub { font-size: 0.72rem; color: #CCFBF1; font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .top-btn.home { background: #16A34A; border-color: rgba(134,239,172,0.55); }
+    .top-btn.submit { background: var(--gold); color: var(--primary-dark); border-color: var(--gold-bright); }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .pill.warn { background: #DC2626; border-color: #FCA5A5; }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      margin: 16px auto 38px;
+      padding: 0 12px;
+      flex: 1;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .start-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 11px; }
+    .kicker {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--primary-dark);
+      padding: 4px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+    .start-hero h1 { font-size: clamp(1.25rem, 3.6vw, 1.85rem); font-weight: 900; line-height: 1.35; }
+    .start-hero p { font-size: 0.9rem; color: var(--muted); max-width: 680px; font-weight: 600; }
+
+    .name-input {
+      width: 100%;
+      max-width: 400px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+    .name-input:focus { border-color: var(--gold); }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 6px 0; }
+    .meta-box { background: var(--card-alt); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .meta-box strong { display: block; font-size: 1.08rem; font-weight: 900; color: var(--primary-mid); }
+    [data-theme="dark"] .meta-box strong { color: #5EEAD4; }
+    .meta-box span { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; margin: 6px 0; }
+    .mode-card {
+      text-align: right;
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .mode-card.active {
+      border-color: var(--gold);
+      background: rgba(212, 161, 55, 0.1);
+      box-shadow: 0 0 0 3px rgba(212, 161, 55, 0.18);
+    }
+    .mode-card strong { display: block; font-size: 0.94rem; font-weight: 900; color: var(--text); margin-bottom: 3px; }
+    .mode-card span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.94rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.15s, transform 0.12s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-mid)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: var(--primary-dark); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-lg { width: 100%; max-width: 380px; padding: 13px 24px; font-size: 1.02rem; }
+
+    .prog-wrap { margin-bottom: 12px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+    .prog-track { height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-mid), var(--gold)); transition: width 0.25s; }
+
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+    .badge-num { background: var(--primary); color: #fff; }
+    .badge-domain { background: var(--gold-soft); color: #92400E; border: 1px solid var(--gold); }
+    [data-theme="dark"] .badge-domain { color: #FDE68A; }
+    .badge-branch { background: rgba(15, 118, 110, 0.14); color: var(--primary-mid); }
+    [data-theme="dark"] .badge-branch { color: #5EEAD4; }
+
+    .q-text { font-size: clamp(1.04rem, 2.5vw, 1.22rem); font-weight: 900; line-height: 1.65; margin-bottom: 14px; }
+    .opts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .opt-btn.selected { border-color: var(--primary-mid); background: rgba(15,118,110,0.12); box-shadow: 0 0 0 2px rgba(15,118,110,0.16); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+    .opt-key {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: var(--card); border: 1.5px solid var(--border);
+      color: var(--muted); font-size: 0.86rem; font-weight: 900;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-key { background: var(--primary-mid); border-color: var(--primary-mid); color: #fff; }
+    .opt-btn.correct .opt-key { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .opt-btn.wrong .opt-key { background: var(--no); border-color: var(--no); color: #fff; }
+
+    .instant-fb { margin-top: 13px; padding: 12px 14px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; line-height: 1.6; }
+    .instant-fb.ok { background: var(--ok-bg); border: 1.5px solid var(--ok-border); }
+    .instant-fb.no { background: var(--no-bg); border: 1.5px solid var(--no-border); }
+
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 15px; flex-wrap: wrap; }
+
+    /* Compact collapsible 100-Q Map */
+    .map-details { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .map-details summary { font-size: 0.84rem; font-weight: 900; color: var(--muted); cursor: pointer; user-select: none; }
+    .q-map { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .q-dot {
+      width: 30px; height: 30px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card-alt);
+      color: var(--muted); font-size: 0.74rem; font-weight: 800; cursor: pointer;
+    }
+    .q-dot.cur { border: 2px solid var(--gold); color: var(--text); }
+    .q-dot.ans { background: var(--primary-mid); border-color: var(--primary-mid); color: #fff; }
+    .q-dot.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .q-dot.no { background: var(--no); border-color: var(--no); color: #fff; }
+
+    /* Results & Branch Diagnostics */
+    .score-box {
+      text-align: center;
+      padding: 22px 16px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-mid));
+      color: #fff;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .score-big { font-size: clamp(2.1rem, 6vw, 3.1rem); font-weight: 900; color: var(--gold-bright); line-height: 1.2; }
+    .score-msg { font-size: 0.98rem; font-weight: 800; margin-top: 5px; }
+
+    .diag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .diag-item { background: var(--card-alt); border: 1.5px solid var(--border); border-radius: 13px; padding: 12px; }
+    .diag-top { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 900; margin-bottom: 6px; }
+    .diag-bar { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .diag-fill { height: 100%; border-radius: 999px; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .f-tab {
+      padding: 7px 14px; border-radius: 999px;
+      border: 1.5px solid var(--border); background: var(--card);
+      color: var(--text); font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .f-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .rev-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-right: 5px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 10px;
+    }
+    .rev-card.ok { border-right-color: var(--ok); }
+    .rev-card.no { border-right-color: var(--no); }
+    .rev-card.skip { border-right-color: var(--gold); }
+    .rev-q { font-size: 0.95rem; font-weight: 900; margin: 6px 0 8px; }
+    .rev-line { font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
+    .rev-line.ok { color: var(--ok); }
+    .rev-line.no { color: var(--no); }
+    .rev-reason {
+      margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+      background: var(--card-alt); border: 1px solid var(--border);
+      font-size: 0.84rem; color: var(--muted); font-weight: 700;
+    }
+
+    .footer {
+      background: var(--primary-dark); color: #CBD5E1;
+      border-top: 3px solid var(--gold); padding: 14px;
+      text-align: center; font-size: 0.82rem; font-weight: 700; margin-top: auto;
+    }
+    .footer strong { color: var(--gold-bright); }
+
+    @media (max-width: 640px) {
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+      .mode-grid { grid-template-columns: 1fr; }
+      .card { padding: 14px; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">🏆 النهائي 100 سؤال</span>
+        <div>
+          <div class="brand-title">الامتحان النهائي المطوّل الشامل في التربية الدينية (100 سؤال)</div>
+          <div class="brand-sub">الصف الأول الثانوي • منصة الأستاذ محمود مطر التعليمية</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="answeredPill" class="pill hidden">0 / 100</span>
+        <span id="timerPill" class="pill hidden">⏱️ 60:00</span>
+        <button id="topSubmitBtn" type="button" class="top-btn submit hidden">إنهاء وتصحيح</button>
+        <button id="themeBtn" type="button" class="top-btn" aria-label="الوضع الليلي">🌙</button>
+        <a class="top-btn home" href="index.html#sec1">🏠 المنصة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card start-hero">
+      <span class="kicker">🏆 الامتحان النهائي المطوّل الشامل • الصف الأول الثانوي</span>
+      <h1>الامتحان النهائي المطوّل الشامل في التربية الدينية (100 سؤال)</h1>
+      <p>مراجعة نصف العام الشاملة للصف الأول الثانوي: الوحدات الثلاث كاملة (التوحيد والنظافة • الزواج والمجادلة وعلوم القرآن • القيامة والاستسقاء والاستخارة والصحبة والأحاديث)</p>
+
+      <input type="text" id="stuNameIn" class="name-input" placeholder="👤 اكتب اسمك (ليظهر على شهادتك المذهّبة وتقرير الفروع)" maxlength="42" />
+
+      <div class="meta-grid">
+        <div class="meta-box"><strong>100 سؤال</strong><span>بدون تكرار</span></div>
+        <div class="meta-box"><strong>60 دقيقة</strong><span>زمن الامتحان الرسمي</span></div>
+        <div class="meta-box"><strong>تقرير فروع</strong><span>تشخيص دقيق لنقاط القوة</span></div>
+        <div class="meta-box"><strong>شهادة فورية</strong><span>مذهّبة بالصورة + QR</span></div>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card active" data-mode="exam">
+          <strong>⏱️ وضع الامتحان النهائي الرسمي (60 دقيقة)</strong>
+          <span>محاكاة حقيقية لامتحان نصف العام مع تقرير تفصيلي لنسبتك في كل فرع.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="study">
+          <strong>⚡ وضع المراجعة والتدريب بالتعليل الفوري</strong>
+          <span>اعرف الإجابة الصحيحة والتعليل الكامل بعد كل سؤال مباشرة لتثبيت المنهج.</span>
+        </button>
+      </div>
+
+      <button type="button" id="startBtn" class="btn btn-gold btn-lg">🚀 ابدأ الامتحان النهائي المطوّل الآن ←</button>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section id="examScreen" class="hidden">
+      <div class="prog-wrap">
+        <div class="prog-meta">
+          <span id="progLabel">السؤال 1 من 100</span>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="q-badges">
+          <span id="qNumBadge" class="badge badge-num">سؤال 1</span>
+          <span id="qDomainBadge" class="badge badge-domain">—</span>
+          <span id="qBranchBadge" class="badge badge-branch">—</span>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="optsWrap" class="opts"></div>
+        <div id="instantFb" class="instant-fb hidden"></div>
+
+        <div class="nav-row">
+          <button type="button" id="prevBtn" class="btn btn-outline">→ السابق</button>
+          <button type="button" id="finishBtn" class="btn btn-gold">إنهاء وتصحيح ✓</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">التالي ←</button>
+        </div>
+
+        <details class="map-details">
+          <summary>🗺️ فتح خريطة الـ 100 سؤال للتنقل السريع</summary>
+          <div id="qMap" class="q-map"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="hidden">
+      <div class="score-box">
+        <div>النتيجة النهائية — الامتحان النهائي المطوّل الشامل في التربية الدينية (100 سؤال) (الصف الأول الثانوي)</div>
+        <div id="scoreBig" class="score-big">0 / 100</div>
+        <div id="scoreMsg" class="score-msg"></div>
+        <div style="margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <a id="certGoBtn" class="btn btn-gold" href="Certificate_Studio.html">🏆 استخرج شهادتك المذهّبة الآن</a>
+          <button type="button" id="retryBtn" class="btn btn-outline" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.4);">🔄 إعادة الامتحان</button>
+          <a class="btn btn-outline" style="background:#fff;color:#064E3B;" href="index.html#sec1">🏠 العودة للمنصة</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1.04rem; font-weight:900; margin-bottom:4px;">📊 تقريرك التفصيلي حسب فروع المنهج</h3>
+        <p style="font-size:0.82rem; color:var(--muted); font-weight:700;">تعرّف على أقوى الفروع لديك والفرع الذي يحتاج لمراجعة سريعة قبل اللجنة:</p>
+        <div id="diagGrid" class="diag-grid"></div>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="f-tab active" data-f="wrong">الأخطاء والمتروك فقط</button>
+        <button type="button" class="f-tab" data-f="all">الكل (100)</button>
+        <button type="button" class="f-tab" data-f="correct">الإجابات الصحيحة</button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>منصة الأستاذ محمود مطر التعليمية</strong> • الامتحان النهائي المطوّل (100 سؤال) • الصف الأول الثانوي • واتساب: 01224418718
+  </footer>
+
+  <script>
+    const ALL_QUESTIONS = [
+  {
+    "id": 1,
+    "branch": "الإيمان بالله",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "المعنى المراد بكلمة (بَدِيعُ) في قوله تعالى ﴿بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ﴾ [الأنعام: ١٠١]:",
+    "options": [
+      "مهيمن على الملائكة وحدهم",
+      "خالق على غير مثال سابق",
+      "حافظ للأرض من الزلازل فقط",
+      "منظّم للأمور بعد خلقها فقط"
+    ],
+    "ans": 1,
+    "reason": "«بديع السماوات والأرض» أي خالقهما ومبدعهما على غير مثال سابق."
+  },
+  {
+    "id": 2,
+    "branch": "الإيمان بالله",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "الآية الكريمة ﴿بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ أَنَّىٰ يَكُونُ لَهُ وَلَدٌ وَلَمْ تَكُن لَّهُ صَاحِبَةٌ﴾ دليل على ثبوت صفة:",
+    "options": [
+      "الإرادة دون القدرة والوحدانية",
+      "القدرة والإرادة والوحدانية معًا",
+      "السمع والبصر دون الوحدانية",
+      "القدرة دون الإرادة والوحدانية"
+    ],
+    "ans": 1,
+    "reason": "تدريبات الكتاب المدرسي: تثبت الآية لله صفات القدرة والإرادة والوحدانية والعلم."
+  },
+  {
+    "id": 3,
+    "branch": "الإيمان بالله",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "الآية القرآنية الدالة صراحةً على أن الله تعالى ليس له مثيل ولا شبيه هي:",
+    "options": [
+      "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ",
+      "يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ",
+      "لَيْسَ كَمِثْلِهِ شَيْءٌ وَهُوَ السَّمِيعُ الْبَصِيرُ",
+      "فَعَّالٌ لِّمَا يُرِيدُ فِي كُلِّ زَمَانٍ وَمَكَانٍ"
+    ],
+    "ans": 2,
+    "reason": "قوله تعالى في سورة الشورى (11): ﴿لَيْسَ كَمِثْلِهِ شَيْءٌ وَهُوَ السَّمِيعُ الْبَصِيرُ﴾."
+  },
+  {
+    "id": 4,
+    "branch": "الإيمان بالله",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "سورة الإخلاص ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ تُعدّ من الأدلة على وحدانية الله من نوع الأدلة:",
+    "options": [
+      "الكونية الحسية فقط",
+      "التاريخية من الأمم السابقة",
+      "العقلية المنطقية وحدها",
+      "النقلية الثابتة بالوحي"
+    ],
+    "ans": 3,
+    "reason": "هي دليل نقلي لأنها نص قرآني ثابت يثبت وحدانية الله وتفرده بالكمال."
+  },
+  {
+    "id": 5,
+    "branch": "الإيمان بالله",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "الآية الكريمة الدالة على أن تعدد الآلهة يؤدي حتمًا إلى فساد الكون واختلال نظامه هي:",
+    "options": [
+      "هُوَ الَّذِي يُحْيِي وَيُمِيتُ فَإِذَا قَضَىٰ أَمْرًا",
+      "إِنَّكُمْ وَمَا تَعْبُدُونَ مِن دُونِ اللَّهِ حَصَبُ جَهَنَّمَ",
+      "لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا",
+      "إِنَّنِي أَنَا اللَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاعْبُدْنِي"
+    ],
+    "ans": 2,
+    "reason": "في سورة الأنبياء (22): لو تعددت الآلهة لتعارضت إراداتهم واشتعلت بينهم الصراعات وفسد الكون."
+  },
+  {
+    "id": 6,
+    "branch": "الإيمان بالله",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "جاءت عبارة التوحيد ﴿لَا إِلَٰهَ إِلَّا هُوَ﴾ في المصحف الشريف عدد:",
+    "options": [
+      "٣٩ مرة",
+      "١٩ مرة",
+      "٤٩ مرة",
+      "٢٩ مرة"
+    ],
+    "ans": 0,
+    "reason": "ذكرت تدريبات الكتاب المدرسي أن (لا إله إلا هو) جاءت في المصحف الشريف 39 مرة."
+  },
+  {
+    "id": 7,
+    "branch": "الإيمان بالله",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "أول ما نزل من القرآن الكريم على قلب النبي ﷺ هو قوله تعالى:",
+    "options": [
+      "يَا أَيُّهَا الْمُدَّثِّرُ قُمْ فَأَنذِرْ",
+      "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+      "قُلْ هُوَ اللَّهُ أَحَدٌ اللَّهُ الصَّمَدُ",
+      "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+    ],
+    "ans": 1,
+    "reason": "أول ما نزل من القرآن مطلع سورة العلق، وليست سورة الإخلاص."
+  },
+  {
+    "id": 8,
+    "branch": "الإيمان بالله",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "كيف أقنع سيدنا يوسف عليه السلام صاحبيه في السجن بوحدانية الله تعالى؟",
+    "options": [
+      "بأن الآلهة المتفرقة جمادات بلا سلطان",
+      "بالتوقف عن تفسير رؤياهما تمامًا",
+      "بإعطائهما أموالاً ليتركا الأصنام",
+      "بتهديدهما بالعقاب من عزيز مصر"
+    ],
+    "ans": 0,
+    "reason": "قال: ﴿أَأَرْبَابٌ مُّتَفَرِّقُونَ خَيْرٌ أَمِ اللَّهُ الْوَاحِدُ الْقَهَّارُ﴾ وبيّن أنها أسماء لا سلطان لها."
+  },
+  {
+    "id": 9,
+    "branch": "الإيمان بالله",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "قول الأعرابي قبل الإسلام: «البعرة تدل على البعير، وآثار الأقدام تدل على المسير...» مثال للدليل:",
+    "options": [
+      "اللغوي من أشعار الجاهلية",
+      "النقلي من الأحاديث القدسية",
+      "العقلي والكوني على وجود الله",
+      "التاريخي من كتب الأقدمين"
+    ],
+    "ans": 2,
+    "reason": "استدل الأعرابي بفطرته وعقله بالنظر في السماء والأرض على وجود العليم الخبير."
+  },
+  {
+    "id": 10,
+    "branch": "الإيمان بالله",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "من الآثار النفسية والسلوكية للإيمان بالله الواحد الأحد في حياة المؤمن:",
+    "options": [
+      "ترك السعي للرزق والتواكل الكامل",
+      "الشجاعة في الحق وعدم خشية الفقر",
+      "الخوف الدائم من الناس في قول الحق",
+      "العزلة التامة عن المجتمع والعمل"
+    ],
+    "ans": 1,
+    "reason": "المؤمن بالله الواحد يكون شجاعًا في الحق ولا يخشى الناس في الله ولا يخاف الفقر أو الجوع."
+  },
+  {
+    "id": 11,
+    "branch": "النظافة من الإيمان",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "متى يُعدّ المسلم كامل الإيمان من حيث النظافة والطهارة في الإسلام؟",
+    "options": [
+      "إذا حافظ على طهارة المسجد دون الشارع",
+      "إذا نظّف ثوبه وجسده دون قلبه ولسانه",
+      "إذا اغتسل يوم الجمعة فقط دون غيره",
+      "إذا جمع بين الطهارة الحسية والروحية"
+    ],
+    "ans": 3,
+    "reason": "النظافة في الإسلام شاملة: حسية (الجسم والملبس والبيئة) وروحية (القلب والعقل واللسان والجوارح)."
+  },
+  {
+    "id": 12,
+    "branch": "النظافة من الإيمان",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "كل ما يلي من الأمور التي تُوجب الغسل على المسلم ما عدا:",
+    "options": [
+      "النعاس الخفيف أثناء الجلوس",
+      "دخول غير المسلم في الإسلام",
+      "الجنابة والحيض والنفاس",
+      "تغسيل المسلم بعد الموت"
+    ],
+    "ans": 0,
+    "reason": "موجبات الغسل خمسة مذكورة في الدرس: الجنابة، الحيض، النفاس، دخول الإسلام، وغسل الميت."
+  },
+  {
+    "id": 13,
+    "branch": "النظافة من الإيمان",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "في حديث القبرين اللذين مرّ عليهما النبي ﷺ، كان سبب تعذيب صاحبيهما أنهما:",
+    "options": [
+      "يؤخران صلاة الضحى ويسهران ليلاً",
+      "لا يستنزه من البول ويمشي بالنميمة",
+      "لا يغتسلان للعيدين ولا يتطيبان",
+      "يأكلان باليد اليسرى ويكثران المزاح"
+    ],
+    "ans": 1,
+    "reason": "أحدهما كان لا يستنزه من البول (طهارة حسية)، والآخر يمشي بالنميمة (طهارة معنوية)."
+  },
+  {
+    "id": 14,
+    "branch": "النظافة من الإيمان",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "تشمل (سنن الفطرة) الخمس الواردة في الحديث المتفق عليه:",
+    "options": [
+      "الختان والاستحداد وقص الشارب ونتف الإبط وتقليم الأظافر",
+      "إطالة الأظافر للاستعانة بها في تقشير الفاكهة",
+      "ترك شعر الشارب طويلاً والامتناع عن التطيب",
+      "الاغتسال مرة واحدة فقط كل شهر قمري"
+    ],
+    "ans": 0,
+    "reason": "سنن الفطرة الخمس هي: الختان، والاستحداد، وقص الشارب، ونتف الإبط، وتقليم الأظافر."
+  },
+  {
+    "id": 15,
+    "branch": "النظافة من الإيمان",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "نوع الطهارة الذي يدل عليه حديث «ليس المؤمن بالطعان ولا اللعان...» وقوله ﴿إِنَّ الَّذِينَ يَرْمُونَ الْمُحْصَنَاتِ﴾:",
+    "options": [
+      "طهارة خاصة بمكان الصلاة",
+      "طهارة معنوية روحية",
+      "طهارة حسية جسدية فقط",
+      "طهارة خاصة بالثوب فقط"
+    ],
+    "ans": 1,
+    "reason": "هذه النصوص تتعلق بطهارة اللسان وحفظ الأعراض، وهي طهارة معنوية وروحية."
+  },
+  {
+    "id": 16,
+    "branch": "النظافة من الإيمان",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "شرّ الناس منزلةً عند الله يوم القيامة كما أخبر النبي ﷺ في صحيح مسلم هو:",
+    "options": [
+      "من قلّ ماله وكثرت ديونه",
+      "من سكن بعيدًا عن المسجد",
+      "من تأخر زواجه لعدم القدرة",
+      "من تركه الناس اتقاء فحشه"
+    ],
+    "ans": 3,
+    "reason": "قال ﷺ: «إن من شر الناس منزلة يوم القيامة من تركه الناس اتقاء فحشه» لإيذائه الناس بلسانه."
+  },
+  {
+    "id": 17,
+    "branch": "النظافة من الإيمان",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "الأنواع السبعة للمياه التي يصح التطهير بها شرعًا تشمل:",
+    "options": [
+      "ماء الشرب المعبأ فقط دون سائر المياه",
+      "ماء المطر والبحر والنهر والبئر والعين والثلج والبرد",
+      "ماء الأنهار والآبار فقط دون الثلج والبرد",
+      "ماء المطر والنهر فقط دون ماء البحر المالح"
+    ],
+    "ans": 1,
+    "reason": "المياه الطهور سبعة، وقد قال ﷺ في ماء البحر: «هو الطهور ماؤه الحل ميتته»."
+  },
+  {
+    "id": 18,
+    "branch": "النظافة من الإيمان",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "المقصود بـ (الصعيد الطاهر) الذي يُتيمّم به عند فقد الماء أو العجز عن استعماله:",
+    "options": [
+      "التراب والرمل والحجر والحصى",
+      "أوراق الشجر والنباتات الخضراء",
+      "الخشب والحديد والزجاج فقط",
+      "الماء القليل المختلط بالتراب"
+    ],
+    "ans": 0,
+    "reason": "يتيمم المسلم بالصعيد الطاهر مثل التراب والرمل والحجر والصخر والحصى، بمسح الوجه واليدين للمرفقين."
+  },
+  {
+    "id": 19,
+    "branch": "النظافة من الإيمان",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "الحديث الشريف الذي عالج به النبي ﷺ ظاهرة التسول وحثّ على العمل والكسب الحلال:",
+    "options": [
+      "الطهور شطر الإيمان والحمد لله تملأ الميزان",
+      "خمس من الفطرة الختان والاستحداد",
+      "لولا أن أشق على أمتي لأمرتهم بالسواك",
+      "اذهب فاحتطب وبع... واليد العليا خير من السفلى"
+    ],
+    "ans": 3,
+    "reason": "أعطى النبي ﷺ الرجل الأنصاري درهمين وأمره بشراء قدوم والاحتطاب والبيع، فاليد النظيفة تعمل وتعطي ولا تتسول."
+  },
+  {
+    "id": 20,
+    "branch": "النظافة من الإيمان",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "نظافة الشوارع والبيئة وتنقيتها من القاذورات تُعدّ مسؤولية:",
+    "options": [
+      "الجميع (الأفراد والحكومة والهيئات)",
+      "عمال النظافة فقط دون المواطنين",
+      "الحكومة والبلديات وحدها فقط",
+      "الأفراد وحدهم دون دور للهيئات"
+    ],
+    "ans": 0,
+    "reason": "النظافة واجب ديني وقومي واجتماعي يشترك فيه الجميع، وإماطة الأذى عن الطريق شعبة من الإيمان."
+  },
+  {
+    "id": 21,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "السبب الحقيقي للجدال والخصام بين قبائل قريش عند تجديد الكعبة ووضع الحجر الأسود هو:",
+    "options": [
+      "رغبتهم في تغيير موضع الكعبة إلى مكان آخر",
+      "اعتقادهم أن واضعه ينال الشرف والزعامة",
+      "عجزهم المادي عن إكمال بناء الجدران",
+      "خلافهم حول موعد أداء فريضة الحج"
+    ],
+    "ans": 1,
+    "reason": "تنازعوا لأن كل قبيلة أرادت شرف رفع الحجر الأسود ووضعه، فحقن النبي ﷺ الدماء بحكمته."
+  },
+  {
+    "id": 22,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "الحل الحكيم الذي ابتكره النبي ﷺ لحل نزاع الحجر الأسود وإرضاء جميع القبائل هو:",
+    "options": [
+      "وضعه في ثوب رفعته كل قبيلة ثم وضعه بيده",
+      "ترك الحجر خارج الكعبة حتى تتفق قريش",
+      "تقسيم الحجر بين القبائل الأربع الكبرى",
+      "إجراء قرعة لاختيار قبيلة واحدة فقط لرفعه"
+    ],
+    "ans": 0,
+    "reason": "بسط ثوبًا ووضع الحجر فيه وأمسكت كل قبيلة بطرف، ثم أخذه النبي ﷺ بيده الشريفة ووضعه في موضعه."
+  },
+  {
+    "id": 23,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "وقع (حلف الفضول) في دار عبد الله بن جدعان وكان عمر النبي ﷺ وقتها:",
+    "options": [
+      "أربعين عامًا",
+      "خمسة عشر عامًا",
+      "ثلاثين عامًا",
+      "عشرين عامًا"
+    ],
+    "ans": 3,
+    "reason": "شهد النبي ﷺ حلف الفضول مع عمومته وهو في سن العشرين، وتعاهدوا فيه على نصرة المظلوم."
+  },
+  {
+    "id": 24,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "دعا إلى (حلف الفضول) في مكة وكان الاجتماع في داره:",
+    "options": [
+      "عبد الله بن جدعان",
+      "أبو سفيان بن حرب",
+      "الوليد بن المغيرة",
+      "أمية بن خلف"
+    ],
+    "ans": 0,
+    "reason": "اجتمعت قبائل قريش في دار عبد الله بن جدعان وتعاهدوا على نصرة المظلوم حتى يأخذ حقه."
+  },
+  {
+    "id": 25,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "معنى (حُمْرَ النَّعَمِ) في قول النبي ﷺ عن حلف الفضول «ما أحب أن لي به حمر النعم»:",
+    "options": [
+      "أجود الإبل وأغلاها عند العرب",
+      "الذهب والفضة في خزائن الفرس",
+      "الأراضي الخصبة في بلاد الشام",
+      "الخيول العربية في ساحة القتال"
+    ],
+    "ans": 0,
+    "reason": "حمر النعم كانت أنفس وأغلى أموال العرب، مما يبين تعظيم النبي ﷺ لحلف نصرة المظلوم."
+  },
+  {
+    "id": 26,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "أنجب رسول الله ﷺ من أم المؤمنين السيدة خديجة رضي الله عنها من الذكور:",
+    "options": [
+      "الحسن والحسين",
+      "القاسم وعبد الله",
+      "عبد الله وإبراهيم",
+      "القاسم وإبراهيم"
+    ],
+    "ans": 1,
+    "reason": "أنجب من خديجة القاسم وعبد الله وبناته الأربع، أما إبراهيم فأنجبه من السيدة مارية القبطية (مصرية الأصل)."
+  },
+  {
+    "id": 27,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "أصول السيدة مارية القبطية رضي الله عنها أمّ إبراهيم بن النبي ﷺ هي أصول:",
+    "options": [
+      "يمنية",
+      "عراقية",
+      "مصرية",
+      "شامية"
+    ],
+    "ans": 2,
+    "reason": "السيدة مارية القبطية من أصول مصرية وأنجبت للنبي ﷺ ابنه إبراهيم."
+  },
+  {
+    "id": 28,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "تصرف الأب الذي يصلي وهو يحمل طفله الصغير (كما فعل النبي ﷺ مع حفيدته أمامة بنت زينب):",
+    "options": [
+      "مكروه كراهة تحريم شديدة",
+      "خاص بصلاة النوافل في البيت فقط",
+      "صحيح وموافق لسنة النبي ﷺ",
+      "مبطل للصلاة في جميع الأحوال"
+    ],
+    "ans": 2,
+    "reason": "كان النبي ﷺ يحمل أمامة بنت زينب على عاتقه وهو يصلي، فإذا سجد وضعها وإذا قام حملها رحمةً بها."
+  },
+  {
+    "id": 29,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "قال النبي ﷺ لمن قبّل ابنه وأجلسه على فخذه ولم يفعل ذلك مع ابنته: «ألا سويت بينهما؟»، وفيه دليل على:",
+    "options": [
+      "قصر العدل بين الأبناء على المال فقط",
+      "جواز التمييز بين الأبناء لصغر السن",
+      "تفضيل الذكور على الإناث في التقبيل",
+      "وجوب العدل بين الأبناء ماديًا ومعنويًا"
+    ],
+    "ans": 3,
+    "reason": "العدل بين الأبناء واجب في الأمور المادية والمعنوية معًا كالقبلة والجلوس والمشاعر."
+  },
+  {
+    "id": 30,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "معنى كلمتَي (يئدها) و(يؤثر) في حديث «من وُلدت له ابنة فلم يئدها ولم يهنها ولم يؤثر ولده عليها»:",
+    "options": [
+      "يدفنها حية — يفضّل",
+      "يهمل تربيتها — يشارك",
+      "يضربها بشدة — يصرف",
+      "يمنعها الخروج — يهيمن"
+    ],
+    "ans": 0,
+    "reason": "الوَأد هو دفن البنت حية في الجاهلية، و«يؤثر» أي يفضل الذكور عليها؛ فمن أحسن تربيتها دخل الجنة."
+  },
+  {
+    "id": 31,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "معنى كلمات (لأوائهن، سرائهن، ضرائهن) في حديث «من كان له ثلاث بنات فصبر على لأوائهن...» على الترتيب:",
+    "options": [
+      "الكبر، واليسر، والفرح في الأعياد",
+      "الغنى الفاحش، والمرض، والسفر الطويل",
+      "النجاح، والتعب، والمشقة في التعليم",
+      "ضنك العيش، والرخاء، والشدة والمرض"
+    ],
+    "ans": 3,
+    "reason": "لأوائهن: ضنك العيش وشدته، سرائهن: الرخاء واليسر والصحة، ضرائهن: الشدة والعسر والمرض."
+  },
+  {
+    "id": 32,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "أولو العزم الخمسة من الرسل عليهم السلام هم:",
+    "options": [
+      "آدم ونوح ويوسف وموسى ومحمد",
+      "نوح وإبراهيم وموسى وعيسى ومحمد",
+      "إبراهيم وإسماعيل وموسى وداود ومحمد",
+      "نوح وإبراهيم وأيوب وعيسى ومحمد"
+    ],
+    "ans": 1,
+    "reason": "أولو العزم من الرسل خمسة: نوح، وإبراهيم، وموسى، وعيسى، ومحمد عليهم الصلاة والسلام."
+  },
+  {
+    "id": 33,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "الصفات الأربع الواجبة لجميع الأنبياء والرسل عليهم السلام هي:",
+    "options": [
+      "الصدق والأمانة والتبليغ والفطانة",
+      "النسب والشهرة والكتابة والشعر فقط",
+      "الصمت والعزلة والزهد والسياحة فقط",
+      "الغنى والشجاعة والجمال والقوة فقط"
+    ],
+    "ans": 0,
+    "reason": "الصفات الواجبة للرسل: الصدق، والأمانة، والتبليغ، والفطانة (كمال العقل والذكاء)."
+  },
+  {
+    "id": 34,
+    "branch": "حكمة الرسول ورحمته",
+    "domain": "الوحدة الأولى (إيمان وإحسان)",
+    "q": "بايع النبي ﷺ الصحابي (جريرًا البجليّ) على عبادة الله وإقامة الصلاة وإيتاء الزكاة و:",
+    "options": [
+      "تولي القضاء وجمع أموال التجارة فقط",
+      "الهجرة إلى الحبشة وبناء المساجد فقط",
+      "النصح لكل مسلم ومفارقة المشركين",
+      "الاعتكاف الدائم وعدم الخروج للجهاد"
+    ],
+    "ans": 2,
+    "reason": "قال جرير: «أبايعك على أن تعبد الله وتقيم الصلاة وتؤتي الزكاة وتناصح المسلمين وتفارق المشركين»."
+  },
+  {
+    "id": 35,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "قال ﷺ: «من رزقه الله امرأة صالحة فقد أعانه على شطر دينه»، المراد بـ (شطر دينه):",
+    "options": [
+      "سائر أعماله كلها",
+      "ثلث دينه كله",
+      "ربع دينه فقط",
+      "نصف دينه"
+    ],
+    "ans": 3,
+    "reason": "الشطر هو النصف؛ فالزواج الصالح يعين المسلم على نصف دينه بالعفة والسكينة والطاعة."
+  },
+  {
+    "id": 36,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "حكم الزواج في الإسلام في الحالات العادية، وحكمه عند غلبة الغريزة وخوف الوقوع في الحرام:",
+    "options": [
+      "مكروه للشباب الصغار وواجب للشيوخ الكبار",
+      "فرض عين على كل شاب غير قادر ماليًا أبدًا",
+      "سنة مؤكدة عاديًا وواجب عند الخوف",
+      "مباح عاديًا ومستحب فقط عند خوف الحرام"
+    ],
+    "ans": 2,
+    "reason": "الزواج في الأحوال العادية سنة مؤكدة، ويصبح واجبًا عند غلبة الغريزة وخوف الفتنة."
+  },
+  {
+    "id": 37,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "في قوله تعالى ﴿وَلَا تَنكِحُوا مَا نَكَحَ آبَاؤُكُم مِّنَ النِّسَاءِ﴾، معنى (نَكَحَ) و(فَاحِشَةً) و(سَاءَ سَبِيلًا) على الترتيب:",
+    "options": [
+      "باع — كذب وافتراء — يؤدي للفقر والضيق",
+      "اشترى — زور وبهتان — يؤدي للمرض والضعف",
+      "خطب — ظلم وعدوان — يؤدي للفرقة والنزاع",
+      "تزوج — قبح وزنا — يغضب الله"
+    ],
+    "ans": 3,
+    "reason": "نكح: تزوج، فاحشة: قبح وزنا، وساء سبيلاً: طريقًا قبيحًا يؤدي إلى غضب الله، وزواج أرملة الأب حرام بالمصاهرة."
+  },
+  {
+    "id": 38,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "الحكمة الأساسية من اشتراط شاهدَي عدلٍ وإعلان عقد الزواج في الإسلام:",
+    "options": [
+      "منع الزوجة من زيارة أهلها بعد الزواج مطلقًا",
+      "صيانة الحقوق والنسب من الجحود",
+      "إلزام الزوج بدفع مهر مرتفع ومؤجل كبير جدًا",
+      "زيادة تكاليف الزواج والمفاخرة أمام الناس"
+    ],
+    "ans": 1,
+    "reason": "قال ﷺ: «لا نكاح إلا بولي وشاهدي عدل»؛ حفظًا للحقوق والأنساب وتمييزًا للنكاح عن السفاح."
+  },
+  {
+    "id": 39,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "موقف الإسلام من تحديد حدّ أعلى للمهر والمغالاة في المهور أنه:",
+    "options": [
+      "شجّع على المغالاة لإثبات قدرة الزوج المالية",
+      "حدد حدًّا أعلى ثابتًا لا يجوز تجاوزه أبدًا",
+      "لم يحدد حدًّا أعلى ونهى عن المغالاة",
+      "ألغى المهر تمامًا وجعله غير واجب في العقد"
+    ],
+    "ans": 2,
+    "reason": "راعى الإسلام اختلاف أحوال الناس فلم يحدد حدًّا أعلى، ونهى عن المغالاة؛ «أعظم النساء بركة أيسرهن مئونة»."
+  },
+  {
+    "id": 40,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "متى تحرم ابنة الزوجة (الربيبة) على زوج أمها تحريمًا مؤبدًا، ومتى تحلّ له؟",
+    "options": [
+      "تحلّ له بعد طلاق الأم حتى لو دخل بها سابقًا",
+      "تحرم بمجرد العقد على الأم في كل الأحوال",
+      "تحرم بالدخول بالأم وتحلّ قبله",
+      "تحرم عليه تحريمًا مؤقتًا فقط دون أي تأبيد"
+    ],
+    "ans": 2,
+    "reason": "قاعدة المصاهرة في القرآن: الربيبة تحرم بالدخول بالأم، وتحلّ إن فارق الأم قبل الدخول بها."
+  },
+  {
+    "id": 41,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "يجوز للرجل شرعًا أن يتزوج أخت زوجته في حالة واحدة هي:",
+    "options": [
+      "إذا ماتت أو طلقها وانقضت عدتها",
+      "إذا سافرت زوجته الأولى لبلد آخر مدة طويلة",
+      "إذا تزوجهما معًا في عقد واحد بموافقة الولي",
+      "إذا وافقت زوجته على الجمع بينهما معًا دائمًا"
+    ],
+    "ans": 0,
+    "reason": "الجمع بين الأختين محرم تحريمًا مؤقتًا، فيزول المانع بوفاة الزوجة أو طلاقها وانتهاء عدتها."
+  },
+  {
+    "id": 42,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "حكم زواج الرجل بزوجة عمه المتوفى بعد انقضاء عدتها الشرعية هو:",
+    "options": [
+      "محرم تحريمًا مؤبدًا بسبب النسب والقرابة",
+      "محرم تحريمًا مؤبدًا بسبب المصاهرة الشرعية",
+      "باطل باتفاق جميع الفقهاء والعلماء في الأمة",
+      "جائز شرعًا بعد عدتها"
+    ],
+    "ans": 3,
+    "reason": "زوجة العم ليست من المحرمات بنسب ولا مصاهرة ولا رضاع، فيجوز الزواج بها بعد انتهاء عدتها."
+  },
+  {
+    "id": 43,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "حكم (زواج المتعة) و(الجمع بين أختين في عقد واحد) في شريعة الإسلام:",
+    "options": [
+      "مكروه كراهة تنزيه خفيفة فقط دون بطلان",
+      "باطل وفاسد باتفاق العلماء",
+      "صحيح تمامًا إذا وُجد فيه شاهدان عدلان",
+      "جائز للضرورة والسفر الطويل خارج البلاد"
+    ],
+    "ans": 1,
+    "reason": "زواج المتعة باطل باتفاق أهل السنة، وكذلك الجمع بين الأختين في عقد واحد يفسد العقد."
+  },
+  {
+    "id": 44,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "حكم الخلوة بالمخطوبة قبل إبرام عقد الزواج الشرعي:",
+    "options": [
+      "لا تجوز قبل العقد",
+      "تُستحب ليتعرف الخاطبان على طباعهما جيدًا",
+      "تجوز بمجرد قراءة الفاتحة واتفاق الأهل",
+      "تجوز قبل العقد وبعده دون أي فرق شرعي"
+    ],
+    "ans": 0,
+    "reason": "تجوز الخلوة بعد العقد الشرعي فقط، أما قبل العقد فالمخطوبة أجنبية عن خاطبها."
+  },
+  {
+    "id": 45,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "في حديث «يا معشر الشباب من استطاع منكم الباءة فليتزوج... ومن لم يستطع فعليه بالصوم فإنه له وجاء»، معنى (الباءة) و(وجاء):",
+    "options": [
+      "العمر المناسب للعمل — زيادة في الرزق والمال",
+      "المكان الواسع للسكن — عقوبة رادعة للشباب",
+      "القدرة على الزواج — وقاية للشهوة",
+      "موافقة الولي والشهود — تعجيل لموعد الزواج"
+    ],
+    "ans": 2,
+    "reason": "الباءة: القدرة المادية والبدنية على الزواج، والوجاء: وقاية وكسر لحدة الشهوة."
+  },
+  {
+    "id": 46,
+    "branch": "الزواج في الإسلام",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "حسب الكتاب المدرسي، الأفضلية عند اختيار الزوجة (تجنبًا لضعف الذرية والأمراض الوراثية) تكون:",
+    "options": [
+      "للصغيرة دون سن الرشد",
+      "للبعيدة",
+      "للغنية صاحبة المال فقط",
+      "للقريبة من الدرجة الأولى"
+    ],
+    "ans": 1,
+    "reason": "ذكرت تدريبات الكتاب المدرسي أن زواج الأقارب قد يؤدي أحيانًا لضعف الذرية، والأفضلية للبعيدة."
+  },
+  {
+    "id": 47,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "أول زوجات النبي ﷺ وأول من أسلم على الإطلاق والوحيدة التي شهدت معه حصار شعب أبي طالب هي:",
+    "options": [
+      "السيدة خديجة بنت خويلد",
+      "السيدة حفصة بنت عمر بن الخطاب",
+      "السيدة عائشة بنت أبي بكر الصديق",
+      "السيدة سودة بنت زمعة العامرية"
+    ],
+    "ans": 0,
+    "reason": "السيدة خديجة رضي الله عنها (الطاهرة، أم القاسم) ساندت النبي ﷺ بمالها ونفسها وتوفيت في عام الحزن."
+  },
+  {
+    "id": 48,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "أم المؤمنين التي لُقّبت بـ (حارسة القرآن) لاحتفاظها بالنسخة الأصلية من المصحف بعد جمعه هي:",
+    "options": [
+      "السيدة حفصة بنت عمر",
+      "السيدة أم سلمة هند بنت أبي أمية",
+      "السيدة عائشة بنت أبي بكر الصديق",
+      "السيدة زينب بنت جحش الأسدية"
+    ],
+    "ans": 0,
+    "reason": "لُقبت السيدة حفصة بحارسة القرآن لاحتفاظها بالمصحف الذي جُمع في عهد أبي بكر رضي الله عنه."
+  },
+  {
+    "id": 49,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "أم المؤمنين التي لُقبت بـ (المبرَّأة) لنزول براءتها من فوق سبع سماوات في سورة النور هي:",
+    "options": [
+      "السيدة صفية بنت حييّ بن أخطب",
+      "السيدة زينب بنت خزيمة الهلالية",
+      "السيدة عائشة بنت أبي بكر",
+      "السيدة جويرية بنت الحارث الخزاعية"
+    ],
+    "ans": 2,
+    "reason": "برّأ الله السيدة عائشة (أم عبد الله) في سورة النور، وكانت مرجعًا في الفقه والحديث."
+  },
+  {
+    "id": 50,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "السبب الاجتماعي الذي لأجله تزوج النبي ﷺ السيدة سودة بنت زمعة بعد وفاة خديجة:",
+    "options": [
+      "كفالتها وصون دينها بعد ترملها",
+      "عتق أسرى قبيلة بني المصطلق جميعًا",
+      "إبطال عادة التبني المنتشرة في الجاهلية",
+      "تأليف قلوب يهود بني قريظة في المدينة"
+    ],
+    "ans": 0,
+    "reason": "رجعت من هجرة الحبشة أرملة بلا معيل، ولو عادت لأهلها لفتنوها عن دينها فكفلها النبي ﷺ وتزوجها."
+  },
+  {
+    "id": 51,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "أم المؤمنين التي كانت تُلقّب بـ (أم المساكين) وتزوجها النبي ﷺ في سن الستين بعد استشهاد زوجها في بدر:",
+    "options": [
+      "السيدة سودة بنت زمعة العامرية",
+      "السيدة زينب بنت خزيمة",
+      "السيدة زينب بنت جحش الأسدية",
+      "السيدة جويرية بنت الحارث الخزاعية"
+    ],
+    "ans": 1,
+    "reason": "لقبت زينب بنت خزيمة بأم المساكين لكثرة إنفاقها، وتوفيت بعد زواجها بالنبي ﷺ بسنتين."
+  },
+  {
+    "id": 52,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "أم المؤمنين التي قيل عنها إنها «أيمن امرأة على قومها» لأن زواج النبي ﷺ بها كان سببًا في عتق أهلها وإسلامهم:",
+    "options": [
+      "السيدة خديجة بنت خويلد القرشية",
+      "السيدة حفصة بنت عمر بن الخطاب",
+      "السيدة جويرية بنت الحارث",
+      "السيدة ميمونة بنت الحارث الهلالية"
+    ],
+    "ans": 2,
+    "reason": "أعتق المسلمون أسرى بني المصطلق إكرامًا لأصهار النبي ﷺ فأسلم قومها أجمعون."
+  },
+  {
+    "id": 53,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "أم المؤمنين التي نزلت فيها آية سورة الأحزاب ﴿فَلَمَّا قَضَىٰ زَيْدٌ مِّنْهَا وَطَرًا زَوَّجْنَاكَهَا﴾ لإبطال عادة التبني:",
+    "options": [
+      "السيدة صفية بنت حييّ بن أخطب",
+      "السيدة زينب بنت جحش",
+      "السيدة أم سلمة بنت أبي أمية",
+      "السيدة زينب بنت خزيمة الهلالية"
+    ],
+    "ans": 1,
+    "reason": "السيدة زينب بنت جحش (أم الحكم) أبطل الله بزواجها عادة التبني الجاهلية، وذُكر زوجها السابق زيد في القرآن."
+  },
+  {
+    "id": 54,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "في قوله تعالى ﴿أَزْوَاجِ أَدْعِيَائِهِمْ﴾ و﴿وَتُخْفِي فِي نَفْسِكَ مَا اللَّهُ مُبْدِيهِ﴾، معنى (أدعيائهم) و(مبديه):",
+    "options": [
+      "أعداؤهم في الحرب — مؤجله لك زمنًا",
+      "أصدقاؤهم المقربون — مخبرك به سرًّا",
+      "أبناؤهم بالتبني — مظهره وكاشفه",
+      "كفار قريش ومكة — ناصحك به دومًا"
+    ],
+    "ans": 2,
+    "reason": "الأدعياء هم الأبناء بالتبني، ومبديه أي مظهره وكاشفه، وقضى منها وطرًا أي فرغ منها بطلاقها."
+  },
+  {
+    "id": 55,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "أم المؤمنين التي كانت حفيدة نبي الله هارون وعمها موسى وزوجها محمد ﷺ وكان لزواجها أثر في تأليف القلوب:",
+    "options": [
+      "السيدة ميمونة بنت الحارث الهلالية",
+      "السيدة جويرية بنت الحارث المصطلقية",
+      "السيدة صفية بنت حييّ",
+      "السيدة رملة بنت أبي سفيان الأموية"
+    ],
+    "ans": 2,
+    "reason": "هي صفية بنت حييّ بن أخطب، تزوجها النبي ﷺ فكان زواجها سببًا في إبطال العداوة وتأليف القلوب."
+  },
+  {
+    "id": 56,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "الفرق الجوهري بين التعدد قبل الإسلام والتعدد في شريعة الإسلام هو أن الإسلام:",
+    "options": [
+      "أباحه بلا عدد محدد ولا ضوابط شرعية",
+      "جعله فرضًا واجبًا على كل رجل قادر ماليًا",
+      "منعه تمامًا في حالات الحروب والضرورة",
+      "قيّده بأربع واشترط العدل"
+    ],
+    "ans": 3,
+    "reason": "كان التعدد قبل الإسلام شائعًا بلا حدّ ولا عدل، فقيده الإسلام بأربع كحد أقصى واشترط العدل والقدرة."
+  },
+  {
+    "id": 57,
+    "branch": "الرسول زوجًا",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "الآية التي تثبت أن تعدد الزوجات كان سنةً لبعض الأنبياء قبل الإسلام كداود وسليمان هي:",
+    "options": [
+      "لَّا يَحِلُّ لَكَ النِّسَاءُ مِن بَعْدُ وَلَا أَن تَبَدَّلَ بِهِنَّ مِنْ أَزْوَاجٍ",
+      "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ",
+      "وَلَقَدْ أَرْسَلْنَا رُسُلًا مِّن قَبْلِكَ وَجَعَلْنَا لَهُمْ أَزْوَاجًا",
+      "فَلَمَّا قَضَىٰ زَيْدٌ مِّنْهَا وَطَرًا زَوَّجْنَاكَهَا لِكَيْ لَا يَكُونَ حَرَجٌ"
+    ],
+    "ans": 2,
+    "reason": "آية سورة الرعد (38) تبين أن تعدد الزوجات لم يكن بدعًا في الإسلام بل رافق أنبياء قبله."
+  },
+  {
+    "id": 58,
+    "branch": "سورة المجادلة",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "سورة المجادلة سورة مدنية، تقع في صدر الجزء (٢٨)، وعدد آياتها:",
+    "options": [
+      "٣٠ آية مدنية",
+      "٤٠ آية قرآنية",
+      "٢٢ آية",
+      "١٢ آية قصيرة"
+    ],
+    "ans": 2,
+    "reason": "سورة المجادلة مدنية، وهي أول سورة في الجزء الثامن والعشرين وعدد آياتها 22 آية."
+  },
+  {
+    "id": 59,
+    "branch": "سورة المجادلة",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "الصحابية الجليلة التي نزلت فيها سورة المجادلة وزوجها الذي ظاهر منها هما:",
+    "options": [
+      "جويرية بنت الحارث وزيد بن حارثة",
+      "فاطمة الزهراء وعلي بن أبي طالب",
+      "أسماء بنت أبي بكر والزبير بن العوام",
+      "خولة بنت ثعلبة وأوس بن الصامت"
+    ],
+    "ans": 3,
+    "reason": "ظاهر أوس بن الصامت من زوجته خولة بنت ثعلبة فجاءت تجادل النبي ﷺ وتشتكي إلى الله فنزلت السورة."
+  },
+  {
+    "id": 60,
+    "branch": "سورة المجادلة",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "الفرق الدقيق بين تسمية السورة (المُجادِلة) بكسر الدال، و(المُجادَلة) بفتح الدال:",
+    "options": [
+      "لا يوجد أي فرق صرفي أو معنوي بينهما أبدًا",
+      "بكسرها اسم فاعل وبفتحها مصدر",
+      "بكسرها مصدر للتحاور وبفتحها اسم للصحابي",
+      "كلاهما يدل على الرجل الذي ظاهر من زوجته"
+    ],
+    "ans": 1,
+    "reason": "المجادِلة (بكسر الدال): المرأة التي جادلت، والمجادَلة (بفتح الدال): الحوار والمناقشة نفسها."
+  },
+  {
+    "id": 61,
+    "branch": "سورة المجادلة",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "الترتيب الصحيح لكفارة الظهار في الشريعة الإسلامية هو:",
+    "options": [
+      "عتق رقبة فصيام شهرين فإطعام ٦٠ مسكينًا",
+      "إطعام ٦٠ مسكينًا أولاً فصيام شهرين فعتق رقبة",
+      "التخيير المطلق بين عتق رقبة أو صيام ثلاثة أيام",
+      "صيام شهر واحد فقط فإطعام ١٠ مساكين فعتق رقبة"
+    ],
+    "ans": 0,
+    "reason": "كفارة الظهار على الترتيب (لا التخيير): عتق رقبة مؤمنة، فإن عجز فصيام شهرين متتابعين، فإن عجز فإطعام 60 مسكينًا."
+  },
+  {
+    "id": 62,
+    "branch": "سورة المجادلة",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "في سورة المجادلة، المعنى الصحيح لـ (تناجيتم) و(البرّ) و(تحشرون) على الترتيب:",
+    "options": [
+      "تخاصمتم — الصيام فقط — ترجعون للدنيا",
+      "تجالستم — الصدقة فقط — تخرجون للسفر",
+      "تبايعتم — العدل فقط — تُبعثون في القبور",
+      "تساررتم — الخير — تُجمعون"
+    ],
+    "ans": 3,
+    "reason": "نهت الآية عن التناجي بالإثم والعدوان وأمرت بالتناجي بالبر والتقوى."
+  },
+  {
+    "id": 63,
+    "branch": "سورة المجادلة",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "الفرق بين النجوى المذمومة عند اليهود والمنافقين والنجوى المأمور بها للمؤمنين:",
+    "options": [
+      "نجواهم بالإثم ونجوى المؤمنين بالتقوى",
+      "كلاهما محرّم مطلقًا في الشريعة الإسلامية كلها",
+      "نجواهم في البيوت فقط ونجوى المؤمنين في الأسواق",
+      "نجواهم بالصوت المرتفع ونجوى المؤمنين بالإشارة فقط"
+    ],
+    "ans": 0,
+    "reason": "أباح الإسلام النجوى بالبر والتقوى والضرورة، وحرّم التناجي بالإثم والعدوان ومعصية الرسول ﷺ."
+  },
+  {
+    "id": 64,
+    "branch": "علوم القرآن",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "الجمع الصحيح بين نزول القرآن جملةً في ليلة القدر ونزوله مفرّقًا (منجّمًا) أنه:",
+    "options": [
+      "نزل جملة واحدة في مكة ثم أُعيد نزوله بالمدينة",
+      "نزل مفرّقًا في رمضان واحد خلال ثلاثين يومًا فقط",
+      "نزل جملة للسماء الدنيا ثم مفرّقًا",
+      "نزل مفرّقًا للوح المحفوظ ثم جملةً على النبي ﷺ"
+    ],
+    "ans": 2,
+    "reason": "نزل جملة واحدة من اللوح المحفوظ إلى بيت العزة في السماء الدنيا ليلة القدر، ثم نزل منجّمًا على مدار 23 سنة."
+  },
+  {
+    "id": 65,
+    "branch": "علوم القرآن",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "الضابط الزمني الصحيح الذي اعتمده العلماء للتمييز بين القرآن المكي والقرآن المدني هو أن:",
+    "options": [
+      "كل سورة فيها تشريعات وأحكام فقهية فهي مكية",
+      "كل سورة فيها نداء للمؤمنين يا أيها الذين آمنوا مكية",
+      "المكي قبل الهجرة والمدني بعدها",
+      "كل ما نزل بمكة مكي ولو كان بعد الهجرة بعشر سنين"
+    ],
+    "ans": 2,
+    "reason": "الأشهر عند العلماء الضابط الزمني: ما نزل قبل الهجرة مكي، وما نزل بعد الهجرة مدني ولو نزل بغير المدينة، وكل سورة تذكر المنافقين مدنية."
+  },
+  {
+    "id": 66,
+    "branch": "علوم القرآن",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "مما يميز القرآن الكريم عن (الحديث القدسي) أن القرآن الكريم:",
+    "options": [
+      "تجوز قراءته بالمعنى وتجوز الصلاة بالحديث القدسي",
+      "معجز ومتعبّد بتلاوته وتصح به الصلاة",
+      "معناه من الله تعالى ولفظه من اجتهاد النبي ﷺ",
+      "يجوز للجنب مسّه دون طهارة بخلاف الحديث القدسي"
+    ],
+    "ans": 1,
+    "reason": "القرآن لفظه ومعناه من الله، معجز، متعبد بتلاوته، لا تجوز قراءته بالمعنى، ولا تصح الصلاة إلا به، ويحرم مسه على المحدث."
+  },
+  {
+    "id": 67,
+    "branch": "سورة المجادلة",
+    "domain": "الوحدة الثانية (الزواج والمجادلة)",
+    "q": "ورد ذكر الظهار إجمالاً بالنفي قبل تفصيل كفارته في سورة المجادلة في سورة:",
+    "options": [
+      "الحشر المدنية",
+      "الأحزاب",
+      "الأنعام المكية",
+      "الروم المكية"
+    ],
+    "ans": 1,
+    "reason": "قال تعالى في سورة الأحزاب (4): ﴿وَمَا جَعَلَ أَزْوَاجَكُمُ اللَّائِي تُظَاهِرُونَ مِنْهُنَّ أُمَّهَاتِكُمْ﴾."
+  },
+  {
+    "id": 68,
+    "branch": "الاستعداد للقيامة",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "الآية (١٨) من سورة الحشر ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ﴾ تكرر الأمر بالتقوى؛ ليدل على:",
+    "options": [
+      "تخصيص التقوى بيوم الجمعة وحده فقط",
+      "الاكتفاء بالخوف القلبي دون العمل الصالح",
+      "تأجيل التوبة النصوح حتى الكِبر والهرم",
+      "عظم أهميتها للآخرة"
+    ],
+    "ans": 3,
+    "reason": "تأكيد تقوى الله مرتين في آية واحدة يبرز أهميتها في إعداد العبد للقاء ربه، و«لغدٍ» أي ليوم القيامة."
+  },
+  {
+    "id": 69,
+    "branch": "الاستعداد للقيامة",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "وصف الله يوم القيامة بقوله ﴿لِغَدٍ﴾ في سورة الحشر يُشعر المؤمن بـ:",
+    "options": [
+      "قرب يوم القيامة وحتميته",
+      "تأخر يوم القيامة آلاف السنين القادمة",
+      "تساوي أهل الطاعة وأهل المعصية دائمًا",
+      "تحديد موعد قيام الساعة بدقة للناس"
+    ],
+    "ans": 0,
+    "reason": "التعبير عن يوم القيامة بالغد إشعار بقربه وأنه آت لا محالة."
+  },
+  {
+    "id": 70,
+    "branch": "الاستعداد للقيامة",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "أول منازل الآخرة الذي يجب على المسلم أن يستعد له بصالح الأعمال قبل دخوله هو:",
+    "options": [
+      "الصراط المستقيم",
+      "الميزان الأكبر",
+      "الحوض المورود",
+      "القبر"
+    ],
+    "ans": 3,
+    "reason": "القبر أول منازل الآخرة، والاستعداد له يكون بالتقوى والعمل الصالح."
+  },
+  {
+    "id": 71,
+    "branch": "الاستعداد للقيامة",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "من علامات الساعة الصغرى التي وردت في حديث جبريل عليه السلام في صحيح مسلم:",
+    "options": [
+      "طلوع الشمس من مغربها في آخر الزمان",
+      "تطاول رعاء الشاء في البنيان",
+      "ظهور الدخان الذي يغشى الناس جميعًا",
+      "خروج الدابة التي تكلم الناس في الأرض"
+    ],
+    "ans": 1,
+    "reason": "ذكر حديث جبريل من أشراط الساعة: أن تلد الأمة ربتها، وأن ترى الحفاة العراة رعاء الشاء يتطاولون في البنيان."
+  },
+  {
+    "id": 72,
+    "branch": "الاستعداد للقيامة",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "الحكمة الإلهية من إخفاء موعد قيام الساعة عن البشر والملائكة ﴿قُلْ إِنَّمَا عِلْمُهَا عِندَ رَبِّي﴾:",
+    "options": [
+      "ليطمئن الناس ويهملوا العمل الصالح بالكلية",
+      "لأن للساعة علامات كبرى فقط دون صغرى",
+      "بقاء الإنسان في استعداد دائم",
+      "ليتساوى العاصي والمطيع في الحياة الدنيا"
+    ],
+    "ans": 2,
+    "reason": "خبّأ الله موعدها ليبقى المسلم دائمًا في يقظة ومراقبة وتوبة واستعداد للقاء الله."
+  },
+  {
+    "id": 73,
+    "branch": "الاستعداد للقيامة",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "معنى ﴿فَلَوْلَا إِذَا بَلَغَتِ الْحُلْقُومَ وَأَنتُمْ حِينَئِذٍ تَنظُرُونَ﴾ يوضّح:",
+    "options": [
+      "قدرة الطب الحديث على تأخير الأجل دائمًا",
+      "عجز الإنسان عن رد الموت",
+      "أن الموت يصيب الضعفاء فقط دون الأقوياء",
+      "إمكانية فرار اليهود من الموت بالمال الوفير"
+    ],
+    "ans": 1,
+    "reason": "يقف البشر عاجزين أمام قدرة الله إذا بلغت الروح الحلقوم، والآية تؤكد ضعف الإنسان أمام الموت."
+  },
+  {
+    "id": 74,
+    "branch": "الاستعداد للقيامة",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "ضرب الله تعالى مثل إنزال القرآن على جبل فيخشع ويتصدع في سورة الحشر؛ من أجل:",
+    "options": [
+      "بيان أن الجبال ألين من الماء والتراب معًا",
+      "الإخبار بأن القرآن نزل على جبل سيناء قديمًا",
+      "بيان عظمة القرآن للتفكر",
+      "دعوة الناس لسكنى الجبال والتعبد فيها دائمًا"
+    ],
+    "ans": 2,
+    "reason": "قال تعالى: ﴿وَتِلْكَ الْأَمْثَالُ نَضْرِبُهَا لِلنَّاسِ لَعَلَّهُمْ يَتَفَكَّرُونَ﴾؛ فواجبنا الخشوع والتدبر عند سماعه."
+  },
+  {
+    "id": 75,
+    "branch": "الدعاء والصلة بالله",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "المقصود بـ (صلاة الاستسقاء) في الإسلام هو:",
+    "options": [
+      "شكر الله بعد انتهاء شهر رمضان المبارك",
+      "طلب خير الأمرين في الأمور المباحة فقط",
+      "الدعاء للميت بأربع تكبيرات دون ركوع",
+      "التضرع لطلب المطر عند الجدب"
+    ],
+    "ans": 3,
+    "reason": "صلاة الاستسقاء سنة مؤكدة عند انقطاع المطر وحدوث الجدب وشدة العطش."
+  },
+  {
+    "id": 76,
+    "branch": "الدعاء والصلة بالله",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "كيفية أداء صلاة الاستسقاء عند الشافعية والحنابلة (كصلاة العيدين):",
+    "options": [
+      "أربع ركعات جهرية متصلة بدون خطبة بعدها",
+      "ركعتان بتكبيرة واحدة في كل ركعة سرًّا فقط",
+      "ركعة واحدة فقط تُصلى قبل شروق الشمس",
+      "ركعتان بسبع تكبيرات ثم خمس جهرًا"
+    ],
+    "ans": 3,
+    "reason": "عند الشافعية والحنابلة كالعيدين (7 في الأولى و5 في الثانية جهرًا مع خطبتين)، وعند الأحناف والمالكية كسائر الصلوات."
+  },
+  {
+    "id": 77,
+    "branch": "الدعاء والصلة بالله",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "يُستحب أن يخرج المسلمون لصلاة الاستسقاء بصحبة:",
+    "options": [
+      "الأغنياء وأصحاب التجارة والشهرة فقط",
+      "أهل الاستقامة والضعفاء والصبيان",
+      "الرجال البالغين دون الصبيان والضعفاء أبدًا",
+      "أهل الخطابة والشعر دون عامة الناس بالمدينة"
+    ],
+    "ans": 1,
+    "reason": "يُستحب اصطحاب أهل الاستقامة والعجزة والضعفاء والصبيان لأنهم أقرب لإجابة الدعاء وأرقّ قلوبًا."
+  },
+  {
+    "id": 78,
+    "branch": "الدعاء والصلة بالله",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "في دعاء الاستسقاء المأثور عن أنس بن مالك رضي الله عنه قال النبي ﷺ عند كثرة المطر:",
+    "options": [
+      "اللهم حوالينا ولا علينا",
+      "اللهم انزع المطر عن الأرض كلها تمامًا",
+      "اللهم أتمم لنا نورنا واغفر لنا ذنوبنا",
+      "اللهم إني أستخيرك بعلمك وأستقدرك بقدرتك"
+    ],
+    "ans": 0,
+    "reason": "دعا النبي ﷺ: «اللهم أغثنا»، فلما كثر المطر دعا: «اللهم حوالينا ولا علينا»."
+  },
+  {
+    "id": 79,
+    "branch": "الدعاء والصلة بالله",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "معنى كلمة (الْقَانِطِينَ) في دعاء الاستسقاء «اللهم اسقنا الغيث ولا تجعلنا من القانطين»:",
+    "options": [
+      "اليائسين من رحمة الله",
+      "المستعجلين في الخروج للعمل",
+      "المسرفين في استهلاك الماء",
+      "الخاشعين في صلاتهم ودعائهم"
+    ],
+    "ans": 0,
+    "reason": "القانطين أي اليائسين من رحمة الله وفضله، والغيث هو المطر النافع."
+  },
+  {
+    "id": 80,
+    "branch": "الدعاء والصلة بالله",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "الوقت الذي يُؤدّي فيه المسلم صلاة الاستخارة ركعتين من غير الفريضة هو:",
+    "options": [
+      "بعد صلاة الفجر مباشرة قبل الشروق فقط",
+      "أي وقت إلا أوقات النهي",
+      "في وقت الظهيرة عند استواء الشمس فقط",
+      "في ليلة الجمعة من كل أسبوع حصريًا"
+    ],
+    "ans": 1,
+    "reason": "تُصلى الاستخارة في أي وقت مباح للتنفل بعيدًا عن الأوقات التي يُحرم أو يُنهى عن التنفل فيها."
+  },
+  {
+    "id": 81,
+    "branch": "الدعاء والصلة بالله",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "بعد أداء ركعتَي الاستخارة والدعاء المأثور، يفعل المستخير:",
+    "options": [
+      "ينتظر رؤية منام صريح ولا يعمل قبلها أبدًا",
+      "يترك الأمر كله مهما كان نافعًا ومباحًا",
+      "عكس ما يميل إليه قلبه تمامًا دائمًا",
+      "ما ينشرح له صدره دون هوى"
+    ],
+    "ans": 3,
+    "reason": "تدريبات الكتاب المدرسي: يفعل المستخير ما ينشرح به صدره متوكلاً على الله مع الاستشارة."
+  },
+  {
+    "id": 82,
+    "branch": "الدعاء والصلة بالله",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "الصحابي الذي روى حديث «كان النبي ﷺ يعلمنا الاستخارة في الأمور كلها كما يعلمنا السورة من القرآن» هو:",
+    "options": [
+      "جرير بن عبد الله البجلي",
+      "أبو هريرة عبد الرحمن بن صخر",
+      "جابر بن عبد الله",
+      "أبو موسى الأشعري رضي الله عنه"
+    ],
+    "ans": 2,
+    "reason": "رواه البخاري عن جابر بن عبد الله رضي الله عنهما، مما يدل على عظم شأن الاستخارة."
+  },
+  {
+    "id": 83,
+    "branch": "الرسول صاحبًا",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "المقصود بـ (الصاحب) في درس (الرسول ﷺ صاحبًا) هو:",
+    "options": [
+      "الصديق الذي تطمئن له وتطلعه على سرك",
+      "الزميل الذي تقابله مصادفة في الطريق العام",
+      "الشريك التجاري في البيع والشراء والربح فقط",
+      "الجار الذي يسكن في حي آخر بعيد عن بيتك"
+    ],
+    "ans": 0,
+    "reason": "الصاحب هو الصديق الذي تطمئن إليه وتطلعه على سرك، وجمع خليل: أخلاء."
+  },
+  {
+    "id": 84,
+    "branch": "الرسول صاحبًا",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "الصحابي الصغير الذي رفض النبي ﷺ مشاركته في القتال يوم غزوة أُحد رحمةً به لأن عمره لم يتجاوز ١٤ عامًا:",
+    "options": [
+      "زيد بن حارثة رضي الله عنه",
+      "أبو بكر الصديق رضي الله عنه",
+      "خالد بن الوليد المخزومي",
+      "عبد الله بن عمر"
+    ],
+    "ans": 3,
+    "reason": "من مظاهر رحمة النبي ﷺ بأصحابه رفضه مشاركة الضعيف والمريض وصغير السن كابن عمر في أُحد."
+  },
+  {
+    "id": 85,
+    "branch": "الرسول صاحبًا",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "المواقف العملية التي شارك فيها النبي ﷺ أصحابه العمل بتواضع دون تعالٍ تشمل:",
+    "options": [
+      "الامتناع عن الأعمال اليدوية الشاقة دائمًا",
+      "الاكتفاء بالمشاركة في أوقات السفر الطويل فقط",
+      "الجلوس للمراقبة وتوجيه الأوامر دون عمل",
+      "بناء المسجد وحفر الخندق وجمع الحطب"
+    ],
+    "ans": 3,
+    "reason": "شاركهم ﷺ في بناء مسجده وفي حفر الخندق وفي إعداد الطعام بجمع الحطب بنفسه."
+  },
+  {
+    "id": 86,
+    "branch": "الرسول صاحبًا",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "الصحابي الذي قال عنه النبي ﷺ: «ولو كنت متخذًا خليلاً لاتخذتُ ...... خليلاً» هو:",
+    "options": [
+      "عثمان بن عفان ذو النورين",
+      "أبو بكر الصديق",
+      "عمر بن الخطاب الفاروق",
+      "علي بن أبي طالب الهاشمي"
+    ],
+    "ans": 1,
+    "reason": "قال ﷺ: «ما لأحد عندنا يد إلا وقد كافيناه بها ما خلا أبا بكر...»، وقال له في الغار: «ما ظنك باثنين الله ثالثهما»."
+  },
+  {
+    "id": 87,
+    "branch": "الرسول صاحبًا",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "نستنتج من قول النبي ﷺ «المؤمن الذي يخالط الناس ويصبر على أذاهم خير من الذي لا يخالطهم»:",
+    "options": [
+      "وجوب مصاحبة الأشرار والفاسدين بصفة دائمة",
+      "عدم جواز الخلوة للعبادة والذكر في البيت",
+      "الإسلام دين تجمع وألفة لا عزلة",
+      "تحريم السكن المنفرد في كل الأحوال تمامًا"
+    ],
+    "ans": 2,
+    "reason": "تدريبات الكتاب المدرسي: الإسلام دين تجمع وألفة وتعاون إيجابي لا دين عزلة واستيحاش."
+  },
+  {
+    "id": 88,
+    "branch": "الرسول صاحبًا",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "حقّقت صحبة النبي ﷺ لأصحابه في واقعهم وتاريخ الإسلام:",
+    "options": [
+      "إقامة المجتمع الفاضل وتحوّل واقعهم",
+      "عزلتهم التامة عن سائر الأمم المجاورة كلها",
+      "توسيع تجارتهم المادية فقط دون أثر أخلاقي",
+      "تغيير لغتهم العربية إلى لغات أخرى كثيرة"
+    ],
+    "ans": 0,
+    "reason": "تدريبات الكتاب المدرسي: حققت صحبته جميع ما سبق (تحوّلاً في واقعهم، وإقامة المجتمع الفاضل، ومدح الله لهم)."
+  },
+  {
+    "id": 89,
+    "branch": "العمل الصالح",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "المصطلح الذي يُعبّر عن «القيام بالعمل كاملاً وملازمته ومحاولة إجادته وتحسينه والإبداع فيه» هو:",
+    "options": [
+      "التواكل الدائم",
+      "صلاة الاستسقاء",
+      "صلاة الاستخارة",
+      "إتقان العمل"
+    ],
+    "ans": 3,
+    "reason": "إجادة العمل وإتقانه والإبداع فيه تتطلب أن ينتقد المرء عمله فينمي نواحي الجودة ويزيل مواطن الضعف."
+  },
+  {
+    "id": 90,
+    "branch": "العمل الصالح",
+    "domain": "الوحدة الثالثة (القيامة والعبادات)",
+    "q": "تتكامل العلاقة بين العمل والعقيدة لدى المسلم في ثلاث مراحل متصلة هي:",
+    "options": [
+      "إخلاص النية والاستعانة بالله وشكره",
+      "تأخير العمل أولاً والاستعجال أثناءه وتركه آخره",
+      "طلب الأجر المادي أولاً والسرعة أثناءه والراحة آخره",
+      "العمل للشهرة أولاً والاعتماد على النفس فقط آخره"
+    ],
+    "ans": 0,
+    "reason": "المسلم يخلص النية لله في أول العمل، ويستعين به خلال العمل، ويشكره في آخر العمل."
+  },
+  {
+    "id": 91,
+    "branch": "الأحاديث والمفردات",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "معنى قوله ﷺ «الطُّهُورُ شَطْرُ الْإِيمَانِ» في ملحق الأحاديث:",
+    "options": [
+      "الغسل واجب في كل يوم",
+      "الوضوء يغني عن الصلاة كلها",
+      "الطهارة ربع الإيمان فقط",
+      "الطهارة نصف الإيمان"
+    ],
+    "ans": 3,
+    "reason": "الطهور شطر الإيمان أي الطهارة الحسية والمعنوية نصف الإيمان."
+  },
+  {
+    "id": 92,
+    "branch": "الأحاديث والمفردات",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "قوله ﷺ «المسلمُ مَن سَلِمَ المسلمونَ من لسانِهِ ويدِهِ، والمهاجرُ مَن هجرَ ما نهى اللهُ عنه» يدل على:",
+    "options": [
+      "جواز السخرية باللسان ما لم تمتد اليد بالأذى",
+      "قصر الإسلام على العبادات القلبية وحدها دائمًا",
+      "حفظ الناس من الأذى قولاً وفعلاً",
+      "أن الهجرة لا تكون إلا بالسفر لمكة فقط"
+    ],
+    "ans": 2,
+    "reason": "جمع الحديث بين طهارة اللسان وطهارة اليد والبعد عن كل ما نهى الله عنه."
+  },
+  {
+    "id": 93,
+    "branch": "الأحاديث والمفردات",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "في قوله ﷺ «لا يظلمه ولا يخذله ولا يحقره»، معنى (لا يخذله) و(لا يحقره):",
+    "options": [
+      "لا يكلمه أبدًا — لا يسافر معه بعيدًا",
+      "لا يزوره مريضًا — لا يسلم عليه مطلقًا",
+      "لا يترك نصرته — لا يستهين به",
+      "لا يشاركه التجارة — لا يقرضه مالاً"
+    ],
+    "ans": 2,
+    "reason": "لا يخذله أي لا يترك نصرته ومعونته، ولا يحقره أي لا يستهين به أو يقلل من شأنه."
+  },
+  {
+    "id": 94,
+    "branch": "الأحاديث والمفردات",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "قال ﷺ في حديث تربية الأولاد على الصلاة: «مروا أولادكم بالصلاة وهم أبناء ...... واضربوهم عليها وهم أبناء ......»:",
+    "options": [
+      "عشر — خمس عشرة سنة",
+      "ست — تسع سنين",
+      "خمس — سبع سنين",
+      "سبع — عشر"
+    ],
+    "ans": 3,
+    "reason": "تؤمر الذرية بالصلاة في سن السابعة للتعويد، ويُشدَّد عليها تأديبًا غير مبرح في العاشرة مع التفريق في المضاجع."
+  },
+  {
+    "id": 95,
+    "branch": "الأحاديث والمفردات",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "قوله ﷺ للصحابي الذي وهب أحد أبنائه دون إخوته: «فلا تُشهدني إذًا؛ فإني لا أشهد على جَور»، معنى (جَور):",
+    "options": [
+      "ظلم وميل عن العدل",
+      "عقد صحيح لا عيب فيه أبدًا",
+      "هدية مستحبة وواجبة للولد",
+      "كرم وعطاء واسع للابن"
+    ],
+    "ans": 0,
+    "reason": "الجور هو الظلم، وفيه نهي صريح عن تفضيل بعض الأبناء في العطية دون مسوغ شرعي."
+  },
+  {
+    "id": 96,
+    "branch": "الأحاديث والمفردات",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "قوله ﷺ «لا تُزوِّجُ المرأةُ المرأةَ، ولا تُزوِّجُ المرأةُ نفسَها» يستدل به على اشتراط:",
+    "options": [
+      "منع المرأة من إبداء رأيها في الخاطب",
+      "تأجيل الصداق كله بعد العقد بسنوات",
+      "تحديد حدّ أعلى للمهر في العقد",
+      "الوليّ في عقد الزواج"
+    ],
+    "ans": 3,
+    "reason": "يؤكد الحديث أهمية وجود الوليّ في عقد النكاح صيانةً للمرأة وحفظًا لحقوقها مع ضرورة رضاها."
+  },
+  {
+    "id": 97,
+    "branch": "الأحاديث والمفردات",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "المعنى الصحيح لكلمة (تَرَدَّىٰ) في المفردات المقررة بالوحدة الثالثة:",
+    "options": [
+      "تاب ورجع سريعًا إلى طاعة الله",
+      "نجا وفاز بالجنة والنعيم الدائم",
+      "ارتفع شأنه بين الناس جميعًا",
+      "هلك ووقع في النار"
+    ],
+    "ans": 3,
+    "reason": "تردّى: هلك ووقع في النار، وأيان مرساها: متى تقوم الساعة، وذكراها: استحضارها."
+  },
+  {
+    "id": 98,
+    "branch": "الأحاديث والمفردات",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "المعنى الصحيح لكلمة (عَاقِبَةَ أَمْرِي) في دعاء صلاة الاستخارة المأثور:",
+    "options": [
+      "بداية ومقدمة عملي كله",
+      "مخالفة رأي أصحابي المقربين",
+      "خاتمة ونهاية أمري",
+      "صعوبة ومشقة سعيي الدائم"
+    ],
+    "ans": 2,
+    "reason": "يدعو المستخير أن يقدر الله له الخير في دينه ومعاشه وعاقبة (خاتمة ونهاية) أمره."
+  },
+  {
+    "id": 99,
+    "branch": "الأحاديث والمفردات",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "النصيحة التربوية الصحيحة لمن يذهب إلى المسجد ورائحة الطعام النفاذة تنبعث من فمه:",
+    "options": [
+      "الدخول للمسجد دون اكتراث بإيذاء المصلين حوله",
+      "تنظيف الفم قبل الذهاب للمسجد",
+      "ترك صلاة الجماعة طوال الأسبوع كله تمامًا",
+      "الجلوس في الصف الأول ورفع الصوت بالتلاوة"
+    ],
+    "ans": 1,
+    "reason": "النظافة في الإسلام تشمل طيب الرائحة واستخدام السواك أو الفرشاة والمعجون قبل حضور الجماعة."
+  },
+  {
+    "id": 100,
+    "branch": "الأحاديث والمفردات",
+    "domain": "علوم القرآن والأحاديث",
+    "q": "التحذير العلمي الذي نبّه إليه الكتاب المدرسي بخصوص عبارة (خذوا نصف دينكم من هذه الحميراء) هو:",
+    "options": [
+      "حديث متفق عليه رواه البخاري ومسلم معًا",
+      "لا يصح وحُكم عليه بالوضع",
+      "آية قرآنية كريمة نزلت في سورة الأحزاب",
+      "قول ثابت صحيح عن الإمام مالك في الموطأ"
+    ],
+    "ans": 1,
+    "reason": "نبّه الكتاب المدرسي (ص 32) إلى أن هذا اللفظ لا يصح عن النبي ﷺ، مع ثبوت مكانة السيدة عائشة وعلمها العظيم بالأدلة الصحيحة."
+  }
+];
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const FILE_KEY = "Deen_Final_100Q_Sec1_Platform.html";
+    const GRADE_LABEL = "الصف الأول الثانوي";
+
+    const state = {
+      mode: "exam",
+      idx: 0,
+      answers: {},
+      timerId: null,
+      secondsLeft: 60 * 60,
+      revFilter: "wrong"
+    };
+    const $ = (id) => document.getElementById(id);
+
+    (function initPrefs() {
+      try {
+        if (localStorage.getItem("mm_theme_v2") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          $("themeBtn").textContent = "☀️";
+        }
+        const nm = localStorage.getItem("mm_player_name");
+        if (nm) $("stuNameIn").value = nm;
+      } catch (e) {}
+    })();
+    $("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      $("themeBtn").textContent = cur === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem("mm_theme_v2", cur); } catch (e) {}
+    });
+
+    document.querySelectorAll(".mode-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-card").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    function startExam() {
+      const nm = $("stuNameIn").value.trim();
+      if (nm) { try { localStorage.setItem("mm_player_name", nm); } catch (e) {} }
+      state.idx = 0;
+      state.answers = {};
+      state.secondsLeft = 60 * 60;
+      clearInterval(state.timerId);
+
+      $("startScreen").classList.add("hidden");
+      $("resultsScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("answeredPill").classList.remove("hidden");
+      $("topSubmitBtn").classList.remove("hidden");
+
+      if (state.mode === "exam") {
+        $("timerPill").classList.remove("hidden");
+        updateTimerUI();
+        state.timerId = setInterval(() => {
+          state.secondsLeft--;
+          updateTimerUI();
+          if (state.secondsLeft <= 0) submitExam();
+        }, 1000);
+      } else {
+        $("timerPill").classList.add("hidden");
+      }
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.max(0, Math.floor(state.secondsLeft / 60))).padStart(2, "0");
+      const s = String(Math.max(0, state.secondsLeft % 60)).padStart(2, "0");
+      $("timerPill").textContent = `⏱️ ${m}:${s}`;
+      $("timerPill").classList.toggle("warn", state.secondsLeft <= 300);
+    }
+
+    function renderQuestion() {
+      const q = ALL_QUESTIONS[state.idx];
+      const total = ALL_QUESTIONS.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      $("answeredPill").textContent = `${answeredCount} / ${total}`;
+      $("progLabel").textContent = `السؤال ${state.idx + 1} من ${total}`;
+      $("progPct").textContent = `${pct}%`;
+      $("progFill").style.width = `${pct}%`;
+
+      $("qNumBadge").textContent = `سؤال ${state.idx + 1}`;
+      $("qDomainBadge").textContent = q.domain;
+      $("qBranchBadge").textContent = q.branch;
+      $("qText").textContent = q.q;
+
+      const chosen = state.answers[q.id];
+      const showStudy = state.mode === "study" && chosen !== undefined;
+
+      $("optsWrap").innerHTML = q.options.map((opt, oIdx) => {
+        let cls = "opt-btn";
+        if (showStudy) {
+          if (oIdx === q.ans) cls += " correct";
+          else if (oIdx === chosen) cls += " wrong";
+        } else if (oIdx === chosen) {
+          cls += " selected";
+        }
+        return `<button type="button" class="${cls}" data-opt="${oIdx}"><span class="opt-key">${LETTERS[oIdx]}</span><span>${opt}</span></button>`;
+      }).join("");
+
+      $("optsWrap").querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.opt);
+          if (state.mode === "study" && state.answers[q.id] !== undefined) return;
+          state.answers[q.id] = picked;
+          renderQuestion();
+        });
+      });
+
+      const fb = $("instantFb");
+      if (showStudy) {
+        const isOk = chosen === q.ans;
+        fb.className = "instant-fb " + (isOk ? "ok" : "no");
+        fb.innerHTML = isOk
+          ? `✅ <strong>إجابة صحيحة!</strong> — ${q.reason}`
+          : `❌ <strong>الإجابة الصحيحة: (${LETTERS[q.ans]}) ${q.options[q.ans]}</strong> — ${q.reason}`;
+      } else {
+        fb.className = "instant-fb hidden";
+      }
+
+      $("prevBtn").disabled = state.idx === 0;
+      $("nextBtn").disabled = state.idx === total - 1;
+
+      $("qMap").innerHTML = ALL_QUESTIONS.map((item, i) => {
+        let cls = "q-dot";
+        if (i === state.idx) cls += " cur";
+        const a = state.answers[item.id];
+        if (a !== undefined) {
+          if (state.mode === "study") cls += (a === item.ans ? " ok" : " no");
+          else cls += " ans";
+        }
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join("");
+
+      $("qMap").querySelectorAll(".q-dot").forEach(dot => {
+        dot.addEventListener("click", () => { state.idx = Number(dot.dataset.jump); renderQuestion(); });
+      });
+    }
+
+    function submitExam() {
+      const answeredCount = Object.keys(state.answers).length;
+      if (answeredCount < 100 && state.secondsLeft > 0) {
+        if (!confirm(`أجبت عن ${answeredCount} من 100 سؤالاً. هل تريد إنهاء الامتحان وعرض النتيجة الآن؟`)) return;
+      }
+      clearInterval(state.timerId);
+      let correct = 0;
+      const byDomain = {};
+      ALL_QUESTIONS.forEach(q => {
+        if (!byDomain[q.domain]) byDomain[q.domain] = { ok: 0, tot: 0 };
+        byDomain[q.domain].tot++;
+        if (state.answers[q.id] === q.ans) {
+          correct++;
+          byDomain[q.domain].ok++;
+        }
+      });
+
+      const pct = Math.round((correct / ALL_QUESTIONS.length) * 100);
+      const stuName = $("stuNameIn").value.trim() || "بطل التربية الدينية";
+
+      $("examScreen").classList.add("hidden");
+      $("answeredPill").classList.add("hidden");
+      $("timerPill").classList.add("hidden");
+      $("topSubmitBtn").classList.add("hidden");
+      $("resultsScreen").classList.remove("hidden");
+
+      $("scoreBig").textContent = `${correct} / 100 (${pct}%)`;
+      $("scoreMsg").textContent = pct >= 90
+        ? `🏆 ممتاز يا ${stuName}! مستوى بطولي — جاهز تماماً للدرجة النهائية!`
+        : pct >= 75
+        ? `⭐ جيد جداً يا ${stuName}! راجع الفرع الأقل في التقرير بالأسفل وستحصد الـ 100%.`
+        : `📘 بداية قوية يا ${stuName}! راجع الأخطاء بالأسفل وأعد المحاولة لتثبيت المنهج كاملاً.`;
+
+      $("certGoBtn").href = `Certificate_Studio.html?name=${encodeURIComponent(stuName)}&grade=${encodeURIComponent(GRADE_LABEL)}&exam=${encodeURIComponent("الامتحان النهائي المطوّل في التربية الدينية (100 سؤال)")}&score=${encodeURIComponent(correct + " / 100 (" + pct + "%)")}&title=${encodeURIComponent("نجم التربية الدينية")}&palette=emerald&auto=1`;
+
+      // Render branch diagnostic bars
+      $("diagGrid").innerHTML = Object.entries(byDomain).map(([dom, st]) => {
+        const dp = Math.round((st.ok / st.tot) * 100);
+        const col = dp >= 80 ? "#16A34A" : (dp >= 60 ? "#D97706" : "#DC2626");
+        return `
+          <div class="diag-item">
+            <div class="diag-top"><span>${dom}</span><span style="color:${col};">${st.ok}/${st.tot} (${dp}%)</span></div>
+            <div class="diag-bar"><div class="diag-fill" style="width:${dp}%; background:${col};"></div></div>
+          </div>`;
+      }).join("");
+
+      try {
+        const done = new Set(JSON.parse(localStorage.getItem("mm_done_items_v2") || "[]"));
+        done.add(FILE_KEY);
+        localStorage.setItem("mm_done_items_v2", JSON.stringify([...done]));
+      } catch (e) {}
+
+      renderReview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReview() {
+      const list = $("reviewList");
+      const items = ALL_QUESTIONS.filter(q => {
+        const a = state.answers[q.id];
+        if (state.revFilter === "correct") return a === q.ans;
+        if (state.revFilter === "wrong") return a !== q.ans;
+        return true;
+      });
+      if (!items.length) {
+        list.innerHTML = `<div class="card" style="text-align:center;font-weight:900;color:var(--ok);">🎉 لا توجد أي أخطاء — أداء مثالي 100%!</div>`;
+        return;
+      }
+      list.innerHTML = items.map(q => {
+        const a = state.answers[q.id];
+        const status = a === undefined ? "skip" : (a === q.ans ? "ok" : "no");
+        const statusLbl = status === "ok" ? "✅ صحيحة" : (status === "no" ? "❌ خاطئة" : "⚪ لم تُجب");
+        return `
+          <div class="rev-card ${status}">
+            <div class="q-badges">
+              <span class="badge badge-num">سؤال ${q.id}</span>
+              <span class="badge badge-domain">${q.domain}</span>
+              <span class="badge badge-branch">${q.branch}</span>
+              <span class="badge" style="margin-right:auto;">${statusLbl}</span>
+            </div>
+            <div class="rev-q">${q.q}</div>
+            ${a !== undefined ? `<div class="rev-line ${status}">إجابتك: (${LETTERS[a]}) ${q.options[a]}</div>` : `<div class="rev-line">لم تختر إجابة</div>`}
+            ${status !== "ok" ? `<div class="rev-line ok">الإجابة الصحيحة: (${LETTERS[q.ans]}) ${q.options[q.ans]}</div>` : ""}
+            <div class="rev-reason">💡 <strong>التعليل:</strong> ${q.reason}</div>
+          </div>`;
+      }).join("");
+    }
+
+    $("startBtn").addEventListener("click", startExam);
+    $("retryBtn").addEventListener("click", startExam);
+    $("prevBtn").addEventListener("click", () => { if (state.idx > 0) { state.idx--; renderQuestion(); } });
+    $("nextBtn").addEventListener("click", () => { if (state.idx < ALL_QUESTIONS.length - 1) { state.idx++; renderQuestion(); } });
+    $("finishBtn").addEventListener("click", submitExam);
+    $("topSubmitBtn").addEventListener("click", submitExam);
+    document.querySelectorAll(".f-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.revFilter = tab.dataset.f;
+        document.querySelectorAll(".f-tab").forEach(t => t.classList.toggle("active", t === tab));
+        renderReview();
+      });
+    });
+  </script>
+  <script data-goatcounter="https://mahmoudmatter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
