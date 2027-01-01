@@ -370,6 +370,60 @@
       white-space: nowrap;
     }
 
+    
+    /* ===== Power Features Spotlight Strip ===== */
+    .power-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .power-card {
+      position: relative;
+      text-decoration: none;
+      border-radius: 16px;
+      padding: 14px 15px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .power-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .power-card.pc-game { background: linear-gradient(135deg, #081629 0%, #15345B 55%, #B45309 100%); border-color: #F0C45C; }
+    .power-card.pc-sos  { background: linear-gradient(135deg, #450A0A 0%, #991B1B 55%, #D97706 100%); border-color: #FCA5A5; }
+    .power-card.pc-cert { background: linear-gradient(135deg, #022C22 0%, #0F766E 55%, #B45309 100%); border-color: #FDE68A; }
+    .power-card.pc-essay { background: linear-gradient(135deg, #31104F 0%, #5B21B6 55%, #0F766E 100%); border-color: #C4B5FD; }
+    .power-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+    }
+    .power-txt { min-width: 0; }
+    .power-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.2);
+      color: #FEF08A;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+    .power-title { font-size: 0.94rem; font-weight: 900; line-height: 1.3; color: #FFFFFF; }
+    .power-sub { font-size: 0.74rem; color: rgba(255, 255, 255, 0.86); font-weight: 600; margin-top: 2px; }
+    @media (max-width: 860px) {
+      .power-strip { grid-template-columns: 1fr; gap: 9px; }
+    }
+
     /* ===== 5 Grade Cards Grid ===== */
     .section-heading { text-align: center; margin-bottom: 18px; }
     .section-heading h2 { font-size: clamp(1.22rem, 2.4vw, 1.7rem); font-weight: 900; color: var(--text); }
@@ -1099,6 +1153,42 @@
       </div>
       <a class="resume-go-btn" id="resumeLink" href="#">أكمل الآن ←</a>
     </div>
+
+        <!-- Power Features Strip (Millionaire Game + Exam Night SOS + Golden Certificate) -->
+    <section class="power-strip" aria-label="ألعاب وأدوات التفوق">
+      <a class="power-card pc-game" href="Millionaire_Game_Platform.html">
+        <div class="power-ico">👑</div>
+        <div class="power-txt">
+          <span class="power-tag">جديد • لعبة تفاعلية</span>
+          <div class="power-title">من سيربح الدرجة النهائية؟</div>
+          <div class="power-sub">15 مستوى في النحو والدين + 3 وسائل مساعدة</div>
+        </div>
+      </a>
+      <a class="power-card pc-sos" href="Exam_Night_Emergency.html">
+        <div class="power-ico">🚨</div>
+        <div class="power-txt">
+          <span class="power-tag">إنقاذ سريع قبل اللجنة</span>
+          <div class="power-title">غرفة طوارئ ليلة الامتحان</div>
+          <div class="power-sub">كبسولات التركات + اختبار خاطف 10 دقائق</div>
+        </div>
+      </a>
+      <a class="power-card pc-cert" href="Certificate_Studio.html">
+        <div class="power-ico">🏆</div>
+        <div class="power-txt">
+          <span class="power-tag">جاهزة لستوري الواتس</span>
+          <div class="power-title">شهادة بطل المنصة المذهّبة</div>
+          <div class="power-sub">اصنع شهادتك باسمك + QR Code فوري</div>
+        </div>
+      </a>
+      <a class="power-card pc-essay" href="Essay_Lab_Platform.html">
+        <div class="power-ico">✍️</div>
+        <div class="power-txt">
+          <span class="power-tag">جديد • 4 أدوات للمقالي</span>
+          <div class="power-title">معمل الأسئلة المقالية الذكي</div>
+          <div class="power-sub">رادار الإجابة • الإعراب • التعبير • مُسمّع القرآن</div>
+        </div>
+      </a>
+    </section>
 
     <!-- 5 Grades Overview -->
     <section id="gradesSection">
