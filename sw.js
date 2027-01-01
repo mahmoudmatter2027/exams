@@ -1,4 +1,4 @@
-const CACHE_NAME = "mm-platform-pwa-v6";
+const CACHE_NAME = "mm-platform-pwa-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,8 +9,7 @@ const CORE_ASSETS = [
   "./Essay_Lab_Platform.html",
   "./Millionaire_Game_Platform.html",
   "./Exam_Night_Emergency.html",
-  "./Certificate_Studio.html",
-  "./Smartboard_70inch_Prep_Interactive.html"
+  "./Certificate_Studio.html"
 ];
 
 self.addEventListener("install", (event) => {
